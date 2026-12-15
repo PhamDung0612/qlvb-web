@@ -1,0 +1,121 @@
+<div>
+  <h2 id="page-heading" data-cy="SoVanBanHeading">
+    <span jhiTranslate="qlvbApp.soVanBan.home.title">So Van Bans</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.soVanBan.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-so-van-ban"
+        [routerLink]="['/so-van-ban/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.soVanBan.home.createLabel">Thêm mới một So Van Ban</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (soVanBans().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.soVanBan.home.notFound">No So Van Bans found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.soVanBan.ten">Ten</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="loai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.soVanBan.loai">Loai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nam">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.soVanBan.nam">Nam</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="soHienTai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.soVanBan.soHienTai">So Hien Tai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="donVi.ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.soVanBan.donVi">Don Vi</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (soVanBan of soVanBans(); track trackId(soVanBan)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/so-van-ban', soVanBan.id, 'view']">{{ soVanBan.id }}</a></td>
+          <td>{{ soVanBan.ten }}</td>
+          <td [jhiTranslate]="'qlvbApp.HuongVanBan.' + (soVanBan.loai ?? 'null')">
+            {{ {"null":"","DI":"DI","DEN":"DEN"}[soVanBan.loai ?? 'null'] }}
+          </td>
+          <td>{{ soVanBan.nam }}</td>
+          <td>{{ soVanBan.soHienTai }}</td>
+          <td>
+            @if (soVanBan.donVi) {
+            <div>
+              <a [routerLink]="['/don-vi', soVanBan.donVi.id, 'view']">{{ soVanBan.donVi.ten }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/so-van-ban', soVanBan.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/so-van-ban', soVanBan.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(soVanBan)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

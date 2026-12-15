@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (soVanBan(); as soVanBanRef) {
+    <div>
+      <h2 data-cy="soVanBanDetailsHeading"><span jhiTranslate="qlvbApp.soVanBan.detail.title">So Van Ban</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ soVanBanRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.soVanBan.ten">Ten</span></dt>
+        <dd>
+          <span>{{ soVanBanRef.ten }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.soVanBan.loai">Loai</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.HuongVanBan.' + (soVanBanRef.loai ?? 'null')"
+            >{{ {"null":"","DI":"DI","DEN":"DEN"}[soVanBanRef.loai ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.soVanBan.nam">Nam</span></dt>
+        <dd>
+          <span>{{ soVanBanRef.nam }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.soVanBan.soHienTai">So Hien Tai</span></dt>
+        <dd>
+          <span>{{ soVanBanRef.soHienTai }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.soVanBan.donVi">Don Vi</span></dt>
+        <dd>
+          @if (soVanBan()!.donVi) {
+          <div>
+            <a [routerLink]="['/don-vi', soVanBan()!.donVi?.id, 'view']">{{ soVanBanRef.donVi?.ten }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/so-van-ban', soVanBanRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

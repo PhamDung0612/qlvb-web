@@ -1,0 +1,187 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><a routerLink="/quan-tri" class="hover:text-primary">Quản trị</a><span>/</span>
+    <span class="text-primary font-semibold">Đơn vị</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[20px] font-bold">Đơn vị</h1>
+      <p class="text-[13px] text-on-surface-variant">Cơ quan (không có cấp trên) là nơi gửi / nhận liên thông; phòng ban thuộc cơ quan.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+        <input
+          [ngModel]="tim()"
+          (ngModelChange)="tim.set($event)"
+          placeholder="Tìm tên, mã…"
+          class="pl-8 pr-3 py-2 rounded-lg border border-outline-variant/60 bg-white text-[13px] w-56 outline-none focus:ring-2 focus:ring-primary/20"
+        />
+      </div>
+      <button type="button" (click)="moThem(null)" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[18px]">add</span>Thêm cơ quan
+      </button>
+    </div>
+  </div>
+
+  @if (thongBao()) {
+    <div class="mb-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center justify-between">
+      <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">check_circle</span>{{ thongBao() }}</span>
+      <button type="button" (click)="thongBao.set(null)"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  }
+  @if (loi() && !form() && !xoa()) {
+    <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[13px] text-red-800">{{ loi() }}</div>
+  }
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+    <section class="lg:col-span-2 flex flex-col gap-3">
+      @for (n of cay(); track n.dv.id) {
+        <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+          <div class="flex items-center gap-3 px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/30">
+            <span class="material-symbols-outlined text-primary-container bg-white rounded-lg p-1.5 shadow-sm">account_balance</span>
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-[14px] truncate">{{ n.dv.ten }}</div>
+              <div class="text-[12px] text-on-surface-variant">
+                Mã {{ n.dv.ma || '—' }} · {{ n.con.length }} phòng ban · {{ tongCb(n) }} cán bộ
+              </div>
+            </div>
+            <button type="button" (click)="moThem(n.dv.id)" class="text-[12px] font-semibold text-primary px-2 py-1 rounded hover:bg-white" title="Thêm phòng ban">
+              + Phòng ban
+            </button>
+            <button type="button" (click)="moSua(n.dv)" class="p-1.5 rounded hover:bg-white text-on-surface-variant" title="Sửa">
+              <span class="material-symbols-outlined text-[18px]">edit</span>
+            </button>
+            <button type="button" (click)="loi.set(null); xoa.set(n.dv)" class="p-1.5 rounded hover:bg-white text-error" title="Xóa">
+              <span class="material-symbols-outlined text-[18px]">delete</span>
+            </button>
+          </div>
+          <ul class="divide-y divide-outline-variant/20">
+            @for (c of n.con; track c.id) {
+              <li class="flex items-center gap-3 pl-12 pr-4 py-2.5 hover:bg-surface-container-low/40">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">subdirectory_arrow_right</span>
+                <div class="flex-1 min-w-0">
+                  <div class="text-[13px] font-medium truncate">{{ c.ten }}</div>
+                  <div class="text-[11px] text-on-surface-variant">Mã {{ c.ma || '—' }} · thứ tự {{ c.thuTu ?? '—' }}</div>
+                </div>
+                <span class="text-[12px] px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant">{{ soCb(c.id) }} cán bộ</span>
+                <button type="button" (click)="moSua(c)" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant" title="Sửa">
+                  <span class="material-symbols-outlined text-[18px]">edit</span>
+                </button>
+                <button type="button" (click)="loi.set(null); xoa.set(c)" class="p-1.5 rounded hover:bg-surface-container text-error" title="Xóa">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                </button>
+              </li>
+            } @empty {
+              <li class="pl-12 pr-4 py-3 text-[12px] text-on-surface-variant">Chưa có phòng ban</li>
+            }
+          </ul>
+        </div>
+      } @empty {
+        <div class="bg-white rounded-xl border border-outline-variant/40 p-8 text-center text-on-surface-variant">
+          {{ ds() === null ? 'Đang tải…' : 'Không có đơn vị phù hợp' }}
+        </div>
+      }
+    </section>
+
+    <!-- Form thêm / sửa -->
+    <aside class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5 lg:sticky lg:top-4">
+      @if (form(); as f) {
+        <h2 class="text-[15px] font-semibold mb-4">{{ f.id === null ? (f.parentId ? 'Thêm phòng ban' : 'Thêm cơ quan') : 'Sửa đơn vị' }}</h2>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tên đơn vị <span class="text-error">*</span></span>
+            <input
+              [ngModel]="f.ten"
+              (ngModelChange)="capNhat('ten', $event)"
+              maxlength="255"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Mã</span>
+              <input
+                [ngModel]="f.ma"
+                (ngModelChange)="capNhat('ma', $event)"
+                maxlength="50"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] uppercase outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Thứ tự</span>
+              <input
+                type="number"
+                [ngModel]="f.thuTu"
+                (ngModelChange)="capNhat('thuTu', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Thuộc cơ quan</span>
+            <select
+              [ngModel]="f.parentId"
+              (ngModelChange)="capNhat('parentId', $event)"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white"
+            >
+              <option [ngValue]="null">— Không (đây là cơ quan) —</option>
+              @for (cq of coQuan(); track cq.id) {
+                @if (cq.id !== f.id) {
+                  <option [ngValue]="cq.id">{{ cq.ten }}</option>
+                }
+              }
+            </select>
+          </label>
+          @if (loi()) {
+            <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+          }
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" (click)="form.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+            <button
+              type="button"
+              (click)="luu()"
+              [disabled]="dangLuu()"
+              class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold disabled:opacity-50"
+            >
+              {{ dangLuu() ? 'Đang lưu…' : 'Lưu' }}
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="text-[13px] text-on-surface-variant flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[28px] text-primary-container">info</span>
+          <p>Chọn <b>Sửa</b> trên một đơn vị hoặc <b>+ Phòng ban</b> để mở form.</p>
+          <p>Mỗi <b>cơ quan</b> có văn thư, sổ văn bản, chứng thư dấu riêng và là nơi nhận văn bản liên thông.</p>
+          <p>Không xóa được đơn vị còn cán bộ, phòng ban hoặc văn bản – hãy chuyển dữ liệu đi trước.</p>
+        </div>
+      }
+    </aside>
+  </div>
+
+  @if (xoa(); as d) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="xoa.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-error">delete</span>Xóa đơn vị</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">
+          Xóa <b>{{ d.ten }}</b>? Thao tác không hoàn tác được. Đơn vị còn cán bộ / phòng ban / văn bản sẽ không xóa được.
+        </p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="xoa.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button
+            type="button"
+            (click)="xacNhanXoa()"
+            [disabled]="dangLuu()"
+            class="px-4 py-2 rounded-lg bg-error text-on-error text-[13px] font-semibold disabled:opacity-50"
+          >
+            Xóa
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

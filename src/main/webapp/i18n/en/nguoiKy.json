@@ -1,0 +1,30 @@
+{
+  "qlvbApp": {
+    "nguoiKy": {
+      "home": {
+        "title": "Nguoi Kies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Nguoi Ky",
+        "createOrEditLabel": "Create or edit a Nguoi Ky",
+        "notFound": "No Nguoi Kies found"
+      },
+      "created": "A new Nguoi Ky is created with identifier {{ param }}",
+      "updated": "A Nguoi Ky is updated with identifier {{ param }}",
+      "deleted": "A Nguoi Ky is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Nguoi Ky {{ id }}?"
+      },
+      "detail": {
+        "title": "Nguoi Ky"
+      },
+      "id": "ID",
+      "loaiKy": "Loai Ky",
+      "thuTu": "Thu Tu",
+      "daKy": "Da Ky",
+      "thoiGianThietLap": "Thoi Gian Thiet Lap",
+      "thoiGianKy": "Thoi Gian Ky",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiDung": "Nguoi Dung"
+    }
+  }
+}

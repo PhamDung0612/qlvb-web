@@ -1,0 +1,105 @@
+<div class="tw">
+<div class="p-4 md:p-6 max-w-6xl">
+  <nav class="text-[12px] text-on-surface-variant mb-1 flex items-center gap-1">
+    <a routerLink="/" class="hover:text-primary">Trang chủ</a><span>/</span><span class="text-primary-container font-semibold">VB xem để biết</span>
+  </nav>
+  <div class="flex flex-wrap items-center gap-3 mb-4">
+    <h1 class="text-[20px] font-bold">Văn bản xem để biết</h1>
+    <span class="text-[11px] bg-surface-container-high text-primary font-semibold px-2.5 py-0.5 rounded-full">{{ dem().chuaDoc }} chưa đọc</span>
+  </div>
+
+  <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 md:p-5">
+    <div class="flex flex-col md:flex-row md:items-center gap-3 mb-3">
+      <div class="flex flex-wrap gap-1.5" role="tablist" aria-label="Trạng thái đọc">
+        @for (t of [['chua-doc', 'Chưa đọc', dem().chuaDoc], ['da-doc', 'Đã đọc', dem().daDoc], ['', 'Tất cả', dem().tatCa]]; track t[0]) {
+          <button
+            type="button"
+            role="tab"
+            (click)="doc.set($any(t[0]))"
+            [attr.aria-selected]="doc() === t[0]"
+            class="px-3 py-1.5 rounded-full text-[12px] font-semibold border"
+            [class]="doc() === t[0] ? 'bg-primary text-on-primary border-primary' : 'bg-white text-on-surface-variant border-outline-variant/60'"
+          >
+            {{ t[1] }} ({{ t[2] }})
+          </button>
+        }
+      </div>
+      <div class="flex gap-2 md:ml-auto">
+        <select
+          class="border border-outline-variant/60 rounded-lg px-2 py-1.5 text-[12px] bg-white"
+          [ngModel]="huong()"
+          (ngModelChange)="huong.set($event)"
+          aria-label="Loại văn bản"
+        >
+          <option value="">Văn bản đi và đến</option>
+          <option value="DI">Văn bản đi</option>
+          <option value="DEN">Văn bản đến</option>
+        </select>
+        <input
+          type="search"
+          class="border border-outline-variant/60 rounded-lg px-3 py-1.5 text-[12px] w-full md:w-64"
+          placeholder="Trích yếu, số ký hiệu (gõ không dấu cũng được)"
+          [ngModel]="tuKhoa()"
+          (ngModelChange)="tuKhoa.set($event)"
+        />
+      </div>
+    </div>
+
+    @if (duLieu(); as kq) {
+      @if (kq.loi) {
+        <div class="text-[13px] text-error py-8 text-center" role="alert">Không tải được danh sách, thử lại sau.</div>
+      } @else {
+        @for (x of loc(); track x.luanChuyenId) {
+          <a
+            [routerLink]="['/van-ban', x.vanBan.id]"
+            class="flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-surface-container-low border-b border-outline-variant/20 last:border-0"
+          >
+            <span
+              class="material-symbols-outlined rounded-lg p-1.5 shrink-0"
+              [class]="x.vanBan.huong === 'DI' ? 'text-primary-container bg-blue-50' : 'text-emerald-700 bg-emerald-50'"
+              >{{ x.vanBan.huong === 'DI' ? 'outbox' : 'inbox' }}</span
+            >
+            <span class="flex-1 min-w-0">
+              <span class="flex flex-wrap items-center gap-1 mb-0.5">
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border bg-orange-100 text-orange-800 border-orange-300" title="Xem để biết">XĐB</span>
+                @if (x.noiBo) {
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border bg-surface-container text-on-surface-variant border-outline-variant/50"
+                    >Phát hành nội bộ</span
+                  >
+                }
+                @if (x.vanBan.doKhan && x.vanBan.doKhan !== 'THUONG') {
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-error-container text-on-error-container uppercase">Khẩn</span>
+                }
+                @if (!x.thoiGianXem) {
+                  <span class="w-2 h-2 rounded-full bg-primary inline-block" title="Chưa đọc"></span>
+                }
+              </span>
+              <span class="block text-[13px] line-clamp-2" [class.font-bold]="!x.thoiGianXem" [class.font-medium]="!!x.thoiGianXem">{{ x.vanBan.trichYeu }}</span>
+              <span class="block text-[12px] text-on-surface-variant">
+                {{ x.vanBan.huong === 'DI' ? 'Văn bản đi' : 'Văn bản đến' }} · {{ x.vanBan.soKyHieu ?? 'Chưa cấp số' }} ·
+                {{ x.vanBan.huong === 'DI' ? x.vanBan.donViSoan : 'Người ký: ' + (x.vanBan.nguoiKyChinh ?? '—') }}
+              </span>
+              <span class="block text-[12px] text-on-surface-variant">
+                Gửi bởi {{ x.nguoiGui ?? '—' }} lúc {{ x.thoiGian | date: 'HH:mm dd/MM/yyyy' }}
+                @if (x.yKien) {
+                  · “{{ x.yKien }}”
+                }
+              </span>
+            </span>
+            <span class="text-[11px] whitespace-nowrap" [class]="x.thoiGianXem ? 'text-on-surface-variant' : 'text-primary font-semibold'">
+              {{ x.thoiGianXem ? 'Đã đọc ' + (x.thoiGianXem | date: 'dd/MM') : 'Chưa đọc' }}
+            </span>
+          </a>
+        } @empty {
+          <div class="text-center text-[13px] text-on-surface-variant py-10">
+            <span class="material-symbols-outlined text-4xl block mb-1">visibility</span>
+            {{ doc() === 'chua-doc' ? 'Không còn văn bản xem để biết chưa đọc' : 'Không có văn bản' }}
+          </div>
+        }
+      }
+    } @else {
+      <div class="text-[13px] text-on-surface-variant py-8 text-center">Đang tải...</div>
+    }
+  </div>
+</div>
+</div>

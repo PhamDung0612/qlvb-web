@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (tepVanBan(); as tepVanBanRef) {
+    <div>
+      <h2 data-cy="tepVanBanDetailsHeading"><span jhiTranslate="qlvbApp.tepVanBan.detail.title">Tep Van Ban</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ tepVanBanRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.tenTep">Ten Tep</span></dt>
+        <dd>
+          <span>{{ tepVanBanRef.tenTep }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.duongDan">Duong Dan</span></dt>
+        <dd>
+          <span>{{ tepVanBanRef.duongDan }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.kichThuoc">Kich Thuoc</span></dt>
+        <dd>
+          <span>{{ tepVanBanRef.kichThuoc }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.maBam">Ma Bam</span></dt>
+        <dd>
+          <span>{{ tepVanBanRef.maBam }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.trangThaiKy">Trang Thai Ky</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.TrangThaiKyTep.' + (tepVanBanRef.trangThaiKy ?? 'null')"
+            >{{ {"null":"","CHUA_KY":"CHUA_KY","DANG_KY":"DANG_KY","DA_KY_DU":"DA_KY_DU"}[tepVanBanRef.trangThaiKy ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.tepVanBan.vanBan">Van Ban</span></dt>
+        <dd>
+          @if (tepVanBan()!.vanBan) {
+          <div>
+            <a [routerLink]="['/van-ban', tepVanBan()!.vanBan?.id, 'view']">{{ tepVanBanRef.vanBan?.trichYeu }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/tep-van-ban', tepVanBanRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

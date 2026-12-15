@@ -1,0 +1,58 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (nguoiDung(); as nguoiDungRef) {
+    <div>
+      <h2 data-cy="nguoiDungDetailsHeading"><span jhiTranslate="qlvbApp.nguoiDung.detail.title">Nguoi Dung</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ nguoiDungRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiDung.hoTen">Ho Ten</span></dt>
+        <dd>
+          <span>{{ nguoiDungRef.hoTen }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiDung.soDienThoai">So Dien Thoai</span></dt>
+        <dd>
+          <span>{{ nguoiDungRef.soDienThoai }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiDung.user">User</span></dt>
+        <dd>
+          <span>{{ nguoiDungRef.user?.login }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiDung.donVi">Don Vi</span></dt>
+        <dd>
+          @if (nguoiDung()!.donVi) {
+          <div>
+            <a [routerLink]="['/don-vi', nguoiDung()!.donVi?.id, 'view']">{{ nguoiDungRef.donVi?.ten }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiDung.chucVu">Chuc Vu</span></dt>
+        <dd>
+          @if (nguoiDung()!.chucVu) {
+          <div>
+            <a [routerLink]="['/chuc-vu', nguoiDung()!.chucVu?.id, 'view']">{{ nguoiDungRef.chucVu?.ten }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/nguoi-dung', nguoiDungRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

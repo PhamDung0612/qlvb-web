@@ -1,0 +1,32 @@
+{
+  "qlvbApp": {
+    "chungThuSo": {
+      "home": {
+        "title": "Chung Thu Sos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Chung Thu So",
+        "createOrEditLabel": "Create or edit a Chung Thu So",
+        "notFound": "No Chung Thu Sos found"
+      },
+      "created": "A new Chung Thu So is created with identifier {{ param }}",
+      "updated": "A Chung Thu So is updated with identifier {{ param }}",
+      "deleted": "A Chung Thu So is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Chung Thu So {{ id }}?"
+      },
+      "detail": {
+        "title": "Chung Thu So"
+      },
+      "id": "ID",
+      "soSerial": "So Serial",
+      "chuThe": "Chu The",
+      "toChucCap": "To Chuc Cap",
+      "hieuLucTu": "Hieu Luc Tu",
+      "hieuLucDen": "Hieu Luc Den",
+      "duongDanTep": "Duong Dan Tep",
+      "matKhauTep": "Mat Khau Tep",
+      "trangThai": "Trang Thai",
+      "nguoiDung": "Nguoi Dung"
+    }
+  }
+}

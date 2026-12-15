@@ -1,0 +1,245 @@
+/*
+ * Ứng dụng web quản lý văn bản – module ký số văn bản đi
+ * Sinh khung: jhipster jdl qlvb.jdl
+ * Sửa thực thể về sau: jhipster jdl qlvb.jdl --ignore-application --skip-git --skip-install --force
+ */
+
+application {
+  config {
+    baseName qlvb
+    applicationType monolith
+    packageName qlvb
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    cacheProvider no
+    enableHibernateCache false
+    buildTool maven
+    clientFramework angular
+    enableTranslation true
+    nativeLanguage vi
+    languages [vi, en]
+    serverPort 8080
+  }
+  entities *
+}
+
+/* ======================= QUẢN TRỊ ======================= */
+
+/** Cây đơn vị: mỗi đơn vị giữ đơn vị cha (parent) */
+entity DonVi {
+  ma String required unique maxlength(50)
+  ten String required maxlength(255)
+  thuTu Integer
+}
+
+/** Chức vụ, capBac nhỏ = cấp cao hơn (giám đốc = 1) */
+entity ChucVu {
+  ma String required unique maxlength(50)
+  ten String required maxlength(255)
+  capBac Integer required
+}
+
+/** Hồ sơ cán bộ, gắn 1-1 với tài khoản đăng nhập (User của JHipster) */
+entity NguoiDung {
+  hoTen String required maxlength(255)
+  soDienThoai String maxlength(20)
+}
+
+enum TrangThaiChungThu {
+  HOAT_DONG,
+  THU_HOI
+}
+
+/** Chứng thư số của người ký; tệp .p12 nằm trên máy chủ, không trả ra API */
+entity ChungThuSo {
+  soSerial String required unique maxlength(100)
+  chuThe String maxlength(500)
+  toChucCap String maxlength(500)
+  hieuLucTu Instant
+  hieuLucDen Instant
+  duongDanTep String maxlength(500)
+  matKhauTep String maxlength(500)
+  trangThai TrangThaiChungThu required
+}
+
+/* ======================= VĂN BẢN ĐI / ĐẾN ======================= */
+
+enum HuongVanBan {
+  DI,
+  DEN
+}
+
+/** Văn bản đi: DU_THAO → CHO_KY → DA_KY → DA_BAN_HANH (TRA_LAI). Văn bản đến: CHO_TIEP_NHAN → DA_VAO_SO (TU_CHOI) */
+enum TrangThaiVanBan {
+  DU_THAO,
+  CHO_KY,
+  DA_KY,
+  DA_BAN_HANH,
+  TRA_LAI,
+  CHO_TIEP_NHAN,
+  DA_VAO_SO,
+  TU_CHOI
+}
+
+enum TrangThaiNhan {
+  CHO_TIEP_NHAN,
+  DA_TIEP_NHAN,
+  TU_CHOI
+}
+
+enum KetQuaKiemTra {
+  CHUA_KIEM_TRA,
+  HOP_LE,
+  KHONG_HOP_LE
+}
+
+enum TrangThaiKyTep {
+  CHUA_KY,
+  DANG_KY,
+  DA_KY_DU
+}
+
+/** Sổ văn bản đi/đến theo đơn vị và năm; soHienTai tăng khi cấp số (khóa dòng) */
+entity SoVanBan {
+  ten String required maxlength(255)
+  loai HuongVanBan required
+  nam Integer required
+  soHienTai Integer required
+}
+
+/** Văn bản đi và đến dùng chung một bảng, phân biệt bằng huong; so = số đi hoặc số đến */
+enum DoKhan {
+  THUONG,
+  KHAN,
+  THUONG_KHAN,
+  HOA_TOC
+}
+enum HanhDongLuanChuyen {
+  TRINH,
+  TRA_LAI,
+  CHUYEN_VAN_THU,
+  CAP_SO,
+  PHAT_HANH
+}
+entity VanBan {
+  huong HuongVanBan required
+  trichYeu String required maxlength(1000)
+  hinhThuc String maxlength(100)
+  doKhan DoKhan
+  hanXuLy LocalDate
+  ngayTao Instant
+  so Integer
+  soKyHieu String maxlength(100)
+  ngayVanBan LocalDate
+  trangThai TrangThaiVanBan required
+  lyDoTraLai String maxlength(1000)
+  coQuanBanHanh String maxlength(255)
+  ngayDen LocalDate
+}
+
+/** Liên thông nội bộ: văn bản đi gửi tới đơn vị nhận; khi tiếp nhận sinh văn bản đến và kiểm tra chữ ký */
+entity DonViNhan {
+  trangThai TrangThaiNhan required
+  ngayGui Instant
+  ngayNhan Instant
+  ketQuaKiemTra KetQuaKiemTra required
+  ghiChu String maxlength(1000)
+}
+
+/** Tệp PDF của văn bản */
+/** Nhật ký chuyển xử lý văn bản: ai chuyển cho ai, hành động gì, kèm ý kiến */
+entity LuanChuyen {
+  hanhDong HanhDongLuanChuyen required
+  yKien String maxlength(1000)
+  thoiGian Instant required
+}
+entity TepVanBan {
+  tenTep String required maxlength(255)
+  duongDan String required maxlength(500)
+  kichThuoc Long
+  maBam String maxlength(64)
+  trangThaiKy TrangThaiKyTep required
+}
+
+/* ======================= KÝ SỐ ======================= */
+
+enum LoaiKy {
+  KY_NHAY,
+  KY_CHINH,
+  KY_DONG_DAU
+}
+
+enum KetQuaKy {
+  THANH_CONG,
+  THAT_BAI
+}
+
+/** Thiết lập người ký cho từng tệp, ký theo thuTu */
+entity NguoiKy {
+  loaiKy LoaiKy required
+  thuTu Integer required
+  daKy Boolean required
+  thoiGianThietLap Instant
+  thoiGianKy Instant
+}
+
+/** Phiên bản tệp lưu lại trước mỗi lần ký */
+entity PhienBanTep {
+  phienBan Integer required
+  duongDan String required maxlength(500)
+  maBam String maxlength(64)
+  taoLuc Instant
+}
+
+/** Lịch sử các lần ký, cả thành công và thất bại */
+entity LichSuKy {
+  loaiKy LoaiKy
+  thoiGian Instant required
+  maBamTruoc String maxlength(64)
+  maBamSau String maxlength(64)
+  ketQua KetQuaKy required
+  thongBao String maxlength(1000)
+}
+
+/* ======================= QUAN HỆ ======================= */
+
+relationship OneToOne {
+  NguoiDung{user(login)} to User with builtInEntity
+}
+
+relationship ManyToOne {
+  DonVi{parent(ten)} to DonVi
+  NguoiDung{donVi(ten)} to DonVi
+  NguoiDung{chucVu(ten)} to ChucVu
+  ChungThuSo{nguoiDung(hoTen) required} to NguoiDung
+
+  SoVanBan{donVi(ten) required} to DonVi
+  VanBan{donVi(ten) required} to DonVi
+  VanBan{soVanBan(ten)} to SoVanBan
+  VanBan{nguoiTao(hoTen)} to NguoiDung
+  VanBan{nguoiXuLy(hoTen)} to NguoiDung
+  LuanChuyen{vanBan(trichYeu) required} to VanBan
+  LuanChuyen{nguoiGui(hoTen) required} to NguoiDung
+  LuanChuyen{nguoiNhan(hoTen)} to NguoiDung
+  TepVanBan{vanBan(trichYeu) required} to VanBan
+  DonViNhan{vanBanDi(trichYeu) required} to VanBan
+  DonViNhan{donVi(ten) required} to DonVi
+  DonViNhan{vanBanDen(trichYeu)} to VanBan
+
+  NguoiKy{tepVanBan(tenTep) required} to TepVanBan
+  NguoiKy{nguoiDung(hoTen) required} to NguoiDung
+  PhienBanTep{tepVanBan(tenTep) required} to TepVanBan
+  PhienBanTep{nguoiTao(hoTen)} to NguoiDung
+  LichSuKy{tepVanBan(tenTep) required} to TepVanBan
+  LichSuKy{nguoiDung(hoTen) required} to NguoiDung
+  LichSuKy{chungThuSo(soSerial)} to ChungThuSo
+}
+
+/* ======================= TÙY CHỌN SINH CODE ======================= */
+
+dto * with mapstruct
+service * with serviceClass
+paginate VanBan, NguoiDung, LichSuKy with pagination
+filter VanBan, NguoiKy, LichSuKy, DonViNhan

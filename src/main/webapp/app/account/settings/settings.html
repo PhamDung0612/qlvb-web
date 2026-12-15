@@ -1,0 +1,166 @@
+<div class="tw max-w-5xl">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span>
+    <span class="text-primary font-semibold">Thông tin tài khoản</span>
+  </nav>
+  <h1 class="text-[20px] font-bold mb-4">Thông tin tài khoản</h1>
+
+  <jhi-alert-error />
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+    <!-- Thẻ cán bộ -->
+    <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+      <div class="h-20 bg-primary-container"></div>
+      <div class="px-5 pb-5 -mt-10 flex flex-col items-center text-center">
+        <div class="w-20 h-20 rounded-full border-4 border-white shadow flex items-center justify-center text-[32px] font-bold text-primary bg-primary-fixed">
+          {{ chuCaiDau() }}
+        </div>
+        <div class="mt-3 text-[17px] font-bold text-on-surface">{{ canBo()?.hoTen ?? settingsForm.value.login }}</div>
+        <div class="text-[13px] text-on-surface-variant">{{ canBo()?.chucVu ?? '—' }}</div>
+        <div class="mt-1 text-[12px] text-outline font-mono">{{ settingsForm.value.login }}</div>
+        <div class="flex flex-wrap justify-center gap-1.5 mt-3">
+          @for (v of vaiTro(); track v) {
+            <span class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">{{ v }}</span>
+          }
+        </div>
+      </div>
+      <dl class="border-t border-outline-variant/30 px-5 py-4 flex flex-col gap-3 text-[13px]">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant">corporate_fare</span>
+          <div>
+            <dt class="text-[11px] text-on-surface-variant">Đơn vị</dt>
+            <dd class="font-semibold">{{ canBo()?.donVi ?? '—' }}</dd>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant">account_balance</span>
+          <div>
+            <dt class="text-[11px] text-on-surface-variant">Cơ quan</dt>
+            <dd class="font-semibold">{{ canBo()?.coQuan ?? '—' }}</dd>
+          </div>
+        </div>
+      </dl>
+    </section>
+
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <!-- Thông tin cá nhân -->
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">badge</span>Thông tin cá nhân
+        </h2>
+        <p class="text-[12px] text-on-surface-variant mb-4">
+          Họ tên, chức vụ và đơn vị do quản trị hệ thống cập nhật theo hồ sơ cán bộ. Bạn có thể sửa email liên hệ.
+        </p>
+
+        @if (success()) {
+          <div class="mb-4 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">check_circle</span>Đã lưu thông tin tài khoản.
+          </div>
+        }
+
+        <form [formGroup]="settingsForm" (ngSubmit)="save()" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Họ và tên đệm</span>
+            <div class="bg-surface-container-low rounded-lg px-3 py-2 text-[14px]">{{ settingsForm.value.lastName || '—' }}</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tên</span>
+            <div class="bg-surface-container-low rounded-lg px-3 py-2 text-[14px]">{{ settingsForm.value.firstName || '—' }}</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tên đăng nhập</span>
+            <div class="bg-surface-container-low rounded-lg px-3 py-2 text-[14px] font-mono">{{ settingsForm.value.login }}</div>
+          </div>
+          <label class="flex flex-col gap-1" for="email">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Email <span class="text-error">*</span></span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              data-cy="email"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[14px] outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
+              placeholder="ten@coquan.gov.vn"
+            />
+            @let emailRef = settingsForm.get('email')!;
+            @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+              <span class="text-[12px] text-error">
+                @if (emailRef.errors?.['required']) {
+                  Bạn phải nhập email.
+                } @else if (emailRef.errors?.['email']) {
+                  Email không hợp lệ.
+                } @else if (emailRef.errors?.['minlength']) {
+                  Email phải có ít nhất 5 ký tự.
+                } @else {
+                  Email quá dài.
+                }
+              </span>
+            }
+          </label>
+
+          <div class="md:col-span-2 flex justify-end gap-2 pt-1">
+            <a
+              routerLink="/account/password"
+              class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface text-[13px] font-semibold flex items-center gap-1.5"
+            >
+              <span class="material-symbols-outlined text-[18px]">key</span>Đổi mật khẩu
+            </a>
+            <button
+              type="submit"
+              data-cy="submit"
+              [disabled]="settingsForm.invalid || settingsForm.pristine || dangLuu()"
+              class="px-5 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5 disabled:opacity-50"
+            >
+              <span class="material-symbols-outlined text-[18px]">save</span>{{ dangLuu() ? 'Đang lưu…' : 'Lưu thay đổi' }}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Chứng thư số -->
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-4">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">verified_user</span>Chứng thư số
+        </h2>
+        @if (canBo()?.chungThu) {
+          <div class="flex items-start gap-4 rounded-lg border border-outline-variant/40 p-4">
+            <span class="material-symbols-outlined text-[32px] text-emerald-600">workspace_premium</span>
+            <dl class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px]">
+              <div>
+                <dt class="text-[11px] text-on-surface-variant">Số serial</dt>
+                <dd class="font-mono font-semibold break-all">{{ canBo()!.chungThu }}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] text-on-surface-variant">Tổ chức cấp</dt>
+                <dd class="font-semibold">{{ canBo()!.chungThuToChucCap ?? '—' }}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] text-on-surface-variant">Hiệu lực đến</dt>
+                <dd class="font-semibold">{{ canBo()!.chungThuHetHan | date: 'dd/MM/yyyy' }}</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] text-on-surface-variant">Trạng thái</dt>
+                <dd>
+                  @if (ngayConHan(); as n) {
+                    <span
+                      class="px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                      [class]="n < 0 ? 'bg-red-100 text-red-700' : n <= 30 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'"
+                      >{{ n < 0 ? 'Đã hết hạn' : 'Còn hiệu lực (' + n + ' ngày)' }}</span
+                    >
+                  } @else {
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Còn hiệu lực</span>
+                  }
+                </dd>
+              </div>
+            </dl>
+          </div>
+        } @else {
+          <div class="rounded-lg bg-surface-container-low px-4 py-3 text-[13px] text-on-surface-variant flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">info</span>
+            Tài khoản chưa được cấp chứng thư số. Liên hệ quản trị nếu bạn cần ký số văn bản.
+          </div>
+        }
+      </section>
+    </div>
+  </div>
+</div>

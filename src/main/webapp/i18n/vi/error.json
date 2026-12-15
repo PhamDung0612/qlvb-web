@@ -1,0 +1,16 @@
+{
+  "error": {
+    "title": "Trang thông tin lỗi!",
+    "http": {
+      "400": "Yêu cầu không hợp lệ.",
+      "403": "Bạn không có quyền xem trang này.",
+      "404": "Trang không tồn tại.",
+      "405": "Thao tác không được hỗ trợ.",
+      "500": "Lỗi máy chủ, vui lòng thử lại.",
+      "409": "Dữ liệu đang được dùng ở nơi khác, không thực hiện được."
+    },
+    "concurrencyFailure": "Người khác vừa sửa dữ liệu này cùng lúc với bạn. Thay đổi của bạn chưa được lưu, hãy tải lại trang.",
+    "validation": "Dữ liệu nhập chưa hợp lệ.",
+    "dulieudangduocdung": "Không xóa hoặc sửa được vì dữ liệu đang được dùng ở nơi khác (ví dụ đơn vị còn cán bộ, chức vụ còn người giữ, sổ đã có văn bản). Hãy chuyển hoặc xóa các bản ghi liên quan trước."
+  }
+}

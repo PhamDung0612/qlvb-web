@@ -1,0 +1,165 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><a routerLink="/quan-tri" class="hover:text-primary">Quản trị</a><span>/</span>
+    <span class="text-primary font-semibold">Sổ văn bản</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[20px] font-bold">Sổ văn bản</h1>
+      <p class="text-[13px] text-on-surface-variant">Văn thư cấp số đi / số đến từ sổ của cơ quan; mỗi lần cấp, số hiện tại tăng 1.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <select [ngModel]="locNam()" (ngModelChange)="locNam.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+        <option [ngValue]="null">Tất cả các năm</option>
+        @for (n of dsNam(); track n) {
+          <option [ngValue]="n">Năm {{ n }}</option>
+        }
+      </select>
+      <button type="button" (click)="moThem()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-[18px]">add</span>Thêm sổ
+      </button>
+    </div>
+  </div>
+
+  @if (thongBao()) {
+    <div class="mb-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center justify-between">
+      <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">check_circle</span>{{ thongBao() }}</span>
+      <button type="button" (click)="thongBao.set(null)"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  }
+
+  <div class="flex flex-col gap-4">
+    @for (n of nhom(); track n.cq.id) {
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+        <div class="flex items-center gap-2 px-4 py-3 bg-surface-container-low/60 border-b border-outline-variant/30 font-semibold text-[14px]">
+          <span class="material-symbols-outlined text-primary-container">account_balance</span>{{ n.cq.ten }}
+        </div>
+        <table class="w-full text-[13px]">
+          <thead class="text-on-surface-variant text-[12px]">
+            <tr>
+              <th class="text-left px-4 py-2">Tên sổ</th>
+              <th class="text-left px-4 py-2 w-36 whitespace-nowrap">Loại</th>
+              <th class="text-left px-4 py-2 w-20">Năm</th>
+              <th class="text-left px-4 py-2 w-32">Số hiện tại</th>
+              <th class="text-left px-4 py-2 w-32">Số tiếp theo</th>
+              <th class="px-4 py-2 w-24"></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/20">
+            @for (s of n.so; track s.id) {
+              <tr class="hover:bg-surface-container-low/40">
+                <td class="px-4 py-2.5 font-medium">{{ s.ten }}</td>
+                <td class="px-4 py-2.5">
+                  <span
+                    class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
+                    [class]="s.loai === 'DI' ? 'bg-blue-100 text-blue-800' : 'bg-emerald-100 text-emerald-800'"
+                    >{{ s.loai === 'DI' ? 'Văn bản đi' : 'Văn bản đến' }}</span
+                  >
+                </td>
+                <td class="px-4 py-2.5">{{ s.nam }}</td>
+                <td class="px-4 py-2.5 font-mono">{{ s.soHienTai }}</td>
+                <td class="px-4 py-2.5 font-mono text-primary font-semibold">{{ s.soHienTai + 1 }}</td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" (click)="moSua(s)" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant" title="Sửa">
+                    <span class="material-symbols-outlined text-[18px]">edit</span>
+                  </button>
+                  <button type="button" (click)="loi.set(null); xoa.set(s)" class="p-1.5 rounded hover:bg-surface-container text-error" title="Xóa">
+                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    } @empty {
+      <div class="bg-white rounded-xl border border-outline-variant/40 p-8 text-center text-on-surface-variant">{{ ds() === null ? 'Đang tải…' : 'Chưa có sổ văn bản' }}</div>
+    }
+  </div>
+
+  @if (form(); as f) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="form.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-4">{{ f.id === null ? 'Thêm sổ văn bản' : 'Sửa sổ văn bản' }}</h3>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Cơ quan <span class="text-error">*</span></span>
+            <select [ngModel]="f.donViId" (ngModelChange)="capNhat('donViId', $event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              @for (cq of coQuan(); track cq.id) {
+                <option [ngValue]="cq.id">{{ cq.ten }}</option>
+              }
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tên sổ <span class="text-error">*</span></span>
+            <input
+              [ngModel]="f.ten"
+              (ngModelChange)="capNhat('ten', $event)"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Loại</span>
+              <select [ngModel]="f.loai" (ngModelChange)="capNhat('loai', $event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+                <option value="DI">Văn bản đi</option>
+                <option value="DEN">Văn bản đến</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Năm</span>
+              <input
+                type="number"
+                [ngModel]="f.nam"
+                (ngModelChange)="capNhat('nam', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Số hiện tại</span>
+              <input
+                type="number"
+                min="0"
+                [ngModel]="f.soHienTai"
+                (ngModelChange)="capNhat('soHienTai', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+          </div>
+          @if (giamSo(f)) {
+            <div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-[12px] text-amber-800 flex gap-2">
+              <span class="material-symbols-outlined text-[18px]">warning</span>
+              Giảm số hiện tại từ {{ f.soBanDau }} xuống {{ f.soHienTai }} có thể cấp trùng số với văn bản đã ban hành.
+            </div>
+          }
+          @if (loi()) {
+            <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+          }
+          <div class="flex justify-end gap-2">
+            <button type="button" (click)="form.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+            <button type="button" (click)="luu()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold">
+              {{ dangLuu() ? 'Đang lưu…' : 'Lưu' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (xoa(); as s) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="xoa.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-error">delete</span>Xóa sổ văn bản</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">Xóa <b>{{ s.ten }}</b>? Sổ đã có văn bản sẽ không xóa được.</p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="xoa.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button type="button" (click)="xacNhanXoa()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-error text-on-error text-[13px] font-semibold">Xóa</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

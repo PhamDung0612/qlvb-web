@@ -1,0 +1,199 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-chung-thu-so-heading" data-cy="ChungThuSoCreateUpdateHeading" jhiTranslate="qlvbApp.chungThuSo.home.createOrEditLabel">
+        Thêm mới hoặc cập nhật Chung Thu So
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+
+        <div class="mb-3">
+          <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+        } @let soSerialRef = editForm.get('soSerial')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_soSerial" jhiTranslate="qlvbApp.chungThuSo.soSerial">So Serial</label>
+          <input type="text" class="form-control" name="soSerial" id="field_soSerial" data-cy="soSerial" formControlName="soSerial" />
+          @if (soSerialRef.invalid && (soSerialRef.dirty || soSerialRef.touched)) {
+          <div>
+            @if (soSerialRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            } @if (soSerialRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+              >Trường này không được vượt quá 100 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let chuTheRef = editForm.get('chuThe')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_chuThe" jhiTranslate="qlvbApp.chungThuSo.chuThe">Chu The</label>
+          <input type="text" class="form-control" name="chuThe" id="field_chuThe" data-cy="chuThe" formControlName="chuThe" />
+          @if (chuTheRef.invalid && (chuTheRef.dirty || chuTheRef.touched)) {
+          <div>
+            @if (chuTheRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+              >Trường này không được vượt quá 500 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let toChucCapRef = editForm.get('toChucCap')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_toChucCap" jhiTranslate="qlvbApp.chungThuSo.toChucCap">To Chuc Cap</label>
+          <input type="text" class="form-control" name="toChucCap" id="field_toChucCap" data-cy="toChucCap" formControlName="toChucCap" />
+          @if (toChucCapRef.invalid && (toChucCapRef.dirty || toChucCapRef.touched)) {
+          <div>
+            @if (toChucCapRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+              >Trường này không được vượt quá 500 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_hieuLucTu" jhiTranslate="qlvbApp.chungThuSo.hieuLucTu">Hieu Luc Tu</label>
+          <div class="d-flex">
+            <input
+              id="field_hieuLucTu"
+              data-cy="hieuLucTu"
+              type="datetime-local"
+              class="form-control"
+              name="hieuLucTu"
+              formControlName="hieuLucTu"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_hieuLucDen" jhiTranslate="qlvbApp.chungThuSo.hieuLucDen">Hieu Luc Den</label>
+          <div class="d-flex">
+            <input
+              id="field_hieuLucDen"
+              data-cy="hieuLucDen"
+              type="datetime-local"
+              class="form-control"
+              name="hieuLucDen"
+              formControlName="hieuLucDen"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let duongDanTepRef = editForm.get('duongDanTep')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_duongDanTep" jhiTranslate="qlvbApp.chungThuSo.duongDanTep">Duong Dan Tep</label>
+          <input
+            type="text"
+            class="form-control"
+            name="duongDanTep"
+            id="field_duongDanTep"
+            data-cy="duongDanTep"
+            formControlName="duongDanTep"
+          />
+          @if (duongDanTepRef.invalid && (duongDanTepRef.dirty || duongDanTepRef.touched)) {
+          <div>
+            @if (duongDanTepRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+              >Trường này không được vượt quá 500 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let matKhauTepRef = editForm.get('matKhauTep')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_matKhauTep" jhiTranslate="qlvbApp.chungThuSo.matKhauTep">Mat Khau Tep</label>
+          <input
+            type="password" autocomplete="new-password"
+            class="form-control"
+            name="matKhauTep"
+            id="field_matKhauTep"
+            data-cy="matKhauTep"
+            formControlName="matKhauTep"
+          />
+          @if (matKhauTepRef.invalid && (matKhauTepRef.dirty || matKhauTepRef.touched)) {
+          <div>
+            @if (matKhauTepRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+              >Trường này không được vượt quá 500 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let trangThaiRef = editForm.get('trangThai')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_trangThai" jhiTranslate="qlvbApp.chungThuSo.trangThai">Trang Thai</label>
+          <select class="form-control" name="trangThai" formControlName="trangThai" id="field_trangThai" data-cy="trangThai">
+            <option [ngValue]="null">{{ 'qlvbApp.TrangThaiChungThu.null' | translate }}</option>
+            @for (trangThaiChungThu of trangThaiChungThuValues; track $index) {
+            <option [value]="trangThaiChungThu">{{ 'qlvbApp.TrangThaiChungThu.' + trangThaiChungThu | translate }}</option>
+            }
+          </select>
+          @if (trangThaiRef.invalid && (trangThaiRef.dirty || trangThaiRef.touched)) {
+          <div>
+            @if (trangThaiRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nguoiDung" jhiTranslate="qlvbApp.chungThuSo.nguoiDung">Nguoi Dung</label>
+          <select
+            class="form-control"
+            id="field_nguoiDung"
+            data-cy="nguoiDung"
+            name="nguoiDung"
+            formControlName="nguoiDung"
+            [compareWith]="compareNguoiDung"
+          >
+            @if (!editForm.get('nguoiDung')!.value) {
+            <option [ngValue]="null" selected></option>
+            } @for (nguoiDungOption of nguoiDungsSharedCollection(); track $index) {
+            <option [ngValue]="nguoiDungOption">{{ nguoiDungOption.hoTen }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['nguoiDung'])!.invalid && (editForm.get(['nguoiDung'])!.dirty || editForm.get(['nguoiDung'])!.touched)) {
+        <div>
+          @if (editForm.get(['nguoiDung'])?.errors?.required) {
+          <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

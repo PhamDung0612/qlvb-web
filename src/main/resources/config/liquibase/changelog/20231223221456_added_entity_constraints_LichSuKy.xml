@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity LichSuKy.
+    -->
+    <changeSet id="20231223221456-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="tep_van_ban_id"
+                                 baseTableName="lich_su_ky"
+                                 constraintName="fk_lich_su_ky__tep_van_ban_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tep_van_ban"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="nguoi_dung_id"
+                                 baseTableName="lich_su_ky"
+                                 constraintName="fk_lich_su_ky__nguoi_dung_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="nguoi_dung"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="chung_thu_so_id"
+                                 baseTableName="lich_su_ky"
+                                 constraintName="fk_lich_su_ky__chung_thu_so_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="chung_thu_so"
+                                 />
+    </changeSet>
+</databaseChangeLog>

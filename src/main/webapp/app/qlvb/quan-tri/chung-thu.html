@@ -1,0 +1,298 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><a routerLink="/quan-tri" class="hover:text-primary">Quản trị</a><span>/</span>
+    <span class="text-primary font-semibold">Chứng thư số</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[20px] font-bold">Chứng thư số</h1>
+      <p class="text-[13px] text-on-surface-variant">
+        Chứng thư cá nhân dùng để ký nháy / ký chính; chứng thư dấu cơ quan (giao văn thư) dùng để ký đóng dấu. Bản demo cấp từ CA thử nghiệm.
+      </p>
+    </div>
+    <button
+      type="button"
+      (click)="loi.set(null); dangKyNgoai.set({ nguoiDungId: null, tep: null })"
+      class="px-4 py-2 rounded-lg bg-white border border-primary text-primary text-[13px] font-semibold flex items-center gap-1.5"
+    >
+      <span class="material-symbols-outlined text-base">phonelink_lock</span>Đăng ký chứng thư SmartCA
+    </button>
+    <button type="button" (click)="moCap()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[18px]">add_moderator</span>Cấp chứng thư
+    </button>
+  </div>
+
+  @if (thongBao()) {
+    <div class="mb-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center justify-between gap-2">
+      <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">check_circle</span>{{ thongBao() }}</span>
+      <button type="button" (click)="thongBao.set(null)"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  }
+
+  <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 mb-4 flex flex-wrap items-center gap-2">
+    <div class="relative flex-1 min-w-[220px]">
+      <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+      <input
+        [ngModel]="tim()"
+        (ngModelChange)="tim.set($event)"
+        placeholder="Tìm chủ thể, cán bộ, cơ quan, serial…"
+        class="w-full pl-8 pr-3 py-2 rounded-lg border border-outline-variant/60 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+      />
+    </div>
+    @for (
+      n of [
+        ['', 'Tất cả', dem().tong, 'bg-primary'],
+        ['hoat-dong', 'Hoạt động', dem().hoatDong, 'bg-emerald-600'],
+        ['sap-het', 'Sắp hết hạn', dem().sapHet, 'bg-amber-500'],
+        ['het-han', 'Hết hạn', dem().hetHan, 'bg-red-600'],
+        ['thu-hoi', 'Đã thu hồi', dem().thuHoi, 'bg-slate-500'],
+      ];
+      track n[0]
+    ) {
+      <button
+        type="button"
+        (click)="locTinhTrang.set($any(n[0]))"
+        class="px-3 py-1.5 rounded-full border text-[12px] font-semibold flex items-center gap-1.5"
+        [class]="locTinhTrang() === n[0] ? 'bg-on-surface text-white border-on-surface' : 'bg-white border-outline-variant/60 text-on-surface-variant'"
+      >
+        <span class="w-2 h-2 rounded-full" [class]="n[3]"></span>{{ n[1] }} ({{ n[2] }})
+      </button>
+    }
+  </section>
+
+  <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-x-auto">
+    <table class="w-full text-[13px] min-w-[960px]">
+      <thead class="bg-surface-container-low text-on-surface-variant text-[12px]">
+        <tr>
+          <th class="text-left px-4 py-2.5 min-w-[230px]">Chủ thể</th>
+          <th class="text-left px-4 py-2.5 min-w-[230px]">Người giữ</th>
+          <th class="text-left px-4 py-2.5">Số serial</th>
+          <th class="text-left px-4 py-2.5 w-56">Hiệu lực</th>
+          <th class="text-left px-4 py-2.5 whitespace-nowrap">Tình trạng</th>
+          <th class="px-4 py-2.5 w-28"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/20">
+        @for (c of loc(); track c.id) {
+          @let tt = tinhTrang(c);
+          <tr class="hover:bg-surface-container-low/40" [class.opacity-60]="tt === 'thu-hoi' || tt === 'het-han'">
+            <td class="px-4 py-2.5">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[22px]" [class]="c.laDauCoQuan ? 'text-red-600' : 'text-primary'">{{
+                  c.laDauCoQuan ? 'approval' : 'badge'
+                }}</span>
+                <div class="leading-tight">
+                  <div class="font-semibold">{{ c.chuThe }}</div>
+                  <div class="text-[11px] text-on-surface-variant">
+                    {{ c.laDauCoQuan ? 'Dấu cơ quan' : 'Cá nhân' }} · {{ c.toChucCap }}
+                    @if (c.ngoaiHeThong) {
+                      · <span class="font-semibold text-blue-800">VNPT SmartCA (khóa ở VNPT)</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 leading-tight">
+              <div>{{ c.nguoiDung ?? '—' }}</div>
+              <div class="text-[11px] text-on-surface-variant">{{ c.chucVu ?? '' }}{{ c.chucVu && c.coQuan ? ' · ' : '' }}{{ c.coQuan ?? '' }}</div>
+            </td>
+            <td class="px-4 py-2.5 font-mono text-[12px]">{{ c.soSerial }}</td>
+            <td class="px-4 py-2.5">
+              <div class="text-[12px]">{{ c.hieuLucTu | date: 'dd/MM/yyyy' }} → {{ c.hieuLucDen | date: 'dd/MM/yyyy' }}</div>
+              <div class="h-1.5 rounded-full bg-surface-container-high mt-1 overflow-hidden">
+                <div
+                  class="h-full rounded-full"
+                  [class]="tt === 'sap-het' ? 'bg-amber-500' : tt === 'hoat-dong' ? 'bg-emerald-500' : 'bg-slate-400'"
+                  [style.width.%]="daDung(c)"
+                ></div>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 whitespace-nowrap">
+              @switch (tt) {
+                @case ('hoat-dong') {
+                  <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Hoạt động · còn {{ soNgayCon(c.hieuLucDen) }} ngày</span>
+                }
+                @case ('sap-het') {
+                  <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Sắp hết hạn · {{ soNgayCon(c.hieuLucDen) }} ngày</span>
+                }
+                @case ('het-han') {
+                  <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-100 text-red-700">Hết hạn</span>
+                }
+                @default {
+                  <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Đã thu hồi</span>
+                }
+              }
+            </td>
+            <td class="px-4 py-2.5 text-right whitespace-nowrap">
+              @if (c.nguoiDungId && (tt === 'sap-het' || tt === 'het-han')) {
+                @if (!c.ngoaiHeThong) {
+                <button type="button" (click)="moCap(c.nguoiDungId, c.laDauCoQuan)" class="text-[12px] font-semibold text-primary px-2 py-1 rounded hover:bg-surface-container">
+                  Gia hạn
+                </button>
+                }
+              }
+              @if (tt !== 'het-han') {
+                <button
+                  type="button"
+                  (click)="loi.set(null); doi.set(c)"
+                  class="text-[12px] font-semibold px-2 py-1 rounded hover:bg-surface-container"
+                  [class]="c.trangThai === 'HOAT_DONG' ? 'text-error' : 'text-emerald-700'"
+                >
+                  {{ c.trangThai === 'HOAT_DONG' ? 'Thu hồi' : 'Khôi phục' }}
+                </button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="px-4 py-8 text-center text-on-surface-variant">{{ ds() === null ? 'Đang tải…' : 'Không có chứng thư phù hợp' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Cấp chứng thư -->
+  @if (dangKyNgoai(); as d) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="dangKyNgoai.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-primary">phonelink_lock</span>Đăng ký chứng thư VNPT SmartCA</h3>
+        <p class="text-[13px] text-on-surface-variant mb-4">
+          Khóa của chứng thư SmartCA nằm ở VNPT, hệ thống chỉ lưu thông tin chứng thư. Tải lên một tệp PDF mà chính cán bộ đã ký bằng ứng dụng SmartCA: hệ
+          thống đọc serial, CA cấp và thời hạn từ chữ ký, kiểm tra chữ ký hợp lệ và đúng họ tên cán bộ.
+        </p>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Cán bộ <span class="text-error">*</span></span>
+            <select
+              [ngModel]="d.nguoiDungId"
+              (ngModelChange)="dangKyNgoai.set({ nguoiDungId: $event, tep: d.tep })"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white"
+            >
+              <option [ngValue]="null" disabled>Chọn cán bộ</option>
+              @for (cb of nguoiNhan(); track cb.id) {
+                <option [ngValue]="cb.id">{{ cb.hoTen }} – {{ cb.chucVu ?? 'chưa có chức vụ' }} ({{ cb.coQuan }})</option>
+              }
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tệp PDF đã ký bằng SmartCA <span class="text-error">*</span></span>
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              class="text-[12px]"
+              (change)="dangKyNgoai.set({ nguoiDungId: d.nguoiDungId, tep: $any($event.target).files?.[0] ?? null })"
+            />
+          </label>
+          <div class="rounded-lg bg-amber-50 px-3 py-2 text-[12px] text-amber-900">
+            Chứng thư đang hoạt động khác của cán bộ (nếu có) sẽ chuyển sang "Đã thu hồi" – từ đó cán bộ ký bằng ứng dụng SmartCA.
+          </div>
+          @if (loi()) {
+            <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg px-3 py-2 text-[12px]" role="alert">{{ loi() }}</div>
+          }
+        </div>
+        <div class="flex justify-end gap-2 mt-5">
+          <button type="button" (click)="dangKyNgoai.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button
+            type="button"
+            (click)="xacNhanDangKyNgoai()"
+            [disabled]="dangLuu()"
+            class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold disabled:opacity-60"
+          >
+            Đăng ký
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+  @if (cap(); as c) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="cap.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-primary">add_moderator</span>Cấp chứng thư số</h3>
+        <p class="text-[13px] text-on-surface-variant mb-4">CA thử nghiệm sinh cặp khóa RSA 2048 và chứng thư hiệu lực 2 năm, lưu trong tệp khóa bảo vệ bằng mật khẩu.</p>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Cán bộ nhận <span class="text-error">*</span></span>
+            <select [ngModel]="c.nguoiDungId" (ngModelChange)="chonNguoiNhan($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              <option [ngValue]="null" disabled>Chọn cán bộ</option>
+              @for (cb of nguoiNhan(); track cb.id) {
+                <option [ngValue]="cb.id">{{ cb.hoTen }} – {{ cb.chucVu ?? 'chưa có chức vụ' }} ({{ cb.coQuan }})</option>
+              }
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-2">
+            <label
+              class="flex items-start gap-2 px-3 py-2.5 rounded-lg border cursor-pointer"
+              [class]="!c.laDauCoQuan ? 'border-primary bg-primary/5' : 'border-outline-variant/50'"
+            >
+              <input type="radio" name="loaiCt" class="accent-primary mt-0.5" [checked]="!c.laDauCoQuan" (change)="cap.set({ nguoiDungId: c.nguoiDungId, laDauCoQuan: false })" />
+              <span class="text-[13px] leading-tight"><b>Cá nhân</b><br /><span class="text-[11px] text-on-surface-variant">Lãnh đạo ký nháy / ký chính</span></span>
+            </label>
+            <label
+              class="flex items-start gap-2 px-3 py-2.5 rounded-lg border cursor-pointer"
+              [class]="c.laDauCoQuan ? 'border-red-500 bg-red-50' : 'border-outline-variant/50'"
+            >
+              <input type="radio" name="loaiCt" class="accent-red-600 mt-0.5" [checked]="c.laDauCoQuan" (change)="cap.set({ nguoiDungId: c.nguoiDungId, laDauCoQuan: true })" />
+              <span class="text-[13px] leading-tight"><b>Dấu cơ quan</b><br /><span class="text-[11px] text-on-surface-variant">Văn thư ký đóng dấu</span></span>
+            </label>
+          </div>
+          @if (canBoChon(); as cb) {
+            <div class="rounded-lg bg-surface-container-low px-3 py-2 text-[12px] text-on-surface-variant">
+              Chủ thể sẽ là <b class="text-on-surface">{{ c.laDauCoQuan ? cb.coQuan : cb.hoTen }}</b>
+              @if (!c.laDauCoQuan) {
+                ({{ cb.chucVu }}, {{ cb.donVi }})
+              }
+              @if (cb.chungThu?.trangThai === 'HOAT_DONG') {
+                <span class="block mt-1 text-amber-700 font-semibold">Chứng thư đang hoạt động của cán bộ này sẽ chuyển sang "Đã thu hồi".</span>
+              }
+              @if (!c.laDauCoQuan && !cb.chucVu) {
+                <span class="block mt-1 text-red-700 font-semibold">Cán bộ chưa có chức vụ – chưa cấp được chứng thư cá nhân.</span>
+              }
+            </div>
+          }
+          @if (loi()) {
+            <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+          }
+          <div class="flex justify-end gap-2">
+            <button type="button" (click)="cap.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+            <button type="button" (click)="xacNhanCap()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold">
+              {{ dangLuu() ? 'Đang cấp…' : 'Cấp chứng thư' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Thu hồi / khôi phục -->
+  @if (doi(); as c) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="doi.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1">{{ c.trangThai === 'HOAT_DONG' ? 'Thu hồi chứng thư' : 'Khôi phục chứng thư' }}</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">
+          @if (c.trangThai === 'HOAT_DONG') {
+            Sau khi thu hồi, <b>{{ c.nguoiDung }}</b> không ký được văn bản bằng chứng thư này. Các chữ ký đã có không bị xóa.
+          } @else {
+            <b>{{ c.nguoiDung }}</b> ký lại được bằng chứng thư serial {{ c.soSerial }}.
+          }
+        </p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="doi.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button
+            type="button"
+            (click)="xacNhanDoi()"
+            [disabled]="dangLuu()"
+            class="px-4 py-2 rounded-lg text-[13px] font-semibold text-white"
+            [class]="c.trangThai === 'HOAT_DONG' ? 'bg-error' : 'bg-emerald-600'"
+          >
+            {{ c.trangThai === 'HOAT_DONG' ? 'Thu hồi' : 'Khôi phục' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

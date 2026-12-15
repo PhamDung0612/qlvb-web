@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity ChungThuSo.
+    -->
+    <changeSet id="20231223220856-1" author="jhipster">
+        <createTable tableName="chung_thu_so" remarks="Chứng thư số của người ký; tệp .p12 nằm trên máy chủ, không trả ra API">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="so_serial" type="varchar(100)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_chung_thu_so__so_serial" />
+            </column>
+            <column name="chu_the" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="to_chuc_cap" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="hieu_luc_tu" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="hieu_luc_den" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="duong_dan_tep" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="mat_khau_tep" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="trang_thai" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="nguoi_dung_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="chung_thu_so" columnName="hieu_luc_tu" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="chung_thu_so" columnName="hieu_luc_den" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20231223220856-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/chung_thu_so.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="chung_thu_so"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="so_serial" type="string"/>
+            <column name="chu_the" type="string"/>
+            <column name="to_chuc_cap" type="string"/>
+            <column name="hieu_luc_tu" type="date"/>
+            <column name="hieu_luc_den" type="date"/>
+            <column name="duong_dan_tep" type="string"/>
+            <column name="mat_khau_tep" type="string"/>
+            <column name="trang_thai" type="string"/>
+            <column name="nguoi_dung_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

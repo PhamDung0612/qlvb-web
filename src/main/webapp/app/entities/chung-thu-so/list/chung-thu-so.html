@@ -1,0 +1,153 @@
+<div>
+  <h2 id="page-heading" data-cy="ChungThuSoHeading">
+    <span jhiTranslate="qlvbApp.chungThuSo.home.title">Chung Thu Sos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.chungThuSo.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-chung-thu-so"
+        [routerLink]="['/chung-thu-so/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.chungThuSo.home.createLabel">Thêm mới một Chung Thu So</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (chungThuSos().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.chungThuSo.home.notFound">No Chung Thu Sos found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="soSerial">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.soSerial">So Serial</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="chuThe">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.chuThe">Chu The</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="toChucCap">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.toChucCap">To Chuc Cap</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="hieuLucTu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.hieuLucTu">Hieu Luc Tu</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="hieuLucDen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.hieuLucDen">Hieu Luc Den</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="duongDanTep">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.duongDanTep">Duong Dan Tep</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="matKhauTep">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.matKhauTep">Mat Khau Tep</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="trangThai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.trangThai">Trang Thai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiDung.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chungThuSo.nguoiDung">Nguoi Dung</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (chungThuSo of chungThuSos(); track trackId(chungThuSo)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/chung-thu-so', chungThuSo.id, 'view']">{{ chungThuSo.id }}</a></td>
+          <td>{{ chungThuSo.soSerial }}</td>
+          <td>{{ chungThuSo.chuThe }}</td>
+          <td>{{ chungThuSo.toChucCap }}</td>
+          <td>{{ chungThuSo.hieuLucTu | formatMediumDatetime }}</td>
+          <td>{{ chungThuSo.hieuLucDen | formatMediumDatetime }}</td>
+          <td>{{ chungThuSo.duongDanTep }}</td>
+          <td>{{ chungThuSo.matKhauTep ? '••••••' : '' }}</td>
+          <td [jhiTranslate]="'qlvbApp.TrangThaiChungThu.' + (chungThuSo.trangThai ?? 'null')">
+            {{ {"null":"","HOAT_DONG":"HOAT_DONG","THU_HOI":"THU_HOI"}[chungThuSo.trangThai ?? 'null'] }}
+          </td>
+          <td>
+            @if (chungThuSo.nguoiDung) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', chungThuSo.nguoiDung.id, 'view']">{{ chungThuSo.nguoiDung.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/chung-thu-so', chungThuSo.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/chung-thu-so', chungThuSo.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(chungThuSo)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

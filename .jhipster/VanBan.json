@@ -1,0 +1,128 @@
+{
+  "annotations": {
+    "changelogDate": "20231223221056"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Văn bản đi và đến dùng chung một bảng, phân biệt bằng huong; so = số đi hoặc số đến",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "huong",
+      "fieldType": "HuongVanBan",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DI,DEN"
+    },
+    {
+      "fieldName": "trichYeu",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "hinhThuc",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "doKhan",
+      "fieldType": "DoKhan",
+      "fieldTypeDocumentation": "Văn bản đi và đến dùng chung một bảng, phân biệt bằng huong; so = số đi hoặc số đến",
+      "fieldValues": "THUONG,KHAN,THUONG_KHAN,HOA_TOC"
+    },
+    {
+      "fieldName": "doMat",
+      "fieldType": "DoMat",
+      "fieldTypeDocumentation": "Độ mật văn bản (Luật Bảo vệ bí mật nhà nước)",
+      "fieldValues": "THUONG,MAT,TOI_MAT,TUYET_MAT"
+    },
+    {
+      "fieldName": "linhVuc",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "hanXuLy",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "ngayTao",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "so",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "soKyHieu",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "ngayVanBan",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "trangThai",
+      "fieldType": "TrangThaiVanBan",
+      "fieldTypeDocumentation": "Văn bản đi: DU_THAO → CHO_KY → DA_KY → DA_BAN_HANH (TRA_LAI). Văn bản đến: CHO_TIEP_NHAN → DA_VAO_SO (TU_CHOI)",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DU_THAO,CHO_KY,DA_KY,DA_BAN_HANH,TRA_LAI,CHO_TIEP_NHAN,DA_VAO_SO,TU_CHOI"
+    },
+    {
+      "fieldName": "lyDoTraLai",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    },
+    {
+      "fieldName": "coQuanBanHanh",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "ngayDen",
+      "fieldType": "LocalDate"
+    }
+  ],
+  "incrementalChangelog": false,
+  "jpaMetamodelFiltering": true,
+  "name": "VanBan",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "donVi",
+      "relationshipName": "donVi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "soVanBan",
+      "relationshipName": "soVanBan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiTao",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiXuLy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

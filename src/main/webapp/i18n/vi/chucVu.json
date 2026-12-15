@@ -1,0 +1,26 @@
+{
+  "qlvbApp": {
+    "chucVu": {
+      "home": {
+        "title": "Chức vụ",
+        "refreshListLabel": "Tải lại",
+        "createLabel": "Thêm chức vụ",
+        "createOrEditLabel": "Thêm mới / sửa chức vụ",
+        "notFound": "Chưa có chức vụ nào"
+      },
+      "created": "Đã thêm chức vụ (ID {{ param }})",
+      "updated": "Đã cập nhật chức vụ (ID {{ param }})",
+      "deleted": "Đã xóa chức vụ (ID {{ param }})",
+      "delete": {
+        "question": "Bạn chắc chắn muốn xóa chức vụ {{ id }}?"
+      },
+      "detail": {
+        "title": "Chức vụ"
+      },
+      "id": "ID",
+      "ma": "Mã",
+      "ten": "Tên chức vụ",
+      "capBac": "Cấp bậc"
+    }
+  }
+}

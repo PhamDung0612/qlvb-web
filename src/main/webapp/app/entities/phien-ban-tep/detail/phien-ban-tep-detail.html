@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (phienBanTep(); as phienBanTepRef) {
+    <div>
+      <h2 data-cy="phienBanTepDetailsHeading"><span jhiTranslate="qlvbApp.phienBanTep.detail.title">Phien Ban Tep</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ phienBanTepRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.phienBan">Phien Ban</span></dt>
+        <dd>
+          <span>{{ phienBanTepRef.phienBan }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.duongDan">Duong Dan</span></dt>
+        <dd>
+          <span>{{ phienBanTepRef.duongDan }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.maBam">Ma Bam</span></dt>
+        <dd>
+          <span>{{ phienBanTepRef.maBam }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.taoLuc">Tao Luc</span></dt>
+        <dd>
+          <span>{{ phienBanTepRef.taoLuc | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.tepVanBan">Tep Van Ban</span></dt>
+        <dd>
+          @if (phienBanTep()!.tepVanBan) {
+          <div>
+            <a [routerLink]="['/tep-van-ban', phienBanTep()!.tepVanBan?.id, 'view']">{{ phienBanTepRef.tepVanBan?.tenTep }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.phienBanTep.nguoiTao">Nguoi Tao</span></dt>
+        <dd>
+          @if (phienBanTep()!.nguoiTao) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', phienBanTep()!.nguoiTao?.id, 'view']">{{ phienBanTepRef.nguoiTao?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/phien-ban-tep', phienBanTepRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

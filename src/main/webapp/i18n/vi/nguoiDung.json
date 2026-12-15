@@ -1,0 +1,28 @@
+{
+  "qlvbApp": {
+    "nguoiDung": {
+      "home": {
+        "title": "Cán bộ",
+        "refreshListLabel": "Tải lại",
+        "createLabel": "Thêm cán bộ",
+        "createOrEditLabel": "Thêm mới / sửa cán bộ",
+        "notFound": "Chưa có cán bộ nào"
+      },
+      "created": "Đã thêm cán bộ (ID {{ param }})",
+      "updated": "Đã cập nhật cán bộ (ID {{ param }})",
+      "deleted": "Đã xóa cán bộ (ID {{ param }})",
+      "delete": {
+        "question": "Bạn chắc chắn muốn xóa cán bộ {{ id }}?"
+      },
+      "detail": {
+        "title": "Cán bộ"
+      },
+      "id": "ID",
+      "hoTen": "Họ và tên",
+      "soDienThoai": "Số điện thoại",
+      "user": "Tài khoản đăng nhập",
+      "donVi": "Đơn vị",
+      "chucVu": "Chức vụ"
+    }
+  }
+}

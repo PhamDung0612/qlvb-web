@@ -1,0 +1,32 @@
+{
+  "qlvbApp": {
+    "lichSuKy": {
+      "home": {
+        "title": "Lich Su Kies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Lich Su Ky",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Lich Su Ky",
+        "notFound": "No Lich Su Kies found"
+      },
+      "created": "Một Lich Su Ky mới được tạo với định danh {{ param }}",
+      "updated": "Một Lich Su Ky cập nhật với định danh {{ param }}",
+      "deleted": "Một Lich Su Ky đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Lich Su Ky {{ id }}?"
+      },
+      "detail": {
+        "title": "Lich Su Ky"
+      },
+      "id": "ID",
+      "loaiKy": "Loai Ky",
+      "thoiGian": "Thoi Gian",
+      "maBamTruoc": "Ma Bam Truoc",
+      "maBamSau": "Ma Bam Sau",
+      "ketQua": "Ket Qua",
+      "thongBao": "Thong Bao",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiDung": "Nguoi Dung",
+      "chungThuSo": "Chung Thu So"
+    }
+  }
+}

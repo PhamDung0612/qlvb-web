@@ -1,0 +1,98 @@
+<div>
+  <h2 id="page-heading" data-cy="ChucVuHeading">
+    <span jhiTranslate="qlvbApp.chucVu.home.title">Chuc Vus</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.chucVu.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-chuc-vu"
+        [routerLink]="['/chuc-vu/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.chucVu.home.createLabel">Thêm mới một Chuc Vu</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (chucVus().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.chucVu.home.notFound">No Chuc Vus found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ma">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chucVu.ma">Ma</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chucVu.ten">Ten</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="capBac">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.chucVu.capBac">Cap Bac</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (chucVu of chucVus(); track trackId(chucVu)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/chuc-vu', chucVu.id, 'view']">{{ chucVu.id }}</a></td>
+          <td>{{ chucVu.ma }}</td>
+          <td>{{ chucVu.ten }}</td>
+          <td>{{ chucVu.capBac }}</td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/chuc-vu', chucVu.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/chuc-vu', chucVu.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(chucVu)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

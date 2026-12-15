@@ -1,0 +1,31 @@
+{
+  "qlvbApp": {
+    "donViNhan": {
+      "home": {
+        "title": "Don Vi Nhans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Don Vi Nhan",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Don Vi Nhan",
+        "notFound": "No Don Vi Nhans found"
+      },
+      "created": "Một Don Vi Nhan mới được tạo với định danh {{ param }}",
+      "updated": "Một Don Vi Nhan cập nhật với định danh {{ param }}",
+      "deleted": "Một Don Vi Nhan đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Don Vi Nhan {{ id }}?"
+      },
+      "detail": {
+        "title": "Don Vi Nhan"
+      },
+      "id": "ID",
+      "trangThai": "Trang Thai",
+      "ngayGui": "Ngay Gui",
+      "ngayNhan": "Ngay Nhan",
+      "ketQuaKiemTra": "Ket Qua Kiem Tra",
+      "ghiChu": "Ghi Chu",
+      "vanBanDi": "Van Ban Di",
+      "donVi": "Don Vi",
+      "vanBanDen": "Van Ban Den"
+    }
+  }
+}

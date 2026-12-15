@@ -1,0 +1,46 @@
+{
+  "annotations": {
+    "changelogDate": "20231223220956"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Sổ văn bản đi/đến theo đơn vị và năm; soHienTai tăng khi cấp số (khóa dòng)",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "ten",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "loai",
+      "fieldType": "HuongVanBan",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DI,DEN"
+    },
+    {
+      "fieldName": "nam",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "soHienTai",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "SoVanBan",
+  "relationships": [
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "donVi",
+      "relationshipName": "donVi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

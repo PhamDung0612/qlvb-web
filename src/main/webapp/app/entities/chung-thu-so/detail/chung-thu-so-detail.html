@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (chungThuSo(); as chungThuSoRef) {
+    <div>
+      <h2 data-cy="chungThuSoDetailsHeading"><span jhiTranslate="qlvbApp.chungThuSo.detail.title">Chung Thu So</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.soSerial">So Serial</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.soSerial }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.chuThe">Chu The</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.chuThe }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.toChucCap">To Chuc Cap</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.toChucCap }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.hieuLucTu">Hieu Luc Tu</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.hieuLucTu | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.hieuLucDen">Hieu Luc Den</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.hieuLucDen | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.duongDanTep">Duong Dan Tep</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.duongDanTep }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.matKhauTep">Mat Khau Tep</span></dt>
+        <dd>
+          <span>{{ chungThuSoRef.matKhauTep ? '••••••' : '' }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.trangThai">Trang Thai</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.TrangThaiChungThu.' + (chungThuSoRef.trangThai ?? 'null')"
+            >{{ {"null":"","HOAT_DONG":"HOAT_DONG","THU_HOI":"THU_HOI"}[chungThuSoRef.trangThai ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chungThuSo.nguoiDung">Nguoi Dung</span></dt>
+        <dd>
+          @if (chungThuSo()!.nguoiDung) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', chungThuSo()!.nguoiDung?.id, 'view']">{{ chungThuSoRef.nguoiDung?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/chung-thu-so', chungThuSoRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

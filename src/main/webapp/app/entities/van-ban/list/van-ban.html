@@ -1,0 +1,276 @@
+<div>
+  <h2 id="page-heading" data-cy="VanBanHeading">
+    <span jhiTranslate="qlvbApp.vanBan.home.title">Van Bans</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.vanBan.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-van-ban"
+        [routerLink]="['/van-ban/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.vanBan.home.createLabel">Thêm mới một Van Ban</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (vanBans().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.vanBan.home.notFound">No Van Bans found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="huong">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.huong">Huong</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="trichYeu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.trichYeu">Trich Yeu</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="hinhThuc">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.hinhThuc">Hinh Thuc</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="doKhan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.doKhan">Do Khan</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="doMat">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.doMat">Do Mat</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="linhVuc">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.linhVuc">Linh Vuc</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="hanXuLy">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.hanXuLy">Han Xu Ly</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ngayTao">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.ngayTao">Ngay Tao</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="so">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.so">So</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="soKyHieu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.soKyHieu">So Ky Hieu</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ngayVanBan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.ngayVanBan">Ngay Van Ban</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="trangThai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.trangThai">Trang Thai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="lyDoTraLai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.lyDoTraLai">Ly Do Tra Lai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="coQuanBanHanh">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.coQuanBanHanh">Co Quan Ban Hanh</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ngayDen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.ngayDen">Ngay Den</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="donVi.ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.donVi">Don Vi</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="soVanBan.ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.soVanBan">So Van Ban</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiTao.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.nguoiTao">Nguoi Tao</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiXuLy.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.vanBan.nguoiXuLy">Nguoi Xu Ly</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (vanBan of vanBans(); track trackId(vanBan)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/van-ban', vanBan.id, 'view']">{{ vanBan.id }}</a></td>
+          <td [jhiTranslate]="'qlvbApp.HuongVanBan.' + (vanBan.huong ?? 'null')">
+            {{ {"null":"","DI":"DI","DEN":"DEN"}[vanBan.huong ?? 'null'] }}
+          </td>
+          <td>{{ vanBan.trichYeu }}</td>
+          <td>{{ vanBan.hinhThuc }}</td>
+          <td [jhiTranslate]="'qlvbApp.DoKhan.' + (vanBan.doKhan ?? 'null')">
+            {{ {"null":"","THUONG":"THUONG","KHAN":"KHAN","THUONG_KHAN":"THUONG_KHAN","HOA_TOC":"HOA_TOC"}[vanBan.doKhan ?? 'null'] }}
+          </td>
+          <td [jhiTranslate]="'qlvbApp.DoMat.' + (vanBan.doMat ?? 'null')">
+            {{ {"null":"","THUONG":"THUONG","MAT":"MAT","TOI_MAT":"TOI_MAT","TUYET_MAT":"TUYET_MAT"}[vanBan.doMat ?? 'null'] }}
+          </td>
+          <td>{{ vanBan.linhVuc }}</td>
+          <td>{{ vanBan.hanXuLy | formatMediumDate }}</td>
+          <td>{{ vanBan.ngayTao | formatMediumDatetime }}</td>
+          <td>{{ vanBan.so }}</td>
+          <td>{{ vanBan.soKyHieu }}</td>
+          <td>{{ vanBan.ngayVanBan | formatMediumDate }}</td>
+          <td [jhiTranslate]="'qlvbApp.TrangThaiVanBan.' + (vanBan.trangThai ?? 'null')">
+            {{
+            {"null":"","DU_THAO":"DU_THAO","CHO_KY":"CHO_KY","DA_KY":"DA_KY","DA_BAN_HANH":"DA_BAN_HANH","TRA_LAI":"TRA_LAI","CHO_TIEP_NHAN":"CHO_TIEP_NHAN","DA_VAO_SO":"DA_VAO_SO","TU_CHOI":"TU_CHOI"}[vanBan.trangThai
+            ?? 'null'] }}
+          </td>
+          <td>{{ vanBan.lyDoTraLai }}</td>
+          <td>{{ vanBan.coQuanBanHanh }}</td>
+          <td>{{ vanBan.ngayDen | formatMediumDate }}</td>
+          <td>
+            @if (vanBan.donVi) {
+            <div>
+              <a [routerLink]="['/don-vi', vanBan.donVi.id, 'view']">{{ vanBan.donVi.ten }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (vanBan.soVanBan) {
+            <div>
+              <a [routerLink]="['/so-van-ban', vanBan.soVanBan.id, 'view']">{{ vanBan.soVanBan.ten }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (vanBan.nguoiTao) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', vanBan.nguoiTao.id, 'view']">{{ vanBan.nguoiTao.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (vanBan.nguoiXuLy) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', vanBan.nguoiXuLy.id, 'view']">{{ vanBan.nguoiXuLy.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/van-ban', vanBan.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/van-ban', vanBan.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(vanBan)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @if (vanBans().length > 0) {
+  <div>
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems()"
+        [page]="page()"
+        [pageSize]="itemsPerPage()"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      />
+    </div>
+  </div>
+  }
+</div>

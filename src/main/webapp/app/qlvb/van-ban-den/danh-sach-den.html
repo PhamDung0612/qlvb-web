@@ -1,0 +1,222 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span class="text-outline-variant">/</span><span>Văn bản đến</span><span class="text-outline-variant">/</span>
+    <span class="text-primary font-semibold">{{ tieuDe() }}</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div class="flex items-center">
+      <h1 class="text-[20px] font-bold">{{ tieuDe() }}</h1>
+      <span class="text-[11px] bg-surface-container-high text-primary font-semibold px-2.5 py-0.5 rounded-full ml-3">{{ ds()?.length ?? 0 }} văn bản</span>
+    </div>
+  </div>
+
+  @if (loai() === 'cho-tiep-nhan') {
+    <div class="bg-blue-50 rounded-xl px-4 py-3 text-[12px] text-primary-container mb-4 flex gap-2">
+      <span class="material-symbols-outlined">fact_check</span>
+      <span
+        >Bấm <b>Vào sổ</b> để mở văn bản: hệ thống <b>tự kiểm tra mọi chữ ký số</b> (toàn vẹn, chữ ký cuối phủ toàn tệp, chứng thư do CA tin cậy cấp),
+        văn thư chọn sổ đến, đóng dấu đến và chuyển ngay lãnh đạo xử lý; chữ ký không hợp lệ thì từ chối và báo lại cơ quan gửi.</span
+      >
+    </div>
+  }
+
+  @if (ketQua(); as k) {
+    <div
+      class="rounded-xl px-4 py-3 text-[13px] mb-4 flex gap-2 border"
+      [class]="k.trangThai === 'DA_TIEP_NHAN' ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'"
+    >
+      <span class="material-symbols-outlined">{{ k.trangThai === 'DA_TIEP_NHAN' ? 'check_circle' : 'gpp_bad' }}</span>
+      <span>
+        <b>{{ k.trichYeu }}</b> –
+        {{ k.trangThai === 'DA_TIEP_NHAN' ? 'đã vào sổ, số đến ' + k.soDen + '.' : 'bị từ chối.' }}
+        <span class="block text-[12px]">{{ k.ghiChu }}</span>
+        @if (k.vanBanDenId) {
+          <a [routerLink]="['/van-ban', k.vanBanDenId]" class="text-[12px] font-semibold underline">Mở văn bản đến</a>
+        }
+      </span>
+    </div>
+  }
+  @if (loai() === 'cho-xu-ly' && ds()?.length) {
+    <div class="flex flex-wrap gap-1.5 mb-3">
+      @for (n of [['', 'Tất cả', ds()?.length ?? 0], ['XLC', 'Xử lý chính', demVaiTro().xlc], ['PH', 'Phối hợp', demVaiTro().ph]]; track n[0]) {
+        <button
+          type="button"
+          (click)="locVaiTro.set($any(n[0]))"
+          class="border text-[12px] font-semibold px-3 py-1 rounded-full"
+          [class]="locVaiTro() === n[0] ? 'bg-primary text-white border-primary' : 'bg-white text-on-surface-variant border-outline-variant/60'"
+        >
+          {{ n[1] }} ({{ n[2] }})
+        </button>
+      }
+    </div>
+  }
+  @if (loi()) {
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-[13px] mb-4">{{ loi() }}</div>
+  }
+
+  <!-- màn hẹp (cửa sổ nhỏ, điện thoại): mỗi văn bản một thẻ, nút thao tác nằm trong thẻ -->
+  <div class="xl:hidden flex flex-col gap-3">
+    @if (dsLoc(); as danhSach) {
+      @for (v of danhSach; track v.donViNhanId) {
+        <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0 text-[12px]">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <b class="text-on-surface">{{ v.soKyHieu }}</b>
+                <span class="text-on-surface-variant">
+                  @if (loai() === 'da-vao-so') {
+                    · số đến <b class="text-primary-container">{{ v.soDen }}</b> ({{ v.ngayNhan | date: 'dd/MM/yyyy' }})
+                  } @else {
+                    · gửi {{ v.ngayGui | date: 'HH:mm dd/MM/yyyy' }}
+                  }
+                </span>
+              </div>
+              <div class="text-on-surface-variant mt-0.5">{{ v.coQuanBanHanh }}</div>
+            </div>
+            <span
+              class="shrink-0 text-[11px] font-semibold rounded-full px-2 py-0.5 whitespace-nowrap"
+              [class]="v.ketQuaKiemTra === 'HOP_LE' ? 'bg-green-100 text-green-700' : v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'"
+              >{{ v.ketQuaKiemTra === 'HOP_LE' ? 'Hợp lệ' : v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'Không hợp lệ' : 'Chưa kiểm tra' }}</span
+            >
+          </div>
+          <div class="mt-2 text-[14px] leading-snug">
+            @if (v.vaiTro; as vt) {
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border mr-1 align-middle" [class]="nhanVaiTro[vt].mau" [title]="nhanVaiTro[vt].ten">{{ nhanVaiTro[vt].ma }}</span>
+            }
+            <a
+              [routerLink]="loai() === 'cho-tiep-nhan' && laVanThu() ? ['/van-ban-den/vao-so', v.donViNhanId] : ['/van-ban', v.vanBanDenId ?? v.vanBanDiId]"
+              class="font-semibold hover:text-primary-container hover:underline"
+              >{{ v.trichYeu }}</a
+            >
+          </div>
+          @if (v.ghiChu && loai() !== 'cho-tiep-nhan') {
+            <div class="text-[11px] mt-1" [class]="v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'text-red-700' : 'text-on-surface-variant'">{{ v.ghiChu }}</div>
+          }
+          <div class="mt-3 pt-3 border-t border-outline-variant/30 flex justify-end">
+            <ng-container *ngTemplateOutlet="thaoTac; context: { $implicit: v }" />
+          </div>
+        </div>
+      } @empty {
+        <div class="bg-white rounded-xl border border-outline-variant/40 text-center py-12 text-on-surface-variant">
+          <span class="material-symbols-outlined text-4xl block mb-1 text-outline">inbox</span>Không có văn bản
+        </div>
+      }
+    } @else {
+      <div class="text-center py-10 text-on-surface-variant">Đang tải...</div>
+    }
+  </div>
+
+  <ng-template #thaoTac let-v>
+                @if (loai() === 'cho-tiep-nhan' && laVanThu()) {
+                  <div class="inline-flex items-center gap-2">
+                    <a
+                      [routerLink]="['/van-ban-den/vao-so', v.donViNhanId]"
+                      class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg bg-primary-container hover:bg-primary text-white text-[12px] font-semibold whitespace-nowrap shadow-sm transition-colors"
+                    >
+                      <span class="material-symbols-outlined text-[16px] leading-none">move_to_inbox</span>Vào sổ
+                    </a>
+                    <button
+                      type="button"
+                      (click)="tuChoi.set(v)"
+                      class="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-lg border border-red-200 bg-white hover:bg-red-50 text-red-700 text-[12px] font-semibold whitespace-nowrap transition-colors"
+                    >
+                      <span class="material-symbols-outlined text-[16px] leading-none">block</span>Từ chối
+                    </button>
+                  </div>
+                } @else if (v.vaiTro === 'PH') {
+                  <a [routerLink]="['/van-ban', v.vanBanDenId]" class="text-[11px] font-semibold text-blue-700 whitespace-nowrap">Cho ý kiến →</a>
+                } @else {
+                  <a [routerLink]="['/van-ban', v.vanBanDenId ?? v.vanBanDiId]" class="text-[11px] font-semibold text-primary-container">Xem →</a>
+                }
+  </ng-template>
+
+  <div class="hidden xl:block bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 overflow-x-auto">
+    <table class="w-full text-[12px]">
+      <thead>
+        <tr class="bg-primary-container text-white text-left">
+          <th class="px-3 py-2.5">{{ loai() === 'da-vao-so' ? 'Số đến' : 'Ngày gửi' }}</th>
+          <th class="px-3 py-2.5">Số ký hiệu</th>
+          <th class="px-3 py-2.5">Cơ quan ban hành</th>
+          <th class="px-3 py-2.5">Trích yếu</th>
+          <th class="px-3 py-2.5 whitespace-nowrap">Kiểm tra chữ ký</th>
+          <th class="px-3 py-2.5 whitespace-nowrap text-right">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (dsLoc(); as danhSach) {
+          @for (v of danhSach; track v.donViNhanId) {
+            <tr class="border-t border-outline-variant/30 align-top hover:bg-surface-container-low/60">
+              <td class="px-3 py-3 whitespace-nowrap">
+                @if (loai() === 'da-vao-so') {
+                  <b class="text-primary-container">{{ v.soDen }}</b>
+                  <div class="text-[11px] text-on-surface-variant">{{ v.ngayNhan | date: 'dd/MM/yyyy' }}</div>
+                } @else {
+                  {{ v.ngayGui | date: 'HH:mm dd/MM/yyyy' }}
+                }
+              </td>
+              <td class="px-3 py-3 whitespace-nowrap font-semibold">{{ v.soKyHieu }}</td>
+              <td class="px-3 py-3">{{ v.coQuanBanHanh }}</td>
+              <td class="px-3 py-3 min-w-[260px]">
+                @if (v.vaiTro; as vt) {
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border mr-1" [class]="nhanVaiTro[vt].mau" [title]="nhanVaiTro[vt].ten">{{ nhanVaiTro[vt].ma }}</span>
+                }
+                <!-- chờ tiếp nhận: văn thư bấm tên văn bản là mở luôn màn Vào sổ (chưa có văn bản đến để xem chi tiết) -->
+                <a
+                  [routerLink]="loai() === 'cho-tiep-nhan' && laVanThu() ? ['/van-ban-den/vao-so', v.donViNhanId] : ['/van-ban', v.vanBanDenId ?? v.vanBanDiId]"
+                  class="font-semibold hover:text-primary-container hover:underline"
+                  >{{ v.trichYeu }}</a
+                >
+                @if (v.ghiChu && loai() !== 'cho-tiep-nhan') {
+                  <div class="text-[11px] mt-0.5" [class]="v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'text-red-700' : 'text-on-surface-variant'">{{ v.ghiChu }}</div>
+                }
+              </td>
+              <td class="px-3 py-3">
+                <span
+                  class="text-[11px] font-semibold rounded-full px-2 py-0.5 whitespace-nowrap"
+                  [class]="v.ketQuaKiemTra === 'HOP_LE' ? 'bg-green-100 text-green-700' : v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600'"
+                  >{{ v.ketQuaKiemTra === 'HOP_LE' ? 'Hợp lệ' : v.ketQuaKiemTra === 'KHONG_HOP_LE' ? 'Không hợp lệ' : 'Chưa kiểm tra' }}</span
+                >
+              </td>
+              <td class="px-3 py-3 whitespace-nowrap text-right">
+                <ng-container *ngTemplateOutlet="thaoTac; context: { $implicit: v }" />
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center py-12 text-on-surface-variant">
+                <span class="material-symbols-outlined text-4xl block mb-1 text-outline">inbox</span>Không có văn bản
+              </td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td colspan="6" class="text-center py-10 text-on-surface-variant">Đang tải...</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (tuChoi(); as v) {
+    <div class="fixed inset-0 z-[1050] bg-slate-900/50 flex items-center justify-center p-6">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+        <h3 class="text-[17px] font-bold mb-1">Từ chối tiếp nhận</h3>
+        <p class="text-[12px] text-on-surface-variant mb-3">{{ v.soKyHieu }} – {{ v.trichYeu }}</p>
+        <textarea
+          rows="3"
+          [ngModel]="lyDo()"
+          (ngModelChange)="lyDo.set($event)"
+          placeholder="Lý do từ chối (gửi sai nơi nhận, thiếu phụ lục...)"
+          class="w-full border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px]"
+        ></textarea>
+        <div class="flex justify-end gap-2 mt-4">
+          <button type="button" (click)="tuChoi.set(null)" class="bg-surface-container-low text-[13px] font-semibold px-4 py-2 rounded-lg">Hủy</button>
+          <button type="button" (click)="xacNhanTuChoi()" [disabled]="!lyDo().trim()" class="bg-red-600 text-white text-[13px] font-semibold px-4 py-2 rounded-lg">
+            Từ chối
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

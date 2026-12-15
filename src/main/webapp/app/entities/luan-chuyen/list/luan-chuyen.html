@@ -1,0 +1,157 @@
+<div>
+  <h2 id="page-heading" data-cy="LuanChuyenHeading">
+    <span jhiTranslate="qlvbApp.luanChuyen.home.title">Luan Chuyens</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.luanChuyen.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-luan-chuyen"
+        [routerLink]="['/luan-chuyen/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.luanChuyen.home.createLabel">Thêm mới một Luan Chuyen</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (luanChuyens().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.luanChuyen.home.notFound">No Luan Chuyens found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="hanhDong">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.hanhDong">Hanh Dong</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="yKien">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.yKien">Y Kien</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="thoiGian">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.thoiGian">Thoi Gian</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="thoiGianXem">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.thoiGianXem">Thoi Gian Xem</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="thoiGianXuLy">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.thoiGianXuLy">Thoi Gian Xu Ly</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="vanBan.trichYeu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.vanBan">Van Ban</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiGui.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.nguoiGui">Nguoi Gui</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiNhan.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.luanChuyen.nguoiNhan">Nguoi Nhan</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (luanChuyen of luanChuyens(); track trackId(luanChuyen)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/luan-chuyen', luanChuyen.id, 'view']">{{ luanChuyen.id }}</a></td>
+          <td [jhiTranslate]="'qlvbApp.HanhDongLuanChuyen.' + (luanChuyen.hanhDong ?? 'null')">
+            {{
+            {"null":"","TRINH":"TRINH","TRA_LAI":"TRA_LAI","CHUYEN_VAN_THU":"CHUYEN_VAN_THU","CAP_SO":"CAP_SO","PHAT_HANH":"PHAT_HANH","LAY_LAI":"LAY_LAI","KET_THUC":"KET_THUC","PHOI_HOP":"PHOI_HOP","XEM_DE_BIET":"XEM_DE_BIET","CHO_Y_KIEN":"CHO_Y_KIEN","RA_SOAT_DAT":"RA_SOAT_DAT","RA_SOAT_KHONG_DAT":"RA_SOAT_KHONG_DAT","PHAT_HANH_NOI_BO":"PHAT_HANH_NOI_BO","XU_LY_LAI":"XU_LY_LAI"}[luanChuyen.hanhDong
+            ?? 'null'] }}
+          </td>
+          <td>{{ luanChuyen.yKien }}</td>
+          <td>{{ luanChuyen.thoiGian | formatMediumDatetime }}</td>
+          <td>{{ luanChuyen.thoiGianXem | formatMediumDatetime }}</td>
+          <td>{{ luanChuyen.thoiGianXuLy | formatMediumDatetime }}</td>
+          <td>
+            @if (luanChuyen.vanBan) {
+            <div>
+              <a [routerLink]="['/van-ban', luanChuyen.vanBan.id, 'view']">{{ luanChuyen.vanBan.trichYeu }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (luanChuyen.nguoiGui) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', luanChuyen.nguoiGui.id, 'view']">{{ luanChuyen.nguoiGui.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (luanChuyen.nguoiNhan) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', luanChuyen.nguoiNhan.id, 'view']">{{ luanChuyen.nguoiNhan.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/luan-chuyen', luanChuyen.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/luan-chuyen', luanChuyen.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(luanChuyen)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

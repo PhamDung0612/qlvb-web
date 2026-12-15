@@ -1,0 +1,85 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-chuc-vu-heading" data-cy="ChucVuCreateUpdateHeading" jhiTranslate="qlvbApp.chucVu.home.createOrEditLabel">
+        Thêm mới hoặc cập nhật Chuc Vu
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+
+        <div class="mb-3">
+          <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+        } @let maRef = editForm.get('ma')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ma" jhiTranslate="qlvbApp.chucVu.ma">Ma</label>
+          <input type="text" class="form-control" name="ma" id="field_ma" data-cy="ma" formControlName="ma" />
+          @if (maRef.invalid && (maRef.dirty || maRef.touched)) {
+          <div>
+            @if (maRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            } @if (maRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+              >Trường này không được vượt quá 50 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let tenRef = editForm.get('ten')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_ten" jhiTranslate="qlvbApp.chucVu.ten">Ten</label>
+          <input type="text" class="form-control" name="ten" id="field_ten" data-cy="ten" formControlName="ten" />
+          @if (tenRef.invalid && (tenRef.dirty || tenRef.touched)) {
+          <div>
+            @if (tenRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            } @if (tenRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+              >Trường này không được vượt quá 255 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let capBacRef = editForm.get('capBac')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_capBac" jhiTranslate="qlvbApp.chucVu.capBac">Cap Bac</label>
+          <input type="number" class="form-control" name="capBac" id="field_capBac" data-cy="capBac" formControlName="capBac" />
+          @if (capBacRef.invalid && (capBacRef.dirty || capBacRef.touched)) {
+          <div>
+            @if (capBacRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+            <small class="form-text text-danger" [hidden]="!capBacRef.errors?.number" jhiTranslate="entity.validation.number"
+              >Trường này phải là một số.</small
+            >
+          </div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

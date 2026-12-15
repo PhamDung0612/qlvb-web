@@ -1,0 +1,169 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span class="text-outline-variant">/</span><span>Ký số điện tử</span><span class="text-outline-variant">/</span>
+    <span class="text-primary font-semibold">Kiểm tra chữ ký</span>
+  </nav>
+  <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[26px] font-bold">Kiểm tra &amp; xác thực chữ ký số</h1>
+      <p class="text-[13px] text-on-surface-variant max-w-3xl">
+        Xác thực tính toàn vẹn của tệp PDF và hiệu lực của từng chữ ký: mã băm khớp nội dung đã ký, chữ ký cuối phủ toàn bộ tệp, chứng thư còn hạn tại
+        thời điểm ký và do tổ chức tin cậy cấp.
+      </p>
+    </div>
+    @if (tep()) {
+      <button type="button" (click)="boChon()" class="bg-white border border-outline-variant/50 text-[13px] font-semibold px-4 py-2 rounded-lg flex items-center gap-1">
+        <span class="material-symbols-outlined text-base">sync</span>Kiểm tra tệp khác
+      </button>
+    }
+  </div>
+
+  <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 mb-4">
+    <label
+      class="flex flex-col items-center justify-center gap-1 rounded-xl py-8 cursor-pointer border-2 border-dashed"
+      [class]="keoTha() ? 'border-primary-container bg-surface-container-low' : 'border-outline-variant/60 bg-slate-50'"
+      (dragover)="$event.preventDefault(); keoTha.set(true)"
+      (dragleave)="keoTha.set(false)"
+      (drop)="tha($event)"
+    >
+      <span class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-1">
+        <span class="material-symbols-outlined text-primary-container text-3xl">upload_file</span>
+      </span>
+      <span class="text-[14px] font-semibold">Kéo thả tệp PDF cần kiểm tra vào đây hoặc <span class="text-primary-container underline">nhấn để chọn tệp</span></span>
+      <span class="text-[12px] text-on-surface-variant">Định dạng .pdf · chuẩn chữ ký PAdES / adbe.pkcs7.detached · tối đa 20 MB</span>
+      <input type="file" accept="application/pdf" class="hidden" (change)="chon($any($event.target).files); $any($event.target).value = ''" />
+      @if (tep(); as f) {
+        <span class="mt-3 bg-white border border-outline-variant/40 rounded-lg px-4 py-2 flex items-center gap-3 shadow-sm">
+          <span class="material-symbols-outlined text-red-500 bg-red-50 rounded p-1">description</span>
+          <span class="text-left">
+            <span class="block text-[13px] font-semibold">{{ f.name }}</span>
+            <span class="block text-[11px] text-on-surface-variant">{{ kichThuoc(f.size) }}{{ luc() ? ' · kiểm tra lúc ' + (luc() | date: 'HH:mm:ss dd/MM/yyyy') : '' }}</span>
+          </span>
+          <span class="text-[11px] font-semibold text-primary-container bg-surface-container-low rounded-full px-2 py-0.5">{{
+            dangKiemTra() ? 'Đang phân tích...' : 'Đã phân tích'
+          }}</span>
+        </span>
+      }
+    </label>
+  </div>
+
+  @if (loi()) {
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-[13px] mb-4">{{ loi() }}</div>
+  }
+
+  @if (ketQua(); as kq) {
+    @if (kq.chuKy.length === 0) {
+      <div class="bg-amber-50 border-l-4 border-amber-500 rounded-xl px-5 py-4 mb-4">
+        <div class="text-[16px] font-bold text-amber-800">Tệp không có chữ ký số</div>
+        <div class="text-[13px] text-amber-900">Đây là tệp chưa ký hoặc chữ ký đã bị gỡ bỏ.</div>
+      </div>
+    } @else if (kq.tatCaHopLe && !coNoiThem()) {
+      <div class="bg-green-50 border-l-4 border-green-600 rounded-xl px-5 py-4 mb-4 flex gap-3">
+        <span class="material-symbols-outlined text-green-600 text-3xl icon-fill">verified</span>
+        <div>
+          <div class="text-[16px] font-bold text-green-800">Tất cả {{ kq.chuKy.length }} chữ ký hợp lệ – tệp toàn vẹn</div>
+          <div class="text-[13px] text-green-900">Nội dung không thay đổi kể từ lượt ký cuối; các chứng thư do CA tin cậy cấp và còn hiệu lực tại thời điểm ký.</div>
+        </div>
+      </div>
+    } @else {
+      <div class="bg-red-50 border-l-4 border-red-600 rounded-xl px-5 py-4 mb-4 flex gap-3">
+        <span class="w-11 h-11 shrink-0 rounded-xl bg-red-600 flex items-center justify-center"><span class="material-symbols-outlined text-white">gpp_bad</span></span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[16px] font-bold text-red-700">
+              {{ chuKyLoiDau() ? 'CẢNH BÁO: Tệp đã bị thay đổi sau khi ký!' : coNoiThem() ? 'Có nội dung được thêm sau chữ ký cuối' : 'Có chữ ký không hợp lệ' }}
+            </span>
+            @if (chuKyLoiDau()) {
+              <span class="text-[11px] font-bold bg-red-600 text-white rounded-full px-2.5 py-0.5">TÍNH TOÀN VẸN: KHÔNG HỢP LỆ</span>
+            }
+          </div>
+          <div class="text-[13px] text-red-900">
+            @if (chuKyLoiDau(); as c) {
+              Mã băm của phần dữ liệu đã ký không còn khớp với giá trị trong chữ ký thứ {{ c.stt }} ({{ c.nguoiKy }}). Văn bản không còn giá trị pháp lý,
+              cần ban hành lại.
+            } @else if (coNoiThem()) {
+              Các chữ ký vẫn đúng với phần đã ký, nhưng tệp có dữ liệu nối thêm sau lượt ký cuối mà không có chữ ký nào bảo đảm.
+            } @else {
+              Có chữ ký dùng chứng thư không do tổ chức tin cậy cấp hoặc đã hết hạn tại thời điểm ký.
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+      <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Tổng số chữ ký</div>
+        <div class="text-[30px] font-bold">{{ kq.chuKy.length }}</div>
+        <div class="text-[12px] text-primary-container">Thứ tự ký theo vị trí trong tệp</div>
+      </div>
+      <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Hiệu lực chứng thư</div>
+        <div class="text-[30px] font-bold">{{ soTinCay() }} / {{ kq.chuKy.length }}</div>
+        <div class="text-[12px] text-primary-container">Do CA tin cậy cấp, còn hạn lúc ký</div>
+      </div>
+      <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider" [class]="soToanVen() === kq.chuKy.length && !coNoiThem() ? 'text-green-700' : 'text-red-700'">
+          Tính toàn vẹn văn bản
+        </div>
+        <!-- nối thêm sau chữ ký cuối: phần đã ký còn nguyên nhưng phần thêm vào không được chữ ký nào bảo đảm -->
+        <div class="text-[30px] font-bold" [class]="soToanVen() === kq.chuKy.length && !coNoiThem() ? 'text-green-700' : 'text-red-700'">
+          {{ soToanVen() !== kq.chuKy.length ? 'Thất bại' : coNoiThem() ? 'Có phần thêm' : 'Nguyên vẹn' }}
+        </div>
+        <div class="text-[12px] text-on-surface-variant font-mono truncate" [title]="kq.maBam">SHA-256 {{ kq.maBam.slice(0, 24) }}…</div>
+      </div>
+    </div>
+
+    <h2 class="text-[17px] font-semibold flex items-center gap-2 mb-3">
+      <span class="material-symbols-outlined text-primary-container">history_edu</span>Chuỗi chữ ký trong tệp
+    </h2>
+    @for (c of kq.chuKy; track c.stt) {
+      <div class="bg-white rounded-xl border shadow-sm p-4 mb-3 flex gap-4" [class]="c.hopLe ? 'border-outline-variant/40' : 'border-red-300 border-l-4 border-l-red-600'">
+        <span
+          class="w-10 h-10 shrink-0 rounded-full flex items-center justify-center text-[16px] font-bold"
+          [class]="c.hopLe ? 'bg-surface-container-high text-primary-container' : 'bg-red-100 text-red-700'"
+          >{{ c.stt }}</span
+        >
+        <div class="flex-1">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-[15px] font-semibold">{{ c.nguoiKy }}</span>
+            <span class="text-[11px] rounded-full px-2 py-0.5" [class]="c.toanVen ? 'bg-green-50 text-green-700' : 'bg-red-100 text-red-700'">{{
+              c.toanVen ? '✓ Nguyên vẹn phần đã ký' : '⚠ Bị sửa sau khi ký'
+            }}</span>
+            <span class="text-[11px] rounded-full px-2 py-0.5" [class]="c.phuToanTep ? 'bg-blue-50 text-blue-700' : 'bg-slate-100 text-slate-600'">{{
+              c.phuToanTep ? 'Phủ toàn bộ tệp' : 'Có chữ ký / dữ liệu sau'
+            }}</span>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-[12px]">
+            <div>
+              <div class="text-on-surface-variant">Thời gian ký</div>
+              <div class="font-semibold">{{ c.thoiDiemKy | date: 'HH:mm:ss dd/MM/yyyy' }}</div>
+            </div>
+            <div>
+              <div class="text-on-surface-variant">Tổ chức cấp</div>
+              <div class="font-semibold">{{ c.toChucCap ?? '—' }}</div>
+            </div>
+            <div>
+              <div class="text-on-surface-variant">Số serial</div>
+              <div class="font-mono">{{ c.soSerial ?? '—' }}</div>
+            </div>
+            <div>
+              <div class="text-on-surface-variant">Chứng thư</div>
+              <div class="font-semibold" [class]="c.tinCay && c.conHan ? 'text-green-700' : 'text-red-700'">
+                {{ !c.tinCay ? 'CA không tin cậy' : !c.conHan ? 'Hết hạn lúc ký' : 'Hợp lệ tại thời điểm ký' }}
+              </div>
+            </div>
+          </div>
+          @if (c.loi) {
+            <div class="mt-2 bg-red-50 text-red-800 rounded-lg px-3 py-2 text-[12px]">{{ c.loi }}</div>
+          }
+        </div>
+        <div class="w-28 shrink-0 text-center flex flex-col items-center justify-center">
+          <span class="material-symbols-outlined text-3xl" [class]="c.hopLe ? 'text-green-600' : 'text-red-600'">{{ c.hopLe ? 'verified_user' : 'cancel' }}</span>
+          <span class="text-[11px] font-bold uppercase" [class]="c.hopLe ? 'text-green-700' : 'text-red-700'">{{ c.hopLe ? 'Hợp lệ' : 'Không hợp lệ' }}</span>
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,51 @@
+{
+  "annotations": {
+    "changelogDate": "20231223220756"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Hồ sơ cán bộ, gắn 1-1 với tài khoản đăng nhập (User của JHipster)",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "hoTen",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "soDienThoai",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "NguoiDung",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "user",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipWithBuiltInEntity": true
+    },
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "donVi",
+      "relationshipName": "donVi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "chucVu",
+      "relationshipName": "chucVu",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

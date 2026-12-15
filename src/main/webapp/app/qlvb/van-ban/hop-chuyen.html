@@ -1,0 +1,284 @@
+<div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-4" (click)="dong.emit()">
+  <div
+    class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Tiêu đề -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant/40">
+      <h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">{{ kieu() === 'van-thu' ? 'move_to_inbox' : 'forward' }}</span>
+        {{ tieuDe() }}
+      </h3>
+      <button type="button" class="p-1.5 rounded-full hover:bg-surface-container text-on-surface-variant" (click)="dong.emit()" title="Đóng">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-4 flex flex-col gap-4">
+      <!-- Thông tin văn bản -->
+      <section class="border border-outline-variant/40 rounded-xl">
+        <button
+          type="button"
+          class="w-full flex items-center justify-between px-4 py-2.5 font-label-md text-label-md text-on-surface"
+          (click)="moThongTin.set(!moThongTin())"
+        >
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-[20px]">description</span>Thông tin văn bản
+          </span>
+          <span class="material-symbols-outlined text-on-surface-variant">{{ moThongTin() ? 'expand_less' : 'expand_more' }}</span>
+        </button>
+        @if (moThongTin()) {
+          @let v = vanBan();
+          <dl class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-2 px-4 pb-3 font-body-sm text-body-sm">
+            <div>
+              <dt class="text-on-surface-variant">Mã văn bản</dt>
+              <dd class="text-on-surface font-medium">{{ v.ma }}</dd>
+            </div>
+            <div>
+              <dt class="text-on-surface-variant">Số, ký hiệu</dt>
+              <dd class="text-on-surface font-medium">{{ v.soKyHieu ?? 'Chưa cấp số' }}</dd>
+            </div>
+            <div>
+              <dt class="text-on-surface-variant">Hình thức · Độ khẩn</dt>
+              <dd class="text-on-surface font-medium">{{ v.hinhThuc ?? '—' }} · {{ v.doKhan ? tenDoKhan[v.doKhan] : 'Thường' }}</dd>
+            </div>
+            <div class="md:col-span-3">
+              <dt class="text-on-surface-variant">Trích yếu</dt>
+              <dd class="text-on-surface">{{ v.trichYeu }}</dd>
+            </div>
+          </dl>
+        }
+      </section>
+
+      <!-- Ý kiến xử lý -->
+      <section class="flex flex-col gap-1.5" [class.hidden]="laNoiBo()">
+        <div class="flex items-center justify-between">
+          <span class="font-label-md text-label-md text-on-surface font-semibold">Ý kiến xử lý</span>
+          <div class="relative">
+            <button
+              type="button"
+              class="flex items-center gap-1 px-3 py-1 rounded-lg border border-outline-variant/60 font-label-sm text-label-sm text-primary hover:bg-surface-container-low"
+              (click)="moMau.set(!moMau())"
+            >
+              <span class="material-symbols-outlined text-[18px]">list_alt</span>Chọn mẫu nhập
+            </button>
+            @if (moMau()) {
+              <div class="absolute right-0 mt-1 w-96 bg-surface-container-lowest border border-outline-variant/50 rounded-lg shadow-lg z-10 py-1">
+                @for (m of mauYKien(); track m) {
+                  <button type="button" class="w-full text-left px-3 py-2 font-body-sm text-body-sm hover:bg-surface-container-low" (click)="chonMau(m)">
+                    {{ m }}
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        </div>
+        <textarea
+          rows="3"
+          [maxlength]="toiDa"
+          [ngModel]="yKien()"
+          (ngModelChange)="yKien.set($event)"
+          class="w-full bg-surface-container-low p-3 rounded-lg font-body-md text-body-md outline-none focus:ring-2 focus:ring-primary/20"
+          placeholder="Nhập ý kiến chỉ đạo / nội dung chuyển"
+        ></textarea>
+        <span class="self-end font-body-sm text-body-sm text-on-surface-variant">{{ yKien().length }}/{{ toiDa }}</span>
+      </section>
+
+      <!-- Thông tin người nhận -->
+      <section class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <span class="font-label-md text-label-md text-on-surface font-semibold">Thông tin người nhận</span>
+          <div class="relative w-72">
+            <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+            <input
+              type="text"
+              [ngModel]="timKiem()"
+              (ngModelChange)="timKiem.set($event)"
+              placeholder="Tìm đơn vị, cán bộ…"
+              class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-surface-container-low font-body-sm text-body-sm outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </div>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">
+          @switch (kieu()) {
+            @case ('trinh') {
+              Xử lý chính là lãnh đạo nhận văn bản để ký / xử lý tiếp. Người phối hợp được cho ý kiến; người xem để biết chỉ nhận để theo dõi.
+            }
+            @case ('noi-bo') {
+              Chọn phòng ban (ô P.Ban) hoặc từng cán bộ nhận văn bản ban hành trong cơ quan. Người nhận thấy văn bản ở mục "Phối hợp / Xem để biết".
+            }
+            @case ('van-thu') {
+              Văn thư xử lý chính cấp số, ký đóng dấu và phát hành; mọi văn thư của cơ quan đều thấy văn bản.
+            }
+            @default {
+              Xử lý chính là lãnh đạo chỉ đạo xử lý văn bản đến. Người phối hợp được cho ý kiến; người xem để biết chỉ nhận để theo dõi.
+            }
+          }
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Cây đơn vị / cá nhân -->
+          <div class="lg:col-span-2 border border-outline-variant/40 rounded-xl overflow-hidden">
+            <div class="max-h-[46vh] overflow-y-auto">
+              <table class="w-full font-body-sm text-body-sm">
+                <thead class="sticky top-0 bg-surface-container text-on-surface-variant z-[1]">
+                  <tr>
+                    <th rowspan="2" class="text-left px-3 py-2 font-semibold border-b border-outline-variant/40">ĐƠN VỊ / CÁ NHÂN NHẬN</th>
+                    @if (!laNoiBo()) {
+                      <th rowspan="2" class="w-20 px-2 py-2 font-semibold border-b border-l border-outline-variant/40">Xử lý chính</th>
+                      <th colspan="2" class="px-2 pt-2 pb-1 font-semibold border-l border-outline-variant/40">Phối hợp</th>
+                    }
+                    <th colspan="2" class="px-2 pt-2 pb-1 font-semibold border-l border-outline-variant/40">{{ laNoiBo() ? 'Nhận văn bản' : 'Xem để biết' }}</th>
+                  </tr>
+                  <tr class="text-[11px]">
+                    @if (!laNoiBo()) {
+                      <th class="w-14 pb-1.5 font-medium border-b border-l border-outline-variant/40">P.Ban</th>
+                      <th class="w-14 pb-1.5 font-medium border-b border-outline-variant/40">C.Nhân</th>
+                    }
+                    <th class="w-14 pb-1.5 font-medium border-b border-l border-outline-variant/40">P.Ban</th>
+                    <th class="w-14 pb-1.5 font-medium border-b border-outline-variant/40">C.Nhân</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (n of nhom(); track n.ten) {
+                    <tr class="bg-surface-container-low/60 border-b border-outline-variant/30">
+                      <td class="px-2 py-1.5">
+                        <button type="button" class="flex items-center gap-1.5 font-semibold text-on-surface" (click)="doiThuGon(n)">
+                          <span class="material-symbols-outlined text-[18px] text-on-surface-variant">{{ dangThuGon(n) ? 'add_box' : 'indeterminate_check_box' }}</span>
+                          <span class="material-symbols-outlined text-[18px] text-primary">corporate_fare</span>
+                          {{ n.ten }}
+                          @if (soChonTrongDonVi(n) > 0) {
+                            <span class="ml-1 px-1.5 rounded-full bg-primary/10 text-primary text-[11px]">{{ soChonTrongDonVi(n) }}</span>
+                          }
+                        </button>
+                      </td>
+                      @if (!laNoiBo()) {
+                        <td class="border-l border-outline-variant/30"></td>
+                        <td class="text-center border-l border-outline-variant/30">
+                          <input type="checkbox" class="accent-primary" title="Cả đơn vị phối hợp" [checked]="caDonVi(n, 'PHOI_HOP')" (change)="datCaDonVi(n, 'PHOI_HOP', $any($event.target).checked)" />
+                        </td>
+                        <td></td>
+                      }
+                      <td class="text-center border-l border-outline-variant/30">
+                        <input type="checkbox" class="accent-primary" title="Cả đơn vị xem để biết" [checked]="caDonVi(n, 'XEM')" (change)="datCaDonVi(n, 'XEM', $any($event.target).checked)" />
+                      </td>
+                      <td></td>
+                    </tr>
+                    @if (!dangThuGon(n)) {
+                      @for (c of n.thanhVien; track c.id) {
+                        <tr class="border-b border-outline-variant/20 hover:bg-surface-container-low/40" [class.bg-primary-fixed]="vaiTroCua(c.id) === 'CHINH'">
+                          <td class="pl-10 pr-2 py-1.5">
+                            <div class="flex items-center gap-2">
+                              <span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+                              <span class="flex flex-col leading-tight">
+                                <span class="text-on-surface">{{ c.hoTen }}</span>
+                                <span class="text-[11px] text-on-surface-variant">{{ c.chucVu }}</span>
+                              </span>
+                            </div>
+                          </td>
+                          @if (!laNoiBo()) {
+                          <td class="text-center border-l border-outline-variant/20">
+                            @if (duocChonChinh(c.id)) {
+                              <input
+                                type="radio"
+                                name="xuLyChinh"
+                                class="accent-primary"
+                                [checked]="vaiTroCua(c.id) === 'CHINH'"
+                                (change)="datVaiTro(c.id, 'CHINH', true)"
+                              />
+                            }
+                          </td>
+                          <td class="border-l border-outline-variant/20"></td>
+                          <td class="text-center">
+                            <input type="checkbox" class="accent-primary" [checked]="vaiTroCua(c.id) === 'PHOI_HOP'" (change)="datVaiTro(c.id, 'PHOI_HOP', $any($event.target).checked)" />
+                          </td>
+                          }
+                          <td class="border-l border-outline-variant/20"></td>
+                          <td class="text-center">
+                            <input type="checkbox" class="accent-primary" [checked]="vaiTroCua(c.id) === 'XEM'" (change)="datVaiTro(c.id, 'XEM', $any($event.target).checked)" />
+                          </td>
+                        </tr>
+                      }
+                    }
+                  } @empty {
+                    <tr>
+                      <td colspan="6" class="px-3 py-6 text-center" [class]="loiTai() ? 'text-error' : 'text-on-surface-variant'">
+                        {{ canBo() === null ? 'Đang tải danh sách cán bộ…' : (loiTai() ?? (timKiem() ? 'Không tìm thấy cán bộ phù hợp' : 'Cơ quan chưa có cán bộ nào khác')) }}
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Danh sách nhận -->
+          <div class="border border-outline-variant/40 rounded-xl flex flex-col max-h-[46vh]">
+            <div class="flex items-center justify-between px-3 py-2 bg-surface-container border-b border-outline-variant/40 rounded-t-xl">
+              <span class="font-label-sm text-label-sm font-semibold text-on-surface-variant">DANH SÁCH NHẬN ({{ danhSachNhan().length }})</span>
+              <button
+                type="button"
+                class="font-label-sm text-label-sm text-error disabled:opacity-40"
+                [disabled]="danhSachNhan().length === 0"
+                (click)="xoaTatCa()"
+              >
+                Xóa tất cả
+              </button>
+            </div>
+            <ul class="flex-1 overflow-y-auto divide-y divide-outline-variant/20">
+              @for (n of danhSachNhan(); track n.canBo.id) {
+                <li class="flex items-start gap-2 px-3 py-2">
+                  <span class="flex-1 flex flex-col leading-tight">
+                    <span class="font-body-sm text-body-sm text-on-surface font-medium">{{ n.canBo.hoTen }}</span>
+                    <span class="text-[11px] text-on-surface-variant">{{ n.canBo.chucVu }} · {{ n.canBo.donVi }}</span>
+                  </span>
+                  <span
+                    class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                    [class]="
+                      n.vaiTro === 'CHINH'
+                        ? 'bg-primary text-on-primary'
+                        : n.vaiTro === 'PHOI_HOP'
+                          ? 'bg-tertiary-fixed text-on-tertiary-fixed'
+                          : 'bg-surface-container-high text-on-surface-variant'
+                    "
+                    >{{ laNoiBo() ? 'Nhận' : tenVaiTro[n.vaiTro] }}</span
+                  >
+                  <button type="button" class="shrink-0 text-on-surface-variant hover:text-error" title="Bỏ chọn" (click)="boChon(n.canBo.id)">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </li>
+              } @empty {
+                <li class="px-3 py-6 text-center font-body-sm text-body-sm text-on-surface-variant">Chưa chọn người nhận</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      @if (loiChon() ?? loi(); as l) {
+        <div class="bg-error-container/50 text-on-error-container rounded-lg px-3 py-2 font-body-sm text-body-sm">{{ l }}</div>
+      }
+    </div>
+
+    <!-- Nút -->
+    <div class="flex items-center justify-between gap-2 px-6 py-3 border-t border-outline-variant/40 bg-surface-container-low/50">
+      <span class="font-body-sm text-body-sm text-on-surface-variant">
+        @if (nguoiXuLyChinh(); as c) {
+          Xử lý chính: <b class="text-on-surface">{{ c.hoTen }}</b>
+        }
+      </span>
+      <div class="flex gap-2">
+        <button type="button" (click)="dong.emit()" class="px-4 py-2 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md">Đóng</button>
+        <button
+          type="button"
+          (click)="xacNhan()"
+          [disabled]="dangXuLy() || canBo() === null"
+          class="px-5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center gap-1.5 disabled:opacity-60"
+        >
+          <span class="material-symbols-outlined text-[18px]">send</span>
+          {{ laNoiBo() ? 'Xác nhận' : dangXuLy() ? 'Đang chuyển…' : kieu() === 'trinh' ? 'Trình' : 'Chuyển' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

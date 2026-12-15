@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Bảng tự viết (không sinh từ JDL): lượt ký ngoài hệ thống bằng VNPT SmartCA (tải về – ký trên ứng dụng – tải lên).
+    -->
+    <changeSet id="20261208100000-1" author="qlvb">
+        <createTable tableName="giao_dich_ky_ngoai">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="tep_van_ban_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="nguoi_dung_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="chung_thu_so_id" type="bigint"/>
+            <column name="ma_bam_giao" type="varchar(64)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tao_luc" type="${datetimeType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="han_luc" type="${datetimeType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="trang_thai" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="giao_dich_ky_ngoai" baseColumnNames="tep_van_ban_id"
+                                 constraintName="fk_gdkn__tep_van_ban_id" referencedTableName="tep_van_ban" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="giao_dich_ky_ngoai" baseColumnNames="nguoi_dung_id"
+                                 constraintName="fk_gdkn__nguoi_dung_id" referencedTableName="nguoi_dung" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="giao_dich_ky_ngoai" baseColumnNames="chung_thu_so_id"
+                                 constraintName="fk_gdkn__chung_thu_so_id" referencedTableName="chung_thu_so" referencedColumnNames="id"/>
+        <createIndex tableName="giao_dich_ky_ngoai" indexName="idx_gdkn__tep_trang_thai">
+            <column name="tep_van_ban_id"/>
+            <column name="trang_thai"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

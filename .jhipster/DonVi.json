@@ -1,0 +1,39 @@
+{
+  "annotations": {
+    "changelogDate": "20231223220556"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Cây đơn vị: mỗi đơn vị giữ đơn vị cha (parent)",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "ma",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "ten",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "thuTu",
+      "fieldType": "Integer"
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "DonVi",
+  "relationships": [
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "donVi",
+      "relationshipName": "parent",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

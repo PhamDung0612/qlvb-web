@@ -1,0 +1,378 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><a routerLink="/quan-tri" class="hover:text-primary">Quản trị</a><span>/</span>
+    <span class="text-primary font-semibold">Cán bộ &amp; tài khoản</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[20px] font-bold">Cán bộ &amp; tài khoản</h1>
+      <p class="text-[13px] text-on-surface-variant">Hồ sơ cán bộ, tài khoản đăng nhập và vai trò trong luồng ký số.</p>
+    </div>
+    <button type="button" (click)="moThem()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[18px]">person_add</span>Thêm cán bộ
+    </button>
+  </div>
+
+  @if (thongBao()) {
+    <div class="mb-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center justify-between gap-2">
+      <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">check_circle</span>{{ thongBao() }}</span>
+      <button type="button" (click)="thongBao.set(null)"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  }
+
+  <!-- Bộ lọc -->
+  <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 mb-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="relative flex-1 min-w-[220px]">
+        <span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant">search</span>
+        <input
+          [ngModel]="tim()"
+          (ngModelChange)="tim.set($event)"
+          placeholder="Tìm họ tên, tên đăng nhập, email, đơn vị…"
+          class="w-full pl-8 pr-3 py-2 rounded-lg border border-outline-variant/60 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+        />
+      </div>
+      <select [ngModel]="locCoQuan()" (ngModelChange)="locCoQuan.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+        <option [ngValue]="null">Tất cả cơ quan</option>
+        @for (cq of coQuan(); track cq.id) {
+          <option [ngValue]="cq.id">{{ cq.ten }}</option>
+        }
+      </select>
+      <select [ngModel]="locVaiTro()" (ngModelChange)="locVaiTro.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+        <option value="">Mọi vai trò</option>
+        @for (v of dsVaiTro; track v) {
+          <option [value]="v">{{ tenVaiTro[v] }}</option>
+        }
+      </select>
+    </div>
+    <div class="flex flex-wrap gap-1.5 mt-3 text-[12px]">
+      @for (
+        n of [
+          ['', 'Tất cả', thongKe().tong],
+          ['hoat-dong', 'Đang hoạt động', thongKe().hoatDong],
+          ['khoa', 'Đang khóa', thongKe().khoa],
+          ['chua-co', 'Chưa có tài khoản', thongKe().chuaCo],
+        ];
+        track n[0]
+      ) {
+        <button
+          type="button"
+          (click)="locTrangThai.set($any(n[0]))"
+          class="px-3 py-1 rounded-full border font-semibold"
+          [class]="locTrangThai() === n[0] ? 'bg-primary text-on-primary border-primary' : 'bg-white border-outline-variant/60 text-on-surface-variant'"
+        >
+          {{ n[1] }} ({{ n[2] }})
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-x-auto">
+    <table class="w-full text-[13px] min-w-[900px]">
+      <thead class="bg-surface-container-low text-on-surface-variant text-[12px]">
+        <tr>
+          <th class="text-left px-4 py-2.5">Cán bộ</th>
+          <th class="text-left px-4 py-2.5">Đơn vị · chức vụ</th>
+          <th class="text-left px-4 py-2.5">Vai trò</th>
+          <th class="text-left px-4 py-2.5">Chứng thư số</th>
+          <th class="text-left px-4 py-2.5">Tài khoản</th>
+          <th class="px-4 py-2.5 w-36"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/20">
+        @for (c of loc(); track c.id) {
+          <tr class="hover:bg-surface-container-low/40" [class.opacity-60]="trangThai(c) === 'khoa'">
+            <td class="px-4 py-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-primary-fixed text-primary font-bold flex items-center justify-center shrink-0">{{ chuCai(c.hoTen) }}</span>
+                <div class="leading-tight min-w-0">
+                  <div class="font-semibold truncate">
+                    {{ c.hoTen }}
+                    @if (laToi(c)) {
+                      <span class="text-[10px] font-semibold text-primary">(bạn)</span>
+                    }
+                  </div>
+                  <div class="text-[11px] text-on-surface-variant font-mono truncate">{{ c.login ?? '— chưa có tài khoản —' }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-2.5 leading-tight">
+              <div>{{ c.donVi ?? '—' }}</div>
+              <div class="text-[11px] text-on-surface-variant">{{ c.chucVu ?? 'Chưa có chức vụ' }} · {{ c.coQuan }}</div>
+            </td>
+            <td class="px-4 py-2.5">
+              <div class="flex flex-wrap gap-1">
+                @for (v of c.vaiTro; track v) {
+                  <span class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold" [class]="mauVaiTro[v]">{{ tenVaiTro[v] }}</span>
+                } @empty {
+                  <span class="text-[12px] text-on-surface-variant">—</span>
+                }
+              </div>
+            </td>
+            <td class="px-4 py-2.5">
+              @if (c.chungThu; as ct) {
+                @let n = soNgayCon(ct.hieuLucDen);
+                <span
+                  class="inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                  [class]="
+                    ct.trangThai !== 'HOAT_DONG' || (n !== null && n < 0)
+                      ? 'bg-red-100 text-red-700'
+                      : n !== null && n <= 30
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-emerald-100 text-emerald-800'
+                  "
+                >
+                  {{ ct.trangThai !== 'HOAT_DONG' ? 'Đã thu hồi' : n !== null && n < 0 ? 'Hết hạn' : 'Còn ' + n + ' ngày' }}
+                </span>
+              } @else {
+                <span class="text-[12px] text-on-surface-variant">Chưa có</span>
+              }
+            </td>
+            <td class="px-4 py-2.5">
+              @switch (trangThai(c)) {
+                @case ('hoat-dong') {
+                  <span class="inline-flex items-center gap-1 text-[12px] text-emerald-700 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Hoạt động</span>
+                }
+                @case ('khoa') {
+                  <span class="inline-flex items-center gap-1 text-[12px] text-red-700 font-semibold"><span class="material-symbols-outlined text-[16px]">lock</span>Đang khóa</span>
+                }
+                @default {
+                  <span class="text-[12px] text-on-surface-variant">Chưa có</span>
+                }
+              }
+            </td>
+            <td class="px-4 py-2.5 text-right whitespace-nowrap">
+              <button type="button" (click)="moSua(c)" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant" title="Sửa">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              @if (c.login) {
+                <button type="button" (click)="moDatLai(c)" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant" title="Đặt lại mật khẩu">
+                  <span class="material-symbols-outlined text-[18px]">lock_reset</span>
+                </button>
+                @if (!laToi(c)) {
+                  <button
+                    type="button"
+                    (click)="loi.set(null); khoa.set(c)"
+                    class="p-1.5 rounded hover:bg-surface-container"
+                    [class]="c.kichHoat ? 'text-error' : 'text-emerald-700'"
+                    [title]="c.kichHoat ? 'Khóa tài khoản' : 'Mở khóa'"
+                  >
+                    <span class="material-symbols-outlined text-[18px]">{{ c.kichHoat ? 'lock' : 'lock_open' }}</span>
+                  </button>
+                }
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="px-4 py-8 text-center text-on-surface-variant">{{ ds() === null ? 'Đang tải…' : 'Không có cán bộ phù hợp' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Ngăn kéo thêm / sửa -->
+  @if (form(); as f) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/40" (click)="form.set(null)"></div>
+    <aside class="fixed top-0 right-0 bottom-0 z-[1051] w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant/40">
+        <h3 class="text-[17px] font-bold">{{ f.id === null ? 'Thêm cán bộ' : 'Sửa cán bộ' }}</h3>
+        <button type="button" (click)="form.set(null)" class="p-1.5 rounded-full hover:bg-surface-container"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-4">
+        <section class="flex flex-col gap-3">
+          <h4 class="text-[12px] font-bold uppercase text-on-surface-variant">Hồ sơ cán bộ</h4>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Họ và tên <span class="text-error">*</span></span>
+            <input
+              [ngModel]="f.hoTen"
+              (ngModelChange)="capNhat('hoTen', $event)"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Đơn vị <span class="text-error">*</span></span>
+            <select [ngModel]="f.donViId" (ngModelChange)="capNhat('donViId', $event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              <option [ngValue]="null" disabled>Chọn đơn vị</option>
+              @for (d of luaChonDonVi(); track d.id) {
+                <option [ngValue]="d.id">{{ d.cap ? '   └ ' + d.ten : d.ten }}</option>
+              }
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Chức vụ</span>
+              <select [ngModel]="f.chucVuId" (ngModelChange)="capNhat('chucVuId', $event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+                <option [ngValue]="null">— Không —</option>
+                @for (c of chucVuSapXep(); track c.id) {
+                  <option [ngValue]="c.id">{{ c.ten }}</option>
+                }
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Số điện thoại</span>
+              <input
+                [ngModel]="f.soDienThoai"
+                (ngModelChange)="capNhat('soDienThoai', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3 border-t border-outline-variant/30 pt-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-[12px] font-bold uppercase text-on-surface-variant">Tài khoản đăng nhập</h4>
+            @if (!f.coTaiKhoan) {
+              <label class="flex items-center gap-2 text-[12px] cursor-pointer">
+                <input type="checkbox" class="accent-primary" [ngModel]="f.taoTaiKhoan" (ngModelChange)="capNhat('taoTaiKhoan', $event)" />Tạo tài khoản
+              </label>
+            }
+          </div>
+          @if (f.coTaiKhoan || f.taoTaiKhoan) {
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="text-[12px] font-semibold text-on-surface-variant">Tên đăng nhập <span class="text-error">*</span></span>
+                <input
+                  [ngModel]="f.login"
+                  (ngModelChange)="capNhat('login', $event)"
+                  [disabled]="f.coTaiKhoan"
+                  autocomplete="off"
+                  placeholder="vd: nguyenvana"
+                  class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] font-mono outline-none focus:ring-2 focus:ring-primary/20 disabled:bg-surface-container-low"
+                />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-[12px] font-semibold text-on-surface-variant">Email</span>
+                <input
+                  type="email"
+                  [ngModel]="f.email"
+                  (ngModelChange)="capNhat('email', $event)"
+                  [placeholder]="f.login ? f.login + '@qlvb.demo' : ''"
+                  class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </label>
+            </div>
+            @if (!f.coTaiKhoan) {
+              <label class="flex flex-col gap-1">
+                <span class="text-[12px] font-semibold text-on-surface-variant">Mật khẩu tạm <span class="text-error">*</span></span>
+                <div class="flex gap-2">
+                  <input
+                    [type]="f.hienMatKhau ? 'text' : 'password'"
+                    [ngModel]="f.matKhau"
+                    (ngModelChange)="capNhat('matKhau', $event)"
+                    autocomplete="new-password"
+                    class="flex-1 border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] font-mono outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                  <button type="button" (click)="taoMatKhau()" class="px-3 rounded-lg bg-surface-container-low text-[12px] font-semibold" title="Tạo ngẫu nhiên">
+                    <span class="material-symbols-outlined text-[18px]">casino</span>
+                  </button>
+                </div>
+                <span class="text-[11px] text-on-surface-variant">Tối thiểu 8 ký tự. Gửi cho cán bộ và nhắc đổi ở trang Đổi mật khẩu.</span>
+              </label>
+            }
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Vai trò</span>
+              <div class="grid grid-cols-2 gap-1.5">
+                @for (v of dsVaiTro; track v) {
+                  <label
+                    class="flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer text-[13px]"
+                    [class]="f.vaiTro.includes(v) ? 'border-primary bg-primary/5' : 'border-outline-variant/50'"
+                  >
+                    <input type="checkbox" class="accent-primary" [checked]="f.vaiTro.includes(v)" (change)="doiVaiTro(v, $any($event.target).checked)" />
+                    {{ tenVaiTro[v] }}
+                  </label>
+                }
+              </div>
+              <span class="text-[11px] text-on-surface-variant">
+                Chuyên viên: soạn, trình. Lãnh đạo: soạn, ký, chuyển. Văn thư: cấp số, đóng dấu, phát hành, vào sổ. Quản trị: các màn này.
+              </span>
+            </div>
+            <label class="flex items-center gap-2 text-[13px] cursor-pointer">
+              <input type="checkbox" class="accent-primary" [ngModel]="f.kichHoat" (ngModelChange)="capNhat('kichHoat', $event)" />
+              Cho phép đăng nhập (bỏ chọn = khóa tài khoản)
+            </label>
+          } @else {
+            <p class="text-[12px] text-on-surface-variant">Cán bộ chỉ có hồ sơ (dùng làm người nhận nội bộ), chưa đăng nhập được.</p>
+          }
+        </section>
+        @if (loi()) {
+          <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3 border-t border-outline-variant/40">
+        <button type="button" (click)="form.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+        <button type="button" (click)="luu()" [disabled]="dangLuu()" class="px-5 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold disabled:opacity-50">
+          {{ dangLuu() ? 'Đang lưu…' : 'Lưu' }}
+        </button>
+      </div>
+    </aside>
+  }
+
+  <!-- Đặt lại mật khẩu -->
+  @if (datLai(); as d) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="datLai.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-primary">lock_reset</span>Đặt lại mật khẩu</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">
+          Tài khoản <b class="font-mono">{{ d.cb.login }}</b> ({{ d.cb.hoTen }}). Mật khẩu cũ hết hiệu lực ngay.
+        </p>
+        <div class="flex gap-2 mb-1">
+          <input
+            [type]="d.hien ? 'text' : 'password'"
+            [ngModel]="d.matKhau"
+            (ngModelChange)="datLai.set({ cb: d.cb, matKhau: $event, hien: d.hien })"
+            autocomplete="new-password"
+            class="flex-1 border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] font-mono outline-none focus:ring-2 focus:ring-primary/20"
+          />
+          <button type="button" (click)="moDatLai(d.cb)" class="px-3 rounded-lg bg-surface-container-low" title="Tạo ngẫu nhiên">
+            <span class="material-symbols-outlined text-[18px]">casino</span>
+          </button>
+        </div>
+        <p class="text-[11px] text-on-surface-variant mb-3">Tối thiểu 8 ký tự. Gửi mật khẩu tạm cho cán bộ qua kênh an toàn.</p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="datLai.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button type="button" (click)="xacNhanDatLai()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold">
+            Đặt lại
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Khóa / mở -->
+  @if (khoa(); as c) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="khoa.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1">{{ c.kichHoat ? 'Khóa tài khoản' : 'Mở khóa tài khoản' }}</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">
+          @if (c.kichHoat) {
+            <b>{{ c.hoTen }}</b> sẽ không đăng nhập được nữa. Văn bản đang chờ người này xử lý vẫn giữ nguyên – nên chuyển cho người khác trước.
+          } @else {
+            <b>{{ c.hoTen }}</b> sẽ đăng nhập lại được bằng mật khẩu hiện có.
+          }
+        </p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="khoa.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button
+            type="button"
+            (click)="xacNhanKhoa()"
+            [disabled]="dangLuu()"
+            class="px-4 py-2 rounded-lg text-[13px] font-semibold text-white"
+            [class]="c.kichHoat ? 'bg-error' : 'bg-emerald-600'"
+          >
+            {{ c.kichHoat ? 'Khóa' : 'Mở khóa' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

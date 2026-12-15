@@ -1,0 +1,68 @@
+{
+  "annotations": {
+    "changelogDate": "20231223220856"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Chứng thư số của người ký; tệp .p12 nằm trên máy chủ, không trả ra API",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "soSerial",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "chuThe",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "toChucCap",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "hieuLucTu",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "hieuLucDen",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "duongDanTep",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "matKhauTep",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "trangThai",
+      "fieldType": "TrangThaiChungThu",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HOAT_DONG,THU_HOI"
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "ChungThuSo",
+  "relationships": [
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiDung",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

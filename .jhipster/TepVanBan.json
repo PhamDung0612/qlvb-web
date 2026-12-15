@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20231223221156"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Tệp PDF của văn bản",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "tenTep",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "duongDan",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "kichThuoc",
+      "fieldType": "Long"
+    },
+    {
+      "fieldName": "maBam",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "64"
+    },
+    {
+      "fieldName": "trangThaiKy",
+      "fieldType": "TrangThaiKyTep",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CHUA_KY,DANG_KY,DA_KY_DU"
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "TepVanBan",
+  "relationships": [
+    {
+      "otherEntityField": "trichYeu",
+      "otherEntityName": "vanBan",
+      "relationshipName": "vanBan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

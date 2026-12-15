@@ -1,0 +1,42 @@
+{
+  "qlvbApp": {
+    "vanBan": {
+      "home": {
+        "title": "Van Bans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Van Ban",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Van Ban",
+        "notFound": "No Van Bans found"
+      },
+      "created": "Một Van Ban mới được tạo với định danh {{ param }}",
+      "updated": "Một Van Ban cập nhật với định danh {{ param }}",
+      "deleted": "Một Van Ban đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Van Ban {{ id }}?"
+      },
+      "detail": {
+        "title": "Van Ban"
+      },
+      "id": "ID",
+      "huong": "Huong",
+      "trichYeu": "Trich Yeu",
+      "hinhThuc": "Hinh Thuc",
+      "doKhan": "Do Khan",
+      "doMat": "Do Mat",
+      "linhVuc": "Linh Vuc",
+      "hanXuLy": "Han Xu Ly",
+      "ngayTao": "Ngay Tao",
+      "so": "So",
+      "soKyHieu": "So Ky Hieu",
+      "ngayVanBan": "Ngay Van Ban",
+      "trangThai": "Trang Thai",
+      "lyDoTraLai": "Ly Do Tra Lai",
+      "coQuanBanHanh": "Co Quan Ban Hanh",
+      "ngayDen": "Ngay Den",
+      "donVi": "Don Vi",
+      "soVanBan": "So Van Ban",
+      "nguoiTao": "Nguoi Tao",
+      "nguoiXuLy": "Nguoi Xu Ly"
+    }
+  }
+}

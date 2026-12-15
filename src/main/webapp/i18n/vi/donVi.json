@@ -1,0 +1,27 @@
+{
+  "qlvbApp": {
+    "donVi": {
+      "home": {
+        "title": "Đơn vị",
+        "refreshListLabel": "Tải lại",
+        "createLabel": "Thêm đơn vị",
+        "createOrEditLabel": "Thêm mới / sửa đơn vị",
+        "notFound": "Chưa có đơn vị nào"
+      },
+      "created": "Đã thêm đơn vị (ID {{ param }})",
+      "updated": "Đã cập nhật đơn vị (ID {{ param }})",
+      "deleted": "Đã xóa đơn vị (ID {{ param }})",
+      "delete": {
+        "question": "Bạn chắc chắn muốn xóa đơn vị {{ id }}?"
+      },
+      "detail": {
+        "title": "Đơn vị"
+      },
+      "id": "ID",
+      "ma": "Mã",
+      "ten": "Tên đơn vị",
+      "thuTu": "Thứ tự",
+      "parent": "Đơn vị cấp trên"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (luanChuyen(); as luanChuyenRef) {
+    <div>
+      <h2 data-cy="luanChuyenDetailsHeading"><span jhiTranslate="qlvbApp.luanChuyen.detail.title">Luan Chuyen</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ luanChuyenRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.hanhDong">Hanh Dong</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.HanhDongLuanChuyen.' + (luanChuyenRef.hanhDong ?? 'null')"
+            >{{
+            {"null":"","TRINH":"TRINH","TRA_LAI":"TRA_LAI","CHUYEN_VAN_THU":"CHUYEN_VAN_THU","CAP_SO":"CAP_SO","PHAT_HANH":"PHAT_HANH","LAY_LAI":"LAY_LAI","KET_THUC":"KET_THUC","PHOI_HOP":"PHOI_HOP","XEM_DE_BIET":"XEM_DE_BIET","CHO_Y_KIEN":"CHO_Y_KIEN","RA_SOAT_DAT":"RA_SOAT_DAT","RA_SOAT_KHONG_DAT":"RA_SOAT_KHONG_DAT","PHAT_HANH_NOI_BO":"PHAT_HANH_NOI_BO","XU_LY_LAI":"XU_LY_LAI"}[luanChuyenRef.hanhDong
+            ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.yKien">Y Kien</span></dt>
+        <dd>
+          <span>{{ luanChuyenRef.yKien }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.thoiGian">Thoi Gian</span></dt>
+        <dd>
+          <span>{{ luanChuyenRef.thoiGian | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.thoiGianXem">Thoi Gian Xem</span></dt>
+        <dd>
+          <span>{{ luanChuyenRef.thoiGianXem | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.thoiGianXuLy">Thoi Gian Xu Ly</span></dt>
+        <dd>
+          <span>{{ luanChuyenRef.thoiGianXuLy | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.vanBan">Van Ban</span></dt>
+        <dd>
+          @if (luanChuyen()!.vanBan) {
+          <div>
+            <a [routerLink]="['/van-ban', luanChuyen()!.vanBan?.id, 'view']">{{ luanChuyenRef.vanBan?.trichYeu }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.nguoiGui">Nguoi Gui</span></dt>
+        <dd>
+          @if (luanChuyen()!.nguoiGui) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', luanChuyen()!.nguoiGui?.id, 'view']">{{ luanChuyenRef.nguoiGui?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.luanChuyen.nguoiNhan">Nguoi Nhan</span></dt>
+        <dd>
+          @if (luanChuyen()!.nguoiNhan) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', luanChuyen()!.nguoiNhan?.id, 'view']">{{ luanChuyenRef.nguoiNhan?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/luan-chuyen', luanChuyenRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

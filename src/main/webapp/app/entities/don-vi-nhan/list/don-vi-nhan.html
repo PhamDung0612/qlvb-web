@@ -1,0 +1,160 @@
+<div>
+  <h2 id="page-heading" data-cy="DonViNhanHeading">
+    <span jhiTranslate="qlvbApp.donViNhan.home.title">Don Vi Nhans</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.donViNhan.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-don-vi-nhan"
+        [routerLink]="['/don-vi-nhan/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.donViNhan.home.createLabel">Thêm mới một Don Vi Nhan</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (donViNhans().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.donViNhan.home.notFound">No Don Vi Nhans found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="trangThai">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.trangThai">Trang Thai</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ngayGui">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.ngayGui">Ngay Gui</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ngayNhan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.ngayNhan">Ngay Nhan</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ketQuaKiemTra">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.ketQuaKiemTra">Ket Qua Kiem Tra</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ghiChu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.ghiChu">Ghi Chu</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="vanBanDi.trichYeu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.vanBanDi">Van Ban Di</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="donVi.ten">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.donVi">Don Vi</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="vanBanDen.trichYeu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.donViNhan.vanBanDen">Van Ban Den</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (donViNhan of donViNhans(); track trackId(donViNhan)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/don-vi-nhan', donViNhan.id, 'view']">{{ donViNhan.id }}</a></td>
+          <td [jhiTranslate]="'qlvbApp.TrangThaiNhan.' + (donViNhan.trangThai ?? 'null')">
+            {{
+            {"null":"","DU_KIEN":"DU_KIEN","CHO_TIEP_NHAN":"CHO_TIEP_NHAN","DA_TIEP_NHAN":"DA_TIEP_NHAN","TU_CHOI":"TU_CHOI"}[donViNhan.trangThai
+            ?? 'null'] }}
+          </td>
+          <td>{{ donViNhan.ngayGui | formatMediumDatetime }}</td>
+          <td>{{ donViNhan.ngayNhan | formatMediumDatetime }}</td>
+          <td [jhiTranslate]="'qlvbApp.KetQuaKiemTra.' + (donViNhan.ketQuaKiemTra ?? 'null')">
+            {{ {"null":"","CHUA_KIEM_TRA":"CHUA_KIEM_TRA","HOP_LE":"HOP_LE","KHONG_HOP_LE":"KHONG_HOP_LE"}[donViNhan.ketQuaKiemTra ??
+            'null'] }}
+          </td>
+          <td>{{ donViNhan.ghiChu }}</td>
+          <td>
+            @if (donViNhan.vanBanDi) {
+            <div>
+              <a [routerLink]="['/van-ban', donViNhan.vanBanDi.id, 'view']">{{ donViNhan.vanBanDi.trichYeu }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (donViNhan.donVi) {
+            <div>
+              <a [routerLink]="['/don-vi', donViNhan.donVi.id, 'view']">{{ donViNhan.donVi.ten }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (donViNhan.vanBanDen) {
+            <div>
+              <a [routerLink]="['/van-ban', donViNhan.vanBanDen.id, 'view']">{{ donViNhan.vanBanDen.trichYeu }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/don-vi-nhan', donViNhan.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/don-vi-nhan', donViNhan.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(donViNhan)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

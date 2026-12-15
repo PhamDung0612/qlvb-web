@@ -1,0 +1,29 @@
+{
+  "qlvbApp": {
+    "phienBanTep": {
+      "home": {
+        "title": "Phien Ban Teps",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Phien Ban Tep",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Phien Ban Tep",
+        "notFound": "No Phien Ban Teps found"
+      },
+      "created": "Một Phien Ban Tep mới được tạo với định danh {{ param }}",
+      "updated": "Một Phien Ban Tep cập nhật với định danh {{ param }}",
+      "deleted": "Một Phien Ban Tep đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Phien Ban Tep {{ id }}?"
+      },
+      "detail": {
+        "title": "Phien Ban Tep"
+      },
+      "id": "ID",
+      "phienBan": "Phien Ban",
+      "duongDan": "Duong Dan",
+      "maBam": "Ma Bam",
+      "taoLuc": "Tao Luc",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiTao": "Nguoi Tao"
+    }
+  }
+}

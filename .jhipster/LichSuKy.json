@@ -1,0 +1,75 @@
+{
+  "annotations": {
+    "changelogDate": "20231223221456"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Lịch sử các lần ký, cả thành công và thất bại",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "loaiKy",
+      "fieldType": "LoaiKy",
+      "fieldValues": "KY_NHAY,KY_CHINH,KY_DONG_DAU"
+    },
+    {
+      "fieldName": "thoiGian",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "maBamTruoc",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "64"
+    },
+    {
+      "fieldName": "maBamSau",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "64"
+    },
+    {
+      "fieldName": "ketQua",
+      "fieldType": "KetQuaKy",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "THANH_CONG,THAT_BAI"
+    },
+    {
+      "fieldName": "thongBao",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    }
+  ],
+  "incrementalChangelog": false,
+  "jpaMetamodelFiltering": true,
+  "name": "LichSuKy",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "tenTep",
+      "otherEntityName": "tepVanBan",
+      "relationshipName": "tepVanBan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiDung",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "soSerial",
+      "otherEntityName": "chungThuSo",
+      "relationshipName": "chungThuSo",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

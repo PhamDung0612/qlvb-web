@@ -1,0 +1,50 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (donVi(); as donViRef) {
+    <div>
+      <h2 data-cy="donViDetailsHeading"><span jhiTranslate="qlvbApp.donVi.detail.title">Don Vi</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ donViRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donVi.ma">Ma</span></dt>
+        <dd>
+          <span>{{ donViRef.ma }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donVi.ten">Ten</span></dt>
+        <dd>
+          <span>{{ donViRef.ten }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donVi.thuTu">Thu Tu</span></dt>
+        <dd>
+          <span>{{ donViRef.thuTu }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donVi.parent">Parent</span></dt>
+        <dd>
+          @if (donVi()!.parent) {
+          <div>
+            <a [routerLink]="['/don-vi', donVi()!.parent?.id, 'view']">{{ donViRef.parent?.ten }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/don-vi', donViRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

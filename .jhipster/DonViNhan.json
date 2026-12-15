@@ -1,0 +1,66 @@
+{
+  "annotations": {
+    "changelogDate": "20261201065403"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Liên thông nội bộ: văn bản đi gửi tới đơn vị nhận; khi tiếp nhận sinh văn bản đến và kiểm tra chữ ký",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "trangThai",
+      "fieldType": "TrangThaiNhan",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "DU_KIEN,CHO_TIEP_NHAN,DA_TIEP_NHAN,TU_CHOI"
+    },
+    {
+      "fieldName": "ngayGui",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "ngayNhan",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "ketQuaKiemTra",
+      "fieldType": "KetQuaKiemTra",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "CHUA_KIEM_TRA,HOP_LE,KHONG_HOP_LE"
+    },
+    {
+      "fieldName": "ghiChu",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "1000"
+    }
+  ],
+  "incrementalChangelog": false,
+  "jpaMetamodelFiltering": true,
+  "name": "DonViNhan",
+  "relationships": [
+    {
+      "otherEntityField": "trichYeu",
+      "otherEntityName": "vanBan",
+      "relationshipName": "vanBanDi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "ten",
+      "otherEntityName": "donVi",
+      "relationshipName": "donVi",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "trichYeu",
+      "otherEntityName": "vanBan",
+      "relationshipName": "vanBanDen",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

@@ -1,0 +1,81 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (donViNhan(); as donViNhanRef) {
+    <div>
+      <h2 data-cy="donViNhanDetailsHeading"><span jhiTranslate="qlvbApp.donViNhan.detail.title">Don Vi Nhan</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ donViNhanRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.trangThai">Trang Thai</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.TrangThaiNhan.' + (donViNhanRef.trangThai ?? 'null')"
+            >{{
+            {"null":"","DU_KIEN":"DU_KIEN","CHO_TIEP_NHAN":"CHO_TIEP_NHAN","DA_TIEP_NHAN":"DA_TIEP_NHAN","TU_CHOI":"TU_CHOI"}[donViNhanRef.trangThai
+            ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.ngayGui">Ngay Gui</span></dt>
+        <dd>
+          <span>{{ donViNhanRef.ngayGui | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.ngayNhan">Ngay Nhan</span></dt>
+        <dd>
+          <span>{{ donViNhanRef.ngayNhan | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.ketQuaKiemTra">Ket Qua Kiem Tra</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.KetQuaKiemTra.' + (donViNhanRef.ketQuaKiemTra ?? 'null')"
+            >{{ {"null":"","CHUA_KIEM_TRA":"CHUA_KIEM_TRA","HOP_LE":"HOP_LE","KHONG_HOP_LE":"KHONG_HOP_LE"}[donViNhanRef.ketQuaKiemTra ??
+            'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.ghiChu">Ghi Chu</span></dt>
+        <dd>
+          <span>{{ donViNhanRef.ghiChu }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.vanBanDi">Van Ban Di</span></dt>
+        <dd>
+          @if (donViNhan()!.vanBanDi) {
+          <div>
+            <a [routerLink]="['/van-ban', donViNhan()!.vanBanDi?.id, 'view']">{{ donViNhanRef.vanBanDi?.trichYeu }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.donVi">Don Vi</span></dt>
+        <dd>
+          @if (donViNhan()!.donVi) {
+          <div>
+            <a [routerLink]="['/don-vi', donViNhan()!.donVi?.id, 'view']">{{ donViNhanRef.donVi?.ten }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.donViNhan.vanBanDen">Van Ban Den</span></dt>
+        <dd>
+          @if (donViNhan()!.vanBanDen) {
+          <div>
+            <a [routerLink]="['/van-ban', donViNhan()!.vanBanDen?.id, 'view']">{{ donViNhanRef.vanBanDen?.trichYeu }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/don-vi-nhan', donViNhanRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

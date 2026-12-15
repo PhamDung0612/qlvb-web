@@ -1,0 +1,73 @@
+<div class="tw">
+<div class="p-4 md:p-6 max-w-6xl">
+  <nav class="text-[12px] text-on-surface-variant mb-1 flex items-center gap-1">
+    <a routerLink="/" class="hover:text-primary">Trang chủ</a><span>/</span><span class="text-primary-container font-semibold">Tìm kiếm</span>
+  </nav>
+  <h1 class="text-[20px] font-bold mb-4">
+    Kết quả tìm kiếm
+    @if (q()) {
+      <span class="font-normal text-on-surface-variant">cho “{{ q() }}”</span>
+    }
+  </h1>
+
+  <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 md:p-5">
+    @if (ketQua(); as kq) {
+      @if (kq.ngan) {
+        <div class="text-[13px] text-on-surface-variant py-8 text-center">Nhập ít nhất 2 ký tự vào ô tìm kiếm trên thanh trên.</div>
+      } @else if (kq.loi) {
+        <div class="text-[13px] text-error py-8 text-center" role="alert">Không tìm được, thử lại sau.</div>
+      } @else {
+        <div class="flex flex-wrap gap-2 mb-3" role="tablist">
+          @for (t of nhom(); track t.k) {
+            <button
+              type="button"
+              role="tab"
+              (click)="huong.set(t.k)"
+              [attr.aria-selected]="huong() === t.k"
+              class="px-3 py-1.5 rounded-full text-[12px] font-semibold border"
+              [class]="huong() === t.k ? 'bg-primary text-on-primary border-primary' : 'bg-white text-on-surface-variant border-outline-variant/60'"
+            >
+              {{ t.ten }} ({{ t.n }})
+            </button>
+          }
+        </div>
+        @for (v of loc(); track v.id) {
+          <a
+            [routerLink]="['/van-ban', v.id]"
+            class="flex items-start gap-3 px-3 py-3 rounded-lg hover:bg-surface-container-low border-b border-outline-variant/20 last:border-0"
+          >
+            <span
+              class="material-symbols-outlined rounded-lg p-1.5 shrink-0"
+              [class]="v.huong === 'DI' ? 'text-primary-container bg-blue-50' : 'text-emerald-700 bg-emerald-50'"
+              >{{ v.huong === 'DI' ? 'outbox' : 'inbox' }}</span
+            >
+            <span class="flex-1 min-w-0">
+              <span class="block text-[13px] font-semibold">{{ v.trichYeu }}</span>
+              <span class="block text-[12px] text-on-surface-variant">
+                {{ v.huong === 'DI' ? 'Văn bản đi' : 'Văn bản đến' }} · {{ v.soKyHieu ?? 'Chưa cấp số' }}
+                @if (v.ngayVanBan) {
+                  · {{ v.ngayVanBan | date: 'dd/MM/yyyy' }}
+                }
+                · {{ v.huong === 'DI' ? (v.donViSoan ?? v.coQuan) : 'Người ký: ' + (v.nguoiKyChinh ?? '—') }}
+              </span>
+              <span class="block text-[12px] text-primary font-semibold">{{ v.buocHienTai }}</span>
+            </span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" [class]="mauTrangThai[v.trangThai]">{{
+              tenTrangThai[v.trangThai]
+            }}</span>
+          </a>
+        } @empty {
+          <div class="text-center text-[13px] text-on-surface-variant py-8">
+            <span class="material-symbols-outlined text-4xl block mb-1">search_off</span>Không có văn bản phù hợp
+          </div>
+        }
+        @if (dem().tatCa === 100) {
+          <div class="text-[12px] text-on-surface-variant pt-3">Chỉ hiện 100 văn bản mới nhất – thêm từ khóa để thu hẹp.</div>
+        }
+      }
+    } @else {
+      <div class="text-[13px] text-on-surface-variant py-8 text-center">Đang tìm...</div>
+    }
+  </div>
+</div>
+</div>

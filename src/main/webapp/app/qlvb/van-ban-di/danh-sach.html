@@ -1,0 +1,567 @@
+<div class="tw">
+  <div class="flex flex-col w-full">
+    <!-- Đường dẫn & tiêu đề -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm mb-space-lg">
+      <div class="flex flex-col">
+        <nav class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm mb-1">
+          <a routerLink="/" class="hover:text-primary transition-colors flex items-center gap-1">
+            <span class="material-symbols-outlined text-sm">home</span><span>Trang chủ</span>
+          </a>
+          <span class="text-outline-variant font-bold text-xs">/</span>
+          <span class="hover:text-primary transition-colors">Văn bản đi</span>
+          <span class="text-outline-variant font-bold text-xs">/</span>
+          <span class="text-primary font-semibold">{{ tieuDe()[1] }}</span>
+        </nav>
+        <div class="flex items-center">
+          <h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">{{ tieuDe()[0] }}</h1>
+          <span
+            class="font-label-sm text-label-sm bg-surface-container-high text-primary font-semibold px-2.5 py-0.5 rounded-full ml-3 border border-primary/20"
+            >{{ danhSach().length }} văn bản</span
+          >
+        </div>
+      </div>
+      <div class="flex items-center gap-space-sm self-start md:self-auto">
+        @if (hienKyLo()) {
+        <button
+          type="button"
+          (click)="kySoHangLoat()"
+          class="border border-emerald-600/40 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 font-label-md text-label-md px-3.5 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
+        >
+          <span class="material-symbols-outlined text-base text-emerald-700 icon-fill">approval</span><span>Ký số hàng loạt</span>
+        </button>
+        }
+        @if (duocSoan()) {
+        <a
+          routerLink="/van-ban-di/soan"
+          class="bg-primary text-on-primary hover:bg-on-primary-fixed-variant font-label-md text-label-md px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
+        >
+          <span class="material-symbols-outlined text-base">add_circle</span><span>Soạn văn bản mới</span>
+        </a>
+        }
+      </div>
+    </div>
+
+    <!-- Bộ lọc tìm kiếm -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/40 p-space-lg mb-space-lg">
+      <div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md border-b border-outline-variant/30 mb-space-md">
+        <button type="button" class="flex items-center gap-2 text-left" (click)="moLoc.set(!moLoc())" [attr.aria-expanded]="moLoc()">
+          <span class="material-symbols-outlined text-primary text-lg">filter_alt</span>
+          <span class="font-title-sm text-title-sm text-on-surface font-bold">Bộ lọc tìm kiếm văn bản đi</span>
+          <span class="material-symbols-outlined text-on-surface-variant md:hidden">{{ moLoc() ? 'expand_less' : 'expand_more' }}</span>
+        </button>
+        <div class="items-center gap-2 md:flex" [class]="moLoc() ? 'flex' : 'hidden'">
+          <button
+            type="button"
+            (click)="macDinh()"
+            class="px-3 py-1.5 font-label-sm text-label-sm rounded-lg border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container-low transition-colors"
+          >
+            Mặc định
+          </button>
+          <button
+            type="button"
+            (click)="taiLai()"
+            class="px-3 py-1.5 font-label-sm text-label-sm rounded-lg border border-outline-variant/60 text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center gap-1"
+          >
+            <span class="material-symbols-outlined text-sm">refresh</span><span>Làm mới</span>
+          </button>
+          <button
+            type="button"
+            (click)="timKiem()"
+            class="px-4 py-1.5 font-label-sm text-label-sm rounded-lg bg-primary text-on-primary hover:bg-on-primary-fixed-variant transition-colors flex items-center gap-1.5 shadow-sm font-semibold"
+          >
+            <span class="material-symbols-outlined text-sm">search</span><span>Tìm kiếm</span>
+          </button>
+        </div>
+      </div>
+      <form class="grid-cols-1 md:grid md:grid-cols-2 lg:grid-cols-4 gap-space-md" [class]="moLoc() ? 'grid' : 'hidden'" (submit)="$event.preventDefault(); timKiem()">
+        <div class="flex flex-col gap-1">
+          <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold" for="loc-trich-yeu">Trích yếu nội dung</label>
+          <div class="relative flex items-center">
+            <input
+              id="loc-trich-yeu"
+              name="trichYeu"
+              [ngModel]="locTrichYeu()"
+              (ngModelChange)="locTrichYeu.set($event)"
+              class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+              placeholder="Nhập từ khóa trích yếu (gõ không dấu cũng được)..."
+              type="text"
+            />
+            <span class="material-symbols-outlined absolute right-2.5 text-outline text-base pointer-events-none">search</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold" for="loc-so-ky-hieu">Số ký hiệu / Mã VB</label>
+          <input
+            id="loc-so-ky-hieu"
+            name="soKyHieu"
+            [ngModel]="locSoKyHieu()"
+            (ngModelChange)="locSoKyHieu.set($event)"
+            class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg px-3 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+            placeholder="VD: 42/KH-STTTT, VBDI-2026-..."
+            type="text"
+          />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label-sm text-label-sm text-on-surface-variant font-semibold" for="loc-nguoi-soan">Người soạn thảo</label>
+          <div class="relative">
+            <select
+              id="loc-nguoi-soan"
+              name="nguoiSoan"
+              [ngModel]="locNguoiSoan()"
+              (ngModelChange)="locNguoiSoan.set($event)"
+              class="w-full appearance-none bg-surface-container-lowest border border-outline-variant/60 rounded-lg px-3 py-2 pr-8 font-body-sm text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
+            >
+              <option value="">Tất cả cán bộ soạn thảo</option>
+              @for (n of dsNguoiSoan(); track n) {
+                <option [value]="n">{{ n }}</option>
+              }
+            </select>
+            <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-base pointer-events-none">expand_more</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="font-label-sm text-label-sm text-on-surface-variant font-semibold">Thời gian tạo (Từ - Đến)</span>
+          <div class="flex items-center gap-1">
+            <input
+              name="tuNgay"
+              type="date"
+              [ngModel]="locTuNgay()"
+              (ngModelChange)="locTuNgay.set($event)"
+              class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg px-2 py-[7px] font-body-sm text-body-sm text-on-surface focus:border-primary outline-none"
+            />
+            <span class="text-outline">–</span>
+            <input
+              name="denNgay"
+              type="date"
+              [ngModel]="locDenNgay()"
+              (ngModelChange)="locDenNgay.set($event)"
+              class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg px-2 py-[7px] font-body-sm text-body-sm text-on-surface focus:border-primary outline-none"
+            />
+          </div>
+        </div>
+        <button type="submit" class="hidden"></button>
+      </form>
+    </div>
+
+    @if (loi()) {
+      <div class="bg-error-container/40 border border-error/30 text-on-error-container rounded-lg px-4 py-3 font-body-md text-body-md mb-space-md">{{ loi() }}</div>
+    }
+
+    <!-- Kết quả & bảng -->
+    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/40 p-space-lg flex flex-col gap-space-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pb-space-sm border-b border-outline-variant/30">
+        <div class="flex flex-wrap items-center gap-space-sm">
+          <span class="font-title-sm text-title-sm text-on-surface font-bold mr-2">Tìm thấy {{ danhSach().length }} kết quả</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            @if (coVaiTro()) {
+              <button
+                type="button"
+                (click)="doiNut('xlc')"
+                class="border font-label-sm text-label-sm px-3 py-1 rounded-full transition-colors"
+                [class]="nutLoc() === 'xlc' ? 'bg-emerald-600 text-white border-emerald-600' : 'border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'"
+              >
+                Xử lý chính ({{ demVaiTro().xlc }})
+              </button>
+              <button
+                type="button"
+                (click)="doiNut('ph')"
+                class="border font-label-sm text-label-sm px-3 py-1 rounded-full transition-colors"
+                [class]="nutLoc() === 'ph' ? 'bg-blue-600 text-white border-blue-600' : 'border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100'"
+              >
+                Phối hợp ({{ demVaiTro().ph }})
+              </button>
+            }
+            @if (!coVaiTro()) {
+            <button
+              type="button"
+              (click)="doiNut('cho-toi')"
+              class="font-label-sm text-label-sm px-3 py-1 rounded-full flex items-center gap-1 transition-colors"
+              [class]="nutLoc() === 'cho-toi' ? 'bg-primary text-on-primary shadow-xs' : 'border border-primary/40 text-primary hover:bg-surface-container-low'"
+            >
+              <span>Chờ tôi ký</span>
+              @if (nutLoc() === 'cho-toi') {
+                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+              }
+            </button>
+            }
+            <button
+              type="button"
+              (click)="doiNut('khan')"
+              class="border font-label-sm text-label-sm px-3 py-1 rounded-full transition-colors flex items-center gap-1"
+              [class]="
+                nutLoc() === 'khan'
+                  ? 'bg-error text-on-error border-error'
+                  : 'border-error/40 bg-error-container/40 text-on-error-container hover:bg-error-container/60'
+              "
+            >
+              <span class="w-2 h-2 rounded-full" [class]="nutLoc() === 'khan' ? 'bg-white' : 'bg-error'"></span><span>Khẩn</span>
+            </button>
+            <button
+              type="button"
+              (click)="doiNut('qua-han')"
+              class="border font-label-sm text-label-sm px-3 py-1 rounded-full transition-colors flex items-center gap-1"
+              [class]="nutLoc() === 'qua-han' ? 'bg-amber-500 text-white border-amber-500' : 'border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100'"
+            >
+              <span class="w-2 h-2 rounded-full" [class]="nutLoc() === 'qua-han' ? 'bg-white' : 'bg-amber-500'"></span><span>Quá hạn</span>
+            </button>
+            <button
+              type="button"
+              (click)="doiNut('sap-han')"
+              class="border font-label-sm text-label-sm px-3 py-1 rounded-full transition-colors flex items-center gap-1"
+              [class]="
+                nutLoc() === 'sap-han'
+                  ? 'bg-on-surface-variant text-white border-on-surface-variant'
+                  : 'border-outline-variant/70 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high'
+              "
+            >
+              <span>Sắp đến hạn</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-space-xs self-end lg:self-auto">
+          <button
+            type="button"
+            (click)="xuatDanhSach()"
+            class="border border-outline-variant/60 hover:bg-surface-container-low px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-semibold text-on-surface-variant flex items-center gap-1.5 transition-colors"
+          >
+            <span class="material-symbols-outlined text-sm text-emerald-700">file_download</span><span>Tải danh sách</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Điện thoại: mỗi văn bản một thẻ, trích yếu lên đầu (bảng nhiều cột phải kéo ngang) -->
+      <div class="md:hidden flex flex-col gap-2">
+        @if (dangTai()) {
+          <div class="text-center py-10 text-on-surface-variant">Đang tải...</div>
+        } @else {
+          @for (v of trangHienTai(); track v.id) {
+            <div class="rounded-lg border border-outline-variant/40 p-3">
+              <div class="flex flex-wrap items-center gap-1 mb-1.5">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border" [class]="mauTrangThai(v)">{{ nhanTrangThai(v) }}</span>
+                @if (v.vaiTro; as vt) {
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border" [class]="nhanVaiTro[vt].mau">{{ nhanVaiTro[vt].ma }}</span>
+                }
+                @if (v.doKhan && v.doKhan !== 'THUONG') {
+                  <span class="bg-error-container text-on-error-container text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">{{ tenDoKhan[v.doKhan] }}</span>
+                }
+                @if (v.doMat && v.doMat !== 'THUONG') {
+                  <span class="bg-red-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded uppercase">{{ tenDoMat[v.doMat] }}</span>
+                }
+              </div>
+              <a [routerLink]="['/van-ban', v.id]" class="font-title-sm text-title-sm font-semibold text-on-surface block leading-snug">{{ v.trichYeu }}</a>
+              <div class="text-[12px] text-on-surface-variant mt-1">
+                <span class="font-code-sm text-primary font-bold">{{ v.soKyHieu ?? 'Chưa cấp số' }}</span>
+                · {{ v.ngayVanBan ? (v.ngayVanBan | date: 'dd/MM/yyyy') : (v.ngayTao | date: 'dd/MM/yyyy') }} · {{ v.nguoiTao }}
+              </div>
+              <div class="text-[12px] text-primary font-semibold mt-0.5">{{ v.daKy }}/{{ v.tongKy }} lượt ký · {{ v.buocTiepTheo }}</div>
+              <div class="flex gap-2 mt-2">
+                @if (v.luotCuaToi) {
+                  <a
+                    [routerLink]="['/van-ban', v.id]"
+                    [queryParams]="{ ky: 1 }"
+                    class="bg-primary text-on-primary px-3 py-1.5 rounded text-[12px] font-semibold flex items-center gap-1"
+                    ><span class="material-symbols-outlined text-sm">{{ nutNhanh(v)[0] }}</span>{{ nutNhanh(v)[1] }}</a
+                  >
+                } @else if (v.vaiTro === 'PH') {
+                  <a
+                    [routerLink]="['/van-ban', v.id]"
+                    class="bg-blue-600 text-white px-3 py-1.5 rounded text-[12px] font-semibold flex items-center gap-1"
+                    ><span class="material-symbols-outlined text-sm">rate_review</span>Cho ý kiến</a
+                  >
+                }
+                <a [routerLink]="['/van-ban', v.id]" class="border border-outline-variant/60 px-3 py-1.5 rounded text-[12px] text-on-surface-variant">Chi tiết</a>
+              </div>
+            </div>
+          } @empty {
+            <div class="text-center py-10 text-on-surface-variant">
+              <span class="material-symbols-outlined text-4xl block mb-1 text-outline">inbox</span>Không có văn bản phù hợp
+            </div>
+          }
+        }
+      </div>
+      <div class="hidden md:block overflow-x-auto rounded-lg border border-outline-variant/30">
+        <table class="w-full border-collapse font-body-sm text-body-sm text-left">
+          <thead>
+            <tr class="bg-primary text-on-primary">
+              <th class="w-10 px-2 py-2.5 text-center font-semibold">
+                <input
+                  type="checkbox"
+                  [checked]="chonHet()"
+                  (change)="chonTatCa($any($event.target).checked)"
+                  class="rounded w-3.5 h-3.5 cursor-pointer"
+                />
+              </th>
+              <th class="w-12 px-2 py-2.5 text-center font-semibold">
+                <span class="material-symbols-outlined text-base align-middle" title="Tệp đính kèm">attach_file</span>
+              </th>
+              <th class="px-3 py-2 font-semibold min-w-[96px]">
+                <div>Ngày văn bản</div>
+                <div class="text-[10px] font-normal opacity-80">Hạn xử lý</div>
+              </th>
+              <th class="px-3 py-2 font-semibold min-w-[104px]">
+                <div>Người ký</div>
+                <div class="text-[10px] font-normal opacity-80">Chức vụ</div>
+              </th>
+              <th class="px-3 py-2 font-semibold min-w-[120px]">
+                <div>Số ký hiệu</div>
+                <div class="text-[10px] font-normal opacity-80">Mã văn bản</div>
+              </th>
+              <th class="px-4 py-2 font-semibold min-w-[230px]">
+                <div>Trích yếu nội dung</div>
+                <div class="text-[10px] font-normal opacity-80">Độ khẩn / Phân loại / Tiến trình</div>
+              </th>
+              <th class="px-3 py-2 font-semibold min-w-[130px]">
+                <div>Đơn vị soạn thảo</div>
+                <div class="text-[10px] font-normal opacity-80">Người soạn – Ngày tạo</div>
+              </th>
+              <th class="px-3 py-2 font-semibold min-w-[120px]">
+                <div>Ký số tiến trình</div>
+                <div class="text-[10px] font-normal opacity-80">Lượt ký / Tiếp theo</div>
+              </th>
+              <th class="px-3 py-2 font-semibold text-center min-w-[112px]">
+                <div>Trạng thái</div>
+                <div class="text-[10px] font-normal opacity-80">Thao tác</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/30">
+            @if (dangTai()) {
+              <tr>
+                <td colspan="9" class="text-center py-10 text-on-surface-variant">Đang tải...</td>
+              </tr>
+            } @else {
+              @for (v of trangHienTai(); track v.id) {
+                <tr class="hover:bg-surface-container-low/60 transition-colors">
+                  <td class="px-2 py-3 text-center align-top">
+                    <input
+                      type="checkbox"
+                      [checked]="chon().has(v.id)"
+                      (change)="doiChon(v.id, $any($event.target).checked)"
+                      class="rounded w-3.5 h-3.5 cursor-pointer mt-1"
+                    />
+                  </td>
+                  <td class="px-2 py-3 text-center align-top">
+                    <div class="inline-flex flex-col items-center" [title]="v.soTep + ' tệp PDF'">
+                      <span class="material-symbols-outlined text-error text-xl">picture_as_pdf</span>
+                      <span class="font-code-sm text-[10px] text-error font-bold mt-0.5">{{ v.soTep }} {{ v.soTep > 1 ? 'files' : 'file' }}</span>
+                    </div>
+                  </td>
+                  <td class="px-3 py-3 align-top whitespace-nowrap">
+                    <div class="font-semibold text-on-surface">{{ v.ngayVanBan ? (v.ngayVanBan | date: 'dd/MM/yyyy') : (v.ngayTao | date: 'dd/MM/yyyy') }}</div>
+                    @if (v.hanXuLy) {
+                      @let con = conLai(v);
+                      <div
+                        class="font-semibold flex items-center gap-1 mt-0.5 text-[11px]"
+                        [class]="con !== null && con <= 2 ? 'text-error' : 'text-on-surface-variant'"
+                      >
+                        @if (con !== null && con <= 2) {
+                          <span class="w-1.5 h-1.5 rounded-full bg-error inline-block animate-pulse"></span>
+                        }
+                        <span>{{ v.hanXuLy | date: 'dd/MM/yyyy' }}</span>
+                      </div>
+                      @if (con !== null) {
+                        <span class="font-medium text-[10px]" [class]="con <= 2 ? 'text-error' : 'text-on-surface-variant'">{{ nhanHan(con) }}</span>
+                      }
+                    }
+                  </td>
+                  <td class="px-3 py-3 align-top">
+                    <div class="font-semibold text-on-surface">{{ v.nguoiKyChinh ?? '—' }}</div>
+                    <div class="text-on-surface-variant text-[11px]">{{ v.chucVuNguoiKyChinh }}</div>
+                  </td>
+                  <td class="px-3 py-3 align-top whitespace-nowrap">
+                    <div class="font-code-sm text-primary font-bold">{{ v.soKyHieu ?? 'Chưa cấp số' }}</div>
+                    <div class="font-code-sm text-outline text-[10px]">{{ v.ma }}</div>
+                  </td>
+                  <td class="px-4 py-3 align-top">
+                    <div class="flex flex-wrap items-center gap-1 mb-1">
+                      @if (v.doKhan && v.doKhan !== 'THUONG') {
+                        <span
+                          class="bg-error-container text-on-error-container text-[10px] font-bold px-1.5 py-0.5 rounded border border-error/20 flex items-center gap-0.5 uppercase"
+                        >
+                          @if (v.doKhan === 'HOA_TOC') {
+                            <span class="material-symbols-outlined text-xs">bolt</span>
+                          }
+                          {{ tenDoKhan[v.doKhan] }}
+                        </span>
+                      } @else {
+                        <span class="bg-surface-container text-on-surface-variant text-[10px] font-medium px-1.5 py-0.5 rounded border border-outline-variant/50">Thường</span>
+                      }
+                      @if (v.doMat && v.doMat !== 'THUONG') {
+                        <span class="bg-red-700 text-white text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5 uppercase"
+                          ><span class="material-symbols-outlined text-xs">lock</span>{{ tenDoMat[v.doMat] }}</span
+                        >
+                      }
+                      @if (v.vaiTro ?? (v.luotCuaToi ? 'XLC' : null); as vt) {
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border" [class]="nhanVaiTro[vt].mau" [title]="nhanVaiTro[vt].ten">{{
+                          nhanVaiTro[vt].ma
+                        }}</span>
+                      }
+                      @if (v.hinhThuc) {
+                        <span class="bg-surface-container-low text-on-surface-variant text-[10px] font-medium px-1.5 py-0.5 rounded border border-outline-variant/50">{{
+                          v.hinhThuc
+                        }}</span>
+                      }
+                      @if (v.soKyNhay > 0) {
+                        <span
+                          class="bg-emerald-100 text-emerald-800 text-[10px] font-medium px-1.5 py-0.5 rounded border border-emerald-300 flex items-center gap-0.5"
+                        >
+                          <span class="material-symbols-outlined text-xs">verified</span>Đã ký nháy ({{ v.soKyNhay }})
+                        </span>
+                      }
+                      @if (v.trangThai === 'TRA_LAI') {
+                        <span class="bg-error-container text-on-error-container text-[10px] font-semibold px-1.5 py-0.5 rounded border border-error/20">Bị trả lại</span>
+                      }
+                    </div>
+                    <a
+                      [routerLink]="['/van-ban', v.id]"
+                      class="font-title-sm text-title-sm font-semibold text-on-surface hover:text-primary transition-colors line-clamp-2 block leading-snug"
+                      >{{ v.trichYeu }}</a
+                    >
+                  </td>
+                  <td class="px-3 py-3 align-top">
+                    <div class="font-semibold text-on-surface">{{ v.donViSoan }}</div>
+                    <div class="text-on-surface-variant text-[11px]">{{ v.nguoiTao }}</div>
+                    <div class="text-outline text-[10px]">{{ v.ngayTao | date: 'dd/MM/yyyy HH:mm' }}</div>
+                  </td>
+                  <td class="px-3 py-3 align-top">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-bold text-on-surface text-xs">{{ v.daKy }} / {{ v.tongKy }}</span>
+                      <span class="text-[10px] bg-surface-container text-on-surface-variant px-1.5 rounded border border-outline-variant/50">{{ phanTram(v) }}%</span>
+                    </div>
+                    <div class="w-20 bg-surface-container-high rounded-full h-1.5 my-1">
+                      <div class="bg-primary h-1.5 rounded-full" [style.width.%]="phanTram(v)"></div>
+                    </div>
+                    <span class="text-[11px] text-primary font-semibold flex items-center gap-0.5">
+                      <span class="material-symbols-outlined text-xs">{{ v.trangThai === 'DA_BAN_HANH' ? 'check' : 'arrow_forward' }}</span>
+                      {{ v.buocTiepTheo }}
+                    </span>
+                  </td>
+                  <td class="px-3 py-3 align-top text-center whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5" [class]="mauTrangThai(v)">{{
+                      nhanTrangThai(v)
+                    }}</span>
+                    <div class="flex items-center justify-center gap-1 mt-0.5">
+                      @if (v.luotCuaToi) {
+                        <a
+                          [routerLink]="['/van-ban', v.id]"
+                          [queryParams]="{ ky: 1 }"
+                          class="bg-primary text-on-primary hover:bg-on-primary-fixed-variant px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-0.5 transition-colors"
+                        >
+                          <span class="material-symbols-outlined text-xs">{{ nutNhanh(v)[0] }}</span>
+                          <span>{{ nutNhanh(v)[1] }}</span>
+                        </a>
+                      } @else if (v.vaiTro === 'PH') {
+                        <a
+                          [routerLink]="['/van-ban', v.id]"
+                          class="bg-blue-600 text-white hover:bg-blue-700 px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-0.5 transition-colors"
+                        >
+                          <span class="material-symbols-outlined text-xs">rate_review</span><span>Cho ý kiến</span>
+                        </a>
+                      }
+                      <a
+                        [routerLink]="['/van-ban', v.id]"
+                        class="border border-outline-variant/60 hover:bg-surface-container-low px-2 py-1 rounded text-[11px] text-on-surface-variant transition-colors"
+                        >{{ v.luotCuaToi ? 'Xem' : 'Chi tiết' }}</a
+                      >
+                    </div>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="9" class="text-center py-12 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-4xl block mb-1 text-outline">inbox</span>Không có văn bản phù hợp
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Chân bảng & phân trang -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+        <div>
+          <span>Hiển thị </span>
+          <span class="font-bold text-on-surface"
+            >{{ danhSach().length ? trang() * kichThuocTrang() + 1 : 0 }} - {{ trang() * kichThuocTrang() + trangHienTai().length }}</span
+          >
+          <span> trên tổng số </span><span class="font-bold text-primary">{{ danhSach().length }}</span><span> văn bản</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>Bản ghi/trang:</span>
+          <div class="flex items-center rounded-lg border border-outline-variant/60 p-0.5 bg-surface-container-lowest">
+            @for (k of [10, 25, 50]; track k) {
+              <button
+                type="button"
+                (click)="kichThuocTrang.set(k); trang.set(0)"
+                class="px-2.5 py-0.5 rounded font-label-sm text-label-sm"
+                [class]="kichThuocTrang() === k ? 'bg-primary text-on-primary font-semibold' : 'hover:bg-surface-container-low text-on-surface-variant'"
+              >
+                {{ k }}
+              </button>
+            }
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" (click)="trang.set(0)" [disabled]="trang() === 0" class="p-1 rounded border border-outline-variant/40 text-outline">
+            <span class="material-symbols-outlined text-base">first_page</span>
+          </button>
+          <button type="button" (click)="trang.set(trang() - 1)" [disabled]="trang() === 0" class="p-1 rounded border border-outline-variant/40 text-outline">
+            <span class="material-symbols-outlined text-base">chevron_left</span>
+          </button>
+          <span class="px-3 py-1 rounded font-label-sm text-label-sm bg-primary text-on-primary font-bold">{{ trang() + 1 }}</span>
+          <span class="px-1 font-label-sm text-label-sm">/ {{ soTrang() }}</span>
+          <button
+            type="button"
+            (click)="trang.set(trang() + 1)"
+            [disabled]="trang() + 1 >= soTrang()"
+            class="p-1 rounded border border-outline-variant/40 text-outline"
+          >
+            <span class="material-symbols-outlined text-base">chevron_right</span>
+          </button>
+          <button
+            type="button"
+            (click)="trang.set(soTrang() - 1)"
+            [disabled]="trang() + 1 >= soTrang()"
+            class="p-1 rounded border border-outline-variant/40 text-outline"
+          >
+            <span class="material-symbols-outlined text-base">last_page</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ghi chú ký hiệu -->
+      <div class="mt-space-xs pt-space-md border-t border-outline-variant/30 bg-surface-container-low/40 rounded-lg p-3">
+        <div class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm text-primary">info</span><span>Ghi chú ký hiệu quy chuẩn hành chính</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-sm font-body-sm text-[12px] text-on-surface-variant">
+          <div class="flex items-start gap-2">
+            <span class="bg-error-container text-on-error-container font-bold text-[10px] px-1.5 py-0.5 rounded border border-error/20 whitespace-nowrap">HỎA TỐC</span>
+            <span>Văn bản khẩn cấp cần xử lý ngay trong ngày theo quy định.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-1.5 py-0.5 rounded border border-emerald-300 whitespace-nowrap">XLC</span>
+            <span>Bạn là người đang xử lý chính văn bản ở bước hiện tại.</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="bg-blue-100 text-blue-800 font-bold text-[10px] px-1.5 py-0.5 rounded border border-blue-300 whitespace-nowrap">PH</span>
+            <span>Bạn được mời phối hợp, cần cho ý kiến (ý kiến gửi về người đã trình).</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="bg-orange-100 text-orange-800 font-bold text-[10px] px-1.5 py-0.5 rounded border border-orange-300 whitespace-nowrap">XĐB</span>
+            <span>Văn bản gửi để biết, xem ở mục "VB xem để biết".</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="bg-purple-100 text-purple-900 font-medium text-[10px] px-1.5 py-0.5 rounded border border-purple-300 whitespace-nowrap">Ký nháy</span>
+            <span>Chữ ký số kiểm duyệt của Trưởng phòng phụ trách, đặt sau dấu "./.".</span>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="bg-primary text-on-primary font-medium text-[10px] px-1.5 py-0.5 rounded whitespace-nowrap">Ký chính</span>
+            <span>Chữ ký số thẩm quyền ban hành của Lãnh đạo Sở (GĐ/Phó GĐ).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

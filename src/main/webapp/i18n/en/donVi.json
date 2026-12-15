@@ -1,0 +1,27 @@
+{
+  "qlvbApp": {
+    "donVi": {
+      "home": {
+        "title": "Don Vis",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Don Vi",
+        "createOrEditLabel": "Create or edit a Don Vi",
+        "notFound": "No Don Vis found"
+      },
+      "created": "A new Don Vi is created with identifier {{ param }}",
+      "updated": "A Don Vi is updated with identifier {{ param }}",
+      "deleted": "A Don Vi is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Don Vi {{ id }}?"
+      },
+      "detail": {
+        "title": "Don Vi"
+      },
+      "id": "ID",
+      "ma": "Ma",
+      "ten": "Ten",
+      "thuTu": "Thu Tu",
+      "parent": "Parent"
+    }
+  }
+}

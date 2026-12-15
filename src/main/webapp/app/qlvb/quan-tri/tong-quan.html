@@ -1,0 +1,94 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><span class="text-primary font-semibold">Quản trị</span>
+  </nav>
+  <h1 class="text-[20px] font-bold mb-1">Quản trị hệ thống</h1>
+  <p class="text-[13px] text-on-surface-variant mb-4">Danh mục tổ chức, cán bộ, tài khoản và chứng thư số dùng cho luồng ký số văn bản.</p>
+
+  @if (loi()) {
+    <div class="mb-4 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[13px] text-red-800">{{ loi() }}</div>
+  }
+
+  @if (tq(); as t) {
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+      <a routerLink="/quan-tri/don-vi" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between text-[12px] font-semibold text-on-surface-variant uppercase">
+          Tổ chức <span class="material-symbols-outlined text-primary-container">account_tree</span>
+        </div>
+        <div class="text-[28px] font-bold text-on-surface">{{ t.soCoQuan }}</div>
+        <div class="text-[12px] text-on-surface-variant">cơ quan · {{ t.soPhongBan }} phòng ban</div>
+      </a>
+      <a routerLink="/quan-tri/can-bo" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between text-[12px] font-semibold text-on-surface-variant uppercase">
+          Cán bộ <span class="material-symbols-outlined text-primary-container">group</span>
+        </div>
+        <div class="text-[28px] font-bold text-on-surface">{{ t.soCanBo }}</div>
+        <div class="text-[12px]" [class]="t.soTaiKhoanKhoa ? 'text-amber-700' : 'text-on-surface-variant'">{{ t.soTaiKhoanKhoa }} tài khoản đang khóa</div>
+      </a>
+      <a routerLink="/quan-tri/chung-thu" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between text-[12px] font-semibold text-on-surface-variant uppercase">
+          Chứng thư hoạt động <span class="material-symbols-outlined text-emerald-600">verified_user</span>
+        </div>
+        <div class="text-[28px] font-bold text-emerald-700">{{ t.soChungThuHoatDong }}</div>
+        <div class="text-[12px]" [class]="t.soChungThuSapHetHan ? 'text-amber-700 font-semibold' : 'text-on-surface-variant'">
+          {{ t.soChungThuSapHetHan }} sắp hết hạn (≤ 30 ngày) · {{ t.soChungThuKhongDung }} thu hồi / hết hạn
+        </div>
+      </a>
+      <a routerLink="/quan-tri/so-van-ban" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between text-[12px] font-semibold text-on-surface-variant uppercase">
+          Sổ văn bản <span class="material-symbols-outlined text-primary-container">menu_book</span>
+        </div>
+        <div class="text-[28px] font-bold text-on-surface">{{ t.soSoVanBan }}</div>
+        <div class="text-[12px] text-on-surface-variant">sổ đi / đến của các cơ quan</div>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+      <section class="lg:col-span-2 bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-amber-600 bg-amber-50 rounded-lg p-1.5">notification_important</span>Cần chú ý
+        </h2>
+        <ul class="flex flex-col gap-2 text-[13px]">
+          @if (t.soLanhDaoChuaCoChungThu) {
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2">
+              <span><b>{{ t.soLanhDaoChuaCoChungThu }}</b> lãnh đạo chưa có chứng thư số đang hoạt động – chưa ký được văn bản.</span>
+              <a routerLink="/quan-tri/chung-thu" class="text-primary font-semibold whitespace-nowrap">Cấp chứng thư →</a>
+            </li>
+          }
+          @for (c of t.canChuY; track c.id) {
+            <li class="flex items-center justify-between gap-2 rounded-lg bg-surface-container-low px-3 py-2">
+              <span>
+                Chứng thư của <b>{{ c.nguoiDung }}</b> ({{ c.coQuan }}) hết hạn ngày {{ c.hieuLucDen | date: 'dd/MM/yyyy' }}
+                <span class="text-amber-700 font-semibold">– còn {{ soNgayCon(c.hieuLucDen) }} ngày</span>
+              </span>
+              <a routerLink="/quan-tri/chung-thu" class="text-primary font-semibold whitespace-nowrap">Gia hạn →</a>
+            </li>
+          }
+          @if (!t.soLanhDaoChuaCoChungThu && !t.canChuY.length) {
+            <li class="flex items-center gap-2 text-emerald-700">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>Không có việc cần xử lý: mọi lãnh đạo có chứng thư còn hạn.
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold mb-3">Danh mục</h2>
+        <div class="flex flex-col gap-1">
+          @for (l of loiTat; track l.link) {
+            <a [routerLink]="l.link" class="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">{{ l.icon }}</span>
+              <span class="flex flex-col leading-tight">
+                <span class="text-[13px] font-semibold text-on-surface">{{ l.ten }}</span>
+                <span class="text-[12px] text-on-surface-variant">{{ l.mo }}</span>
+              </span>
+            </a>
+          }
+        </div>
+      </section>
+    </div>
+  } @else if (!loi()) {
+    <div class="bg-white rounded-xl border border-outline-variant/40 p-8 text-center text-on-surface-variant">Đang tải…</div>
+  }
+</div>

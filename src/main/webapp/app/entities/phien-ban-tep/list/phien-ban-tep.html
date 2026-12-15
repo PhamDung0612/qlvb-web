@@ -1,0 +1,132 @@
+<div>
+  <h2 id="page-heading" data-cy="PhienBanTepHeading">
+    <span jhiTranslate="qlvbApp.phienBanTep.home.title">Phien Ban Teps</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.phienBanTep.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-phien-ban-tep"
+        [routerLink]="['/phien-ban-tep/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.phienBanTep.home.createLabel">Thêm mới một Phien Ban Tep</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (phienBanTeps().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.phienBanTep.home.notFound">No Phien Ban Teps found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="phienBan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.phienBan">Phien Ban</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="duongDan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.duongDan">Duong Dan</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="maBam">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.maBam">Ma Bam</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="taoLuc">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.taoLuc">Tao Luc</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="tepVanBan.tenTep">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.tepVanBan">Tep Van Ban</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiTao.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.phienBanTep.nguoiTao">Nguoi Tao</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (phienBanTep of phienBanTeps(); track trackId(phienBanTep)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/phien-ban-tep', phienBanTep.id, 'view']">{{ phienBanTep.id }}</a></td>
+          <td>{{ phienBanTep.phienBan }}</td>
+          <td>{{ phienBanTep.duongDan }}</td>
+          <td>{{ phienBanTep.maBam }}</td>
+          <td>{{ phienBanTep.taoLuc | formatMediumDatetime }}</td>
+          <td>
+            @if (phienBanTep.tepVanBan) {
+            <div>
+              <a [routerLink]="['/tep-van-ban', phienBanTep.tepVanBan.id, 'view']">{{ phienBanTep.tepVanBan.tenTep }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (phienBanTep.nguoiTao) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', phienBanTep.nguoiTao.id, 'view']">{{ phienBanTep.nguoiTao.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/phien-ban-tep', phienBanTep.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/phien-ban-tep', phienBanTep.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(phienBanTep)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

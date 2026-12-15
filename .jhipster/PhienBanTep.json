@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20231223221356"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Phiên bản tệp lưu lại trước mỗi lần ký",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "phienBan",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "duongDan",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "500"
+    },
+    {
+      "fieldName": "maBam",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "64"
+    },
+    {
+      "fieldName": "taoLuc",
+      "fieldType": "Instant"
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "PhienBanTep",
+  "relationships": [
+    {
+      "otherEntityField": "tenTep",
+      "otherEntityName": "tepVanBan",
+      "relationshipName": "tepVanBan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiTao",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

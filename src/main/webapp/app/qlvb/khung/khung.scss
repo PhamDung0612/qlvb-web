@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8f9ff;
+}
+
+.khung-tren {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  z-index: 1030;
+}
+
+.khung-trai {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  bottom: 0;
+  width: 256px;
+  overflow-y: auto;
+  z-index: 1020;
+}
+
+.khung-noi-dung {
+  padding: 84px 24px 32px 280px;
+  background: #f8f9ff;
+  min-height: 100vh;
+}
+
+.khung-khach {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 72px 16px;
+}
+
+.khung-khach:has(.auth-page) {
+  max-width: none;
+  padding: 0;
+}
+
+.nut-menu {
+  display: none;
+}
+
+/* Màn hình nhỏ: menu trái thành ngăn kéo, mở bằng nút ☰ trên thanh đầu trang */
+@media (max-width: 900px) {
+  .khung-tren {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .nut-menu {
+    display: inline-flex;
+  }
+  .khung-trai {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.12);
+  }
+  .khung-trai.mo {
+    transform: translateX(0);
+  }
+  .lop-phu-menu {
+    position: fixed;
+    inset: 64px 0 0 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1015;
+  }
+  .khung-noi-dung {
+    padding: 84px 16px 24px;
+  }
+}

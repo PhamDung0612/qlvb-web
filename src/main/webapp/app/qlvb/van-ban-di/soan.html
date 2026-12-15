@@ -1,0 +1,241 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span class="text-outline-variant">/</span><a routerLink="/van-ban-di/du-thao" class="hover:text-primary">Văn bản đi</a>
+    <span class="text-outline-variant">/</span><span class="text-primary font-semibold">{{ id() ? 'Sửa dự thảo' : 'Soạn văn bản mới' }}</span>
+  </nav>
+  <h1 class="text-[20px] font-bold mb-4">{{ id() ? 'Sửa dự thảo văn bản đi' : 'Soạn văn bản đi' }}</h1>
+
+  @if (lyDoTraLai()) {
+    <div class="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-[13px] mb-4 flex gap-2">
+      <span class="material-symbols-outlined">undo</span>
+      <span><b>Văn bản bị trả lại.</b> {{ lyDoTraLai() }}</span>
+    </div>
+  }
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="xl:col-span-2 flex flex-col gap-4">
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">description</span>Thông tin văn bản
+        </h2>
+        <label class="flex flex-col gap-1">
+          <span class="text-[12px] font-semibold text-on-surface-variant">Trích yếu <span class="text-red-600">*</span></span>
+          <textarea
+            rows="3"
+            [ngModel]="trichYeu()"
+            (ngModelChange)="trichYeu.set($event)"
+            maxlength="1000"
+            placeholder="VD: Kế hoạch triển khai chuyển đổi số năm 2027"
+            class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] focus:border-primary outline-none"
+          ></textarea>
+          <span class="text-[11px] text-on-surface-variant"
+            >Bắt đầu bằng hình thức văn bản (Kế hoạch, Báo cáo, Quyết định, Thông báo, Tờ trình…) để dự thảo mẫu sinh đúng tên loại và ký hiệu.</span
+          >
+        </label>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Loại văn bản</span>
+            <select [ngModel]="hinhThuc()" (ngModelChange)="hinhThuc.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              @for (h of dsHinhThuc; track h) {
+                <option [value]="h">{{ h }}</option>
+              }
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Độ khẩn</span>
+            <select [ngModel]="doKhan()" (ngModelChange)="doKhan.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              @for (d of dsDoKhan; track d[0]) {
+                <option [value]="d[0]">{{ d[1] }}</option>
+              }
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Hạn xử lý</span>
+            <input type="date" [min]="homNay" [ngModel]="hanXuLy()" (ngModelChange)="hanXuLy.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-[7px] text-[13px]" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Độ mật</span>
+            <select [ngModel]="doMat()" (ngModelChange)="doMat.set($event)" class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white">
+              @for (d of dsDoMat; track d[0]) {
+                <option [value]="d[0]">{{ d[1] }}</option>
+              }
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 md:col-span-2">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Lĩnh vực</span>
+            <input
+              list="dsLinhVuc"
+              maxlength="200"
+              [ngModel]="linhVuc()"
+              (ngModelChange)="linhVuc.set($event)"
+              placeholder="Chọn hoặc gõ lĩnh vực"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px]"
+            />
+            <datalist id="dsLinhVuc">
+              @for (l of dsLinhVuc; track l) {
+                <option [value]="l"></option>
+              }
+            </datalist>
+          </label>
+        </div>
+        @if (doMat() !== 'THUONG') {
+          <p class="mt-2 text-[12px] text-red-700 flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px]">lock</span>
+            Văn bản có độ mật: chỉ gửi qua hệ thống khi đáp ứng yêu cầu bảo vệ bí mật nhà nước; văn thư cân nhắc khi phát hành liên thông.
+          </p>
+        }
+      </section>
+
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-3">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">attach_file</span>Tệp trình ký (PDF)
+        </h2>
+        <label
+          class="flex flex-col items-center justify-center gap-1 border-2 border-dashed rounded-xl py-7 cursor-pointer"
+          [class]="keoTha() ? 'border-primary-container bg-surface-container-low' : 'border-outline-variant bg-slate-50'"
+          (dragover)="$event.preventDefault(); keoTha.set(true)"
+          (dragleave)="keoTha.set(false)"
+          (drop)="tha($event)"
+        >
+          <span class="material-symbols-outlined text-3xl text-primary-container">upload_file</span>
+          <span class="text-[13px]">Kéo thả tệp PDF vào đây hoặc <span class="text-primary-container font-semibold underline">chọn tệp</span></span>
+          <span class="text-[11px] text-on-surface-variant">Tệp đầu tiên là văn bản chính, các tệp sau là phụ lục · tối đa 20 MB/tệp</span>
+          <input type="file" accept="application/pdf" multiple class="hidden" (change)="chonTep($any($event.target).files); $any($event.target).value = ''" />
+        </label>
+
+        <ul class="mt-3 flex flex-col gap-2">
+          @for (t of tepCu(); track t.id) {
+            <li class="flex items-center gap-3 border border-outline-variant/40 rounded-lg px-3 py-2">
+              <span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+              <span class="flex-1 text-[13px]">{{ t.tenTep }} <span class="text-on-surface-variant text-[11px]">({{ kichThuoc(t.kichThuoc) }}, đã lưu)</span></span>
+              <button type="button" (click)="xoaTepCu(t)" class="text-red-600 hover:bg-red-50 rounded p-1" title="Xóa tệp">
+                <span class="material-symbols-outlined text-base">delete</span>
+              </button>
+            </li>
+          }
+          @for (f of tepMoi(); track f.name; let i = $index) {
+            <li class="flex items-center gap-3 border border-blue-200 bg-blue-50/50 rounded-lg px-3 py-2">
+              <span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+              <span class="flex-1 text-[13px]">{{ f.name }} <span class="text-on-surface-variant text-[11px]">({{ kichThuoc(f.size) }}, chưa lưu)</span></span>
+              <button type="button" (click)="boTepMoi(i)" class="text-slate-600 hover:bg-slate-100 rounded p-1"><span class="material-symbols-outlined text-base">close</span></button>
+            </li>
+          }
+        </ul>
+
+        <label class="mt-3 flex items-start gap-2 bg-surface-container-low rounded-lg px-3 py-2.5 cursor-pointer">
+          <input type="checkbox" class="mt-0.5" [ngModel]="sinhMau()" (ngModelChange)="sinhMau.set($event)" />
+          <span class="text-[13px]">
+            <b>Sinh dự thảo mẫu</b> theo thể thức Nghị định 30/2020 (quốc hiệu, số ký hiệu để trống, nội dung kết thúc bằng "./.", khối chữ ký có họ tên
+            người ký chính) – tiện để demo vị trí ký tự động.
+          </span>
+        </label>
+      </section>
+
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">hub</span>Nơi nhận dự kiến
+        </h2>
+        <p class="text-[12px] text-on-surface-variant mb-3">
+          Chọn trước các cơ quan sẽ nhận văn bản qua liên thông. Văn thư thấy sẵn danh sách này khi phát hành và có thể điều chỉnh.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          @for (c of coQuanNhan(); track c.id) {
+            <label class="flex items-center gap-2 px-3 py-2 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low cursor-pointer">
+              <input type="checkbox" [checked]="duKienNhan().has(c.id)" (change)="doiDuKien(c.id, $any($event.target).checked)" />
+              <span class="text-[13px]">{{ c.ten }}</span>
+            </label>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-1">
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-1.5">forward</span>Trình lãnh đạo
+        </h2>
+        <p class="text-[12px] text-on-surface-variant mb-3">
+          Chọn một lãnh đạo nhận văn bản. Người nhận tự quyết định ký nháy rồi trình tiếp, ký chính rồi chuyển văn thư, hoặc trả lại kèm ý kiến.
+        </p>
+
+        <div class="text-[12px] font-semibold text-on-surface-variant mb-1">Trình tới <span class="text-red-600">*</span></div>
+        <select
+          [ngModel]="nguoiNhan()"
+          (ngModelChange)="nguoiNhan.set($event)"
+          class="w-full border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] mb-3 bg-white"
+        >
+          <option [ngValue]="null">Chọn lãnh đạo nhận văn bản</option>
+          @for (c of nhanKhaDung(); track c.id) {
+            <option [ngValue]="c.id">{{ c.hoTen }} – {{ c.chucVu }}{{ c.chungThu ? '' : ' (chưa có chứng thư)' }}</option>
+          }
+        </select>
+
+        <div class="text-[12px] font-semibold text-on-surface-variant mb-1">Ý kiến khi trình</div>
+        <textarea
+          rows="3"
+          maxlength="1000"
+          [ngModel]="yKien()"
+          (ngModelChange)="yKien.set($event)"
+          placeholder="VD: Kính trình Trưởng phòng xem xét, cho ý kiến"
+          class="w-full border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px]"
+        ></textarea>
+
+        @if (sinhMau()) {
+          <div class="text-[12px] font-semibold text-on-surface-variant mb-1 mt-3">Lãnh đạo dự kiến ký chính (in họ tên lên dự thảo mẫu)</div>
+          <select
+            [ngModel]="kyChinhDuKien()"
+            (ngModelChange)="kyChinhDuKien.set($event)"
+            class="w-full border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] bg-white"
+          >
+            <option [ngValue]="null">Giống người nhận ở trên</option>
+            @for (c of lanhDao(); track c.id) {
+              <option [ngValue]="c.id">{{ c.hoTen }} – {{ c.chucVu }}</option>
+            }
+          </select>
+        }
+
+        <div class="mt-4 border-t border-outline-variant/30 pt-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Luồng xử lý</div>
+          <ol class="flex flex-col gap-1.5 text-[13px]">
+            <li class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-white text-[11px] font-bold flex items-center justify-center">1</span>
+              Bạn trình {{ nhanDuocChon()?.hoTen ?? 'lãnh đạo' }}
+            </li>
+            <li class="flex items-center gap-2 text-on-surface-variant">
+              <span class="w-6 h-6 rounded-full bg-surface-container-high text-primary text-[11px] font-bold flex items-center justify-center">2</span>
+              Lãnh đạo ký nháy và trình tiếp, hoặc ký chính
+            </li>
+            <li class="flex items-center gap-2 text-on-surface-variant">
+              <span class="w-6 h-6 rounded-full bg-slate-100 text-[11px] font-bold flex items-center justify-center">3</span>
+              Văn thư cấp số, ký đóng dấu, phát hành
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      @if (loi()) {
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-lg px-4 py-3 text-[13px]">{{ loi() }}</div>
+      }
+
+      <div class="flex gap-2">
+        <button
+          type="button"
+          (click)="luu(false)"
+          [disabled]="dangLuu()"
+          class="flex-1 flex items-center justify-center gap-1.5 bg-surface-container-high text-primary-container font-semibold text-[13px] py-2.5 rounded-lg"
+        >
+          <span class="material-symbols-outlined text-base">save</span>Lưu dự thảo
+        </button>
+        <button
+          type="button"
+          (click)="luu(true)"
+          [disabled]="dangLuu()"
+          class="flex-1 flex items-center justify-center gap-1.5 bg-primary-container hover:bg-primary text-white font-semibold text-[13px] py-2.5 rounded-lg shadow-sm"
+        >
+          <span class="material-symbols-outlined text-base">send</span>{{ dangLuu() ? 'Đang lưu...' : 'Lưu & trình lãnh đạo' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

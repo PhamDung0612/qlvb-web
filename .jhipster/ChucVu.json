@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20231223220656"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Chức vụ, capBac nhỏ = cấp cao hơn (giám đốc = 1)",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "ma",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "ten",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "255"
+    },
+    {
+      "fieldName": "capBac",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "incrementalChangelog": false,
+  "name": "ChucVu",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

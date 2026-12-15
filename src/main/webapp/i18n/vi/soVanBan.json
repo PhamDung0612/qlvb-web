@@ -1,0 +1,28 @@
+{
+  "qlvbApp": {
+    "soVanBan": {
+      "home": {
+        "title": "Sổ văn bản",
+        "refreshListLabel": "Tải lại",
+        "createLabel": "Thêm sổ văn bản",
+        "createOrEditLabel": "Thêm mới / sửa sổ văn bản",
+        "notFound": "Chưa có sổ văn bản nào"
+      },
+      "created": "Đã thêm sổ văn bản (ID {{ param }})",
+      "updated": "Đã cập nhật sổ văn bản (ID {{ param }})",
+      "deleted": "Đã xóa sổ văn bản (ID {{ param }})",
+      "delete": {
+        "question": "Bạn chắc chắn muốn xóa sổ văn bản {{ id }}?"
+      },
+      "detail": {
+        "title": "Sổ văn bản"
+      },
+      "id": "ID",
+      "ten": "Tên sổ",
+      "loai": "Loại sổ",
+      "nam": "Năm",
+      "soHienTai": "Số hiện tại",
+      "donVi": "Cơ quan"
+    }
+  }
+}

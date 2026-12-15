@@ -1,0 +1,181 @@
+<div class="tw">
+  <div class="flex items-end justify-between mb-5">
+    <div>
+      <div class="text-[12px] text-on-surface-variant">Xin chào,</div>
+      <h1 class="text-[22px] font-bold">{{ qt.toi()?.hoTen ?? '...' }}</h1>
+      <div class="text-[13px] text-on-surface-variant">{{ qt.toi()?.chucVu }} · {{ qt.toi()?.donVi }}</div>
+    </div>
+    @if (laLanhDao() || laVanThu()) {
+    <div class="text-[12px] px-3 py-1.5 rounded-full border" [class]="qt.toi()?.chungThu ? 'bg-green-50 border-green-200 text-green-800' : 'bg-slate-50 border-slate-200 text-slate-600'">
+      <span class="material-symbols-outlined text-sm">badge</span>
+      {{ qt.toi()?.chungThu ? 'Chứng thư số đang hoạt động · serial ' + qt.toi()!.chungThu : 'Tài khoản không có chứng thư số' }}
+    </div>
+    }
+  </div>
+
+  @if (qt.thongKe(); as t) {
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+      @if (laLanhDao()) {
+      <a routerLink="/van-ban-di/cho-ky" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Chờ tôi ký</span>
+          <span class="material-symbols-outlined text-primary-container bg-surface-container-low rounded-lg p-2">signature</span>
+        </div>
+        <div class="text-[30px] font-bold text-primary-container leading-tight">{{ t.choToiKy }}</div>
+        <div class="text-[12px] text-on-surface-variant">văn bản đến lượt ký</div>
+      </a>
+      }
+      @if (laVanThu()) {
+        <a [routerLink]="t.choCapSo > 0 ? '/van-ban-di/cho-cap-so' : '/van-ban-di/cho-phat-hanh'" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Chờ phát hành</span>
+            <span class="material-symbols-outlined text-amber-700 bg-amber-50 rounded-lg p-2">approval</span>
+          </div>
+          <div class="text-[30px] font-bold text-amber-700 leading-tight">{{ t.choCapSo + t.choPhatHanh }}</div>
+          <div class="text-[12px] text-on-surface-variant">{{ t.choCapSo }} chờ cấp số · {{ t.choPhatHanh }} chờ đóng dấu, phát hành</div>
+        </a>
+      }
+      @if (duocSoan()) {
+        <a routerLink="/van-ban-di/du-thao" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Dự thảo của tôi</span>
+            <span class="material-symbols-outlined text-slate-600 bg-slate-100 rounded-lg p-2">edit_document</span>
+          </div>
+          <div class="text-[30px] font-bold leading-tight">{{ t.duThao }}</div>
+          <div class="text-[12px] text-on-surface-variant">bao gồm văn bản bị trả lại</div>
+        </a>
+        <a routerLink="/van-ban-di/da-trinh" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Đã trình ký</div>
+          <div class="text-[30px] font-bold leading-tight">{{ t.dangTrinh }}</div>
+          <div class="text-[12px] text-on-surface-variant">đang chờ ký hoặc phát hành</div>
+        </a>
+      }
+      @if (laVanThu()) {
+      <a routerLink="/van-ban-den/cho-tiep-nhan" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">VB đến chờ tiếp nhận</span>
+          <span class="material-symbols-outlined text-blue-700 bg-blue-50 rounded-lg p-2">inbox</span>
+        </div>
+        <div class="text-[30px] font-bold text-blue-700 leading-tight">{{ t.choTiepNhan }}</div>
+        <div class="text-[12px] text-on-surface-variant">{{ t.daVaoSo }} văn bản đã vào sổ</div>
+      </a>
+      }
+      @if (laLanhDao() || laVanThu()) {
+      <a routerLink="/ky-so/lich-su" class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 hover:border-primary-container">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Lượt ký của tôi</span>
+          <span class="material-symbols-outlined text-green-700 bg-green-50 rounded-lg p-2">verified</span>
+        </div>
+        <div class="text-[30px] font-bold text-green-700 leading-tight">{{ t.luotKy }}</div>
+        <div class="text-[12px] text-on-surface-variant">{{ t.daBanHanh }} văn bản cơ quan đã ban hành</div>
+      </a>
+      }
+    </div>
+  }
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    @if (hangCho(); as hang) {
+    <div class="xl:col-span-2 bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-[15px] font-semibold flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary-container">task_alt</span>{{ hang.ten }}
+        </h2>
+        <a [routerLink]="['/van-ban-di', hang.loai]" class="text-[12px] text-primary-container font-semibold">Xem tất cả →</a>
+      </div>
+      @if (viecCanLam(); as ketQua) {
+        @if (ketQua.loi) {
+          <div class="text-[13px] text-error py-6 text-center" role="alert">Không tải được danh sách văn bản.</div>
+        } @else {
+        @for (v of ketQua.ds; track v.id) {
+          <a [routerLink]="['/van-ban', v.id]" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low border-b border-outline-variant/20 last:border-0">
+            <span class="material-symbols-outlined text-red-500 bg-red-50 rounded-lg p-1.5">picture_as_pdf</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-[13px] font-semibold line-clamp-2">{{ v.trichYeu }}</span>
+              <span class="block text-[12px] text-on-surface-variant">{{ v.buocHienTai }} · Người soạn: {{ v.nguoiTao }}</span>
+            </span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" [class]="mauTrangThai[v.trangThai]">{{ tenTrangThai[v.trangThai] }}</span>
+          </a>
+        } @empty {
+          <div class="text-center text-[13px] text-on-surface-variant py-8">
+            <span class="material-symbols-outlined text-4xl text-green-600 block mb-1">done_all</span>Danh sách hiện chưa có văn bản
+          </div>
+        }
+        }
+      } @else {
+        <div class="text-[13px] text-on-surface-variant py-6 text-center">Đang tải...</div>
+      }
+    </div>
+    }
+
+    <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5 xl:row-span-2 order-last xl:order-none" [class.xl:col-span-3]="!hangCho()">
+      <h2 class="text-[15px] font-semibold flex items-center gap-2 mb-3">
+        <span class="material-symbols-outlined text-primary-container">account_tree</span>Luồng văn bản liên thông
+      </h2>
+      <ol class="relative">
+        @for (b of buoc; track b.ten; let i = $index; let cuoi = $last) {
+          <li class="flex gap-3 pb-3 relative">
+            @if (!cuoi) {
+              <span class="absolute left-[15px] top-8 bottom-0 w-px bg-outline-variant"></span>
+            }
+            <span class="w-8 h-8 shrink-0 rounded-full bg-surface-container-high text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-base">{{ b.icon }}</span>
+            </span>
+            <span>
+              <span class="block text-[13px] font-semibold">{{ i + 1 }}. {{ b.ten }}</span>
+              <span class="block text-[12px] text-on-surface-variant">{{ b.ai }}</span>
+            </span>
+          </li>
+        }
+      </ol>
+    </div>
+
+    @if (canChoYKien().length) {
+      <div class="xl:col-span-2 bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[15px] font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-600">rate_review</span>Văn bản cần cho ý kiến
+          </h2>
+          <span class="text-[12px] text-on-surface-variant">Bạn được mời phối hợp</span>
+        </div>
+        @for (v of canChoYKien(); track v.id) {
+          <a
+            [routerLink]="['/van-ban', v.id]"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low border-b border-outline-variant/20 last:border-0"
+          >
+            <span class="material-symbols-outlined text-amber-700 bg-amber-50 rounded-lg p-1.5">{{ v.huong === 'DI' ? 'outbox' : 'inbox' }}</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-[13px] font-semibold line-clamp-2">{{ v.trichYeu }}</span>
+              <span class="block text-[12px] text-on-surface-variant"
+                >{{ v.huong === 'DI' ? 'Văn bản đi' : 'Văn bản đến' }} · {{ v.soKyHieu ?? 'Chưa cấp số' }} · {{ v.buocHienTai }}</span
+              >
+            </span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap bg-amber-100 text-amber-800">Chờ ý kiến</span>
+          </a>
+        }
+      </div>
+    }
+
+    @if (denChoXuLy().length) {
+      <div class="xl:col-span-2 bg-white rounded-xl border border-outline-variant/40 shadow-sm p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-[15px] font-semibold flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-700">inbox</span>Văn bản đến chờ tôi xử lý
+          </h2>
+          <a routerLink="/van-ban-den/cho-xu-ly" class="text-[12px] text-primary-container font-semibold">Xem tất cả →</a>
+        </div>
+        @for (d of denChoXuLy(); track d.donViNhanId) {
+          <a
+            [routerLink]="['/van-ban', d.vanBanDenId]"
+            class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-surface-container-low border-b border-outline-variant/20 last:border-0"
+          >
+            <span class="material-symbols-outlined text-emerald-700 bg-emerald-50 rounded-lg p-1.5">description</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-[13px] font-semibold line-clamp-2">{{ d.trichYeu }}</span>
+              <span class="block text-[12px] text-on-surface-variant">{{ d.soKyHieu }} · {{ d.coQuanBanHanh }} · Số đến {{ d.soDen }}</span>
+            </span>
+          </a>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,30 @@
+/* Tailwind chỉ áp dụng trong phần tử có class "tw" (cấu hình important: '.tw' trong tailwind.config.js),
+   để không đè lên giao diện Bootstrap của các màn quản trị do JHipster sinh. */
+@tailwind components;
+@tailwind utilities;
+
+.tw {
+  font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  color: #0b1c30;
+  -webkit-font-smoothing: antialiased;
+}
+.tw *,
+.tw ::before,
+.tw ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: #c2c6d3;
+}
+.tw h1, .tw h2, .tw h3, .tw h4, .tw p { margin: 0; }
+.tw button { background: transparent; cursor: pointer; font: inherit; color: inherit; padding: 0; }
+.tw button:disabled { cursor: not-allowed; opacity: 0.55; }
+.tw a { color: inherit; text-decoration: none; }
+.tw input, .tw select, .tw textarea { font: inherit; color: inherit; }
+.tw table { border-collapse: collapse; }
+.tw ul { list-style: none; margin: 0; padding: 0; }
+.material-symbols-outlined {
+  vertical-align: middle;
+  font-size: 1.25em;
+}
+.icon-fill { font-variation-settings: 'FILL' 1; }

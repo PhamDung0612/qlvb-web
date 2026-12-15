@@ -1,0 +1,127 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span>/</span><a routerLink="/quan-tri" class="hover:text-primary">Quản trị</a><span>/</span>
+    <span class="text-primary font-semibold">Chức vụ</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div>
+      <h1 class="text-[20px] font-bold">Chức vụ</h1>
+      <p class="text-[13px] text-on-surface-variant">Chức vụ in trên chữ ký số; cấp bậc nhỏ hơn là lãnh đạo cao hơn.</p>
+    </div>
+    <button type="button" (click)="moThem()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold flex items-center gap-1.5">
+      <span class="material-symbols-outlined text-[18px]">add</span>Thêm chức vụ
+    </button>
+  </div>
+
+  @if (thongBao()) {
+    <div class="mb-3 rounded-lg bg-emerald-50 border border-emerald-200 px-3 py-2 text-[13px] text-emerald-800 flex items-center justify-between">
+      <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">check_circle</span>{{ thongBao() }}</span>
+      <button type="button" (click)="thongBao.set(null)"><span class="material-symbols-outlined text-[18px]">close</span></button>
+    </div>
+  }
+
+  <section class="bg-white rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+    <table class="w-full text-[13px]">
+      <thead class="bg-surface-container-low text-on-surface-variant text-[12px]">
+        <tr>
+          <th class="text-left px-4 py-2.5 w-24">Cấp bậc</th>
+          <th class="text-left px-4 py-2.5">Tên chức vụ</th>
+          <th class="text-left px-4 py-2.5 w-28">Mã</th>
+          <th class="text-left px-4 py-2.5 w-36">Cán bộ đang giữ</th>
+          <th class="px-4 py-2.5 w-24"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/20">
+        @for (c of sapXep(); track c.id) {
+          <tr class="hover:bg-surface-container-low/40">
+            <td class="px-4 py-2.5">
+              <span class="inline-flex w-7 h-7 rounded-full items-center justify-center font-bold text-[12px] bg-primary/10 text-primary">{{
+                c.capBac ?? '–'
+              }}</span>
+            </td>
+            <td class="px-4 py-2.5 font-semibold">{{ c.ten }}</td>
+            <td class="px-4 py-2.5 font-mono text-[12px]">{{ c.ma || '—' }}</td>
+            <td class="px-4 py-2.5">{{ soCb(c.id) }}</td>
+            <td class="px-4 py-2.5 text-right whitespace-nowrap">
+              <button type="button" (click)="moSua(c)" class="p-1.5 rounded hover:bg-surface-container text-on-surface-variant" title="Sửa">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </button>
+              <button type="button" (click)="loi.set(null); xoa.set(c)" class="p-1.5 rounded hover:bg-surface-container text-error" title="Xóa">
+                <span class="material-symbols-outlined text-[18px]">delete</span>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="px-4 py-8 text-center text-on-surface-variant">{{ ds() === null ? 'Đang tải…' : 'Chưa có chức vụ' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  @if (form(); as f) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="form.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-4">{{ f.id === null ? 'Thêm chức vụ' : 'Sửa chức vụ' }}</h3>
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-[12px] font-semibold text-on-surface-variant">Tên chức vụ <span class="text-error">*</span></span>
+            <input
+              [ngModel]="f.ten"
+              (ngModelChange)="capNhat('ten', $event)"
+              class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Mã</span>
+              <input
+                [ngModel]="f.ma"
+                (ngModelChange)="capNhat('ma', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] uppercase outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-on-surface-variant">Cấp bậc</span>
+              <input
+                type="number"
+                min="1"
+                [ngModel]="f.capBac"
+                (ngModelChange)="capNhat('capBac', $event)"
+                class="border border-outline-variant/60 rounded-lg px-3 py-2 text-[13px] outline-none focus:ring-2 focus:ring-primary/20"
+              />
+            </label>
+          </div>
+          <p class="text-[12px] text-on-surface-variant">VD: Giám đốc = 1, Phó Giám đốc = 2, Trưởng phòng = 3, Chuyên viên = 5.</p>
+          @if (loi()) {
+            <div class="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+          }
+          <div class="flex justify-end gap-2">
+            <button type="button" (click)="form.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+            <button type="button" (click)="luu()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-primary text-on-primary text-[13px] font-semibold">
+              {{ dangLuu() ? 'Đang lưu…' : 'Lưu' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (xoa(); as c) {
+    <div class="fixed inset-0 z-[1050] bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-6" (click)="xoa.set(null)">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6" (click)="$event.stopPropagation()">
+        <h3 class="text-[17px] font-bold mb-1 flex items-center gap-2"><span class="material-symbols-outlined text-error">delete</span>Xóa chức vụ</h3>
+        <p class="text-[13px] text-on-surface-variant mb-3">Xóa <b>{{ c.ten }}</b>? Chức vụ còn cán bộ giữ sẽ không xóa được.</p>
+        @if (loi()) {
+          <div class="mb-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-[12px] text-red-800">{{ loi() }}</div>
+        }
+        <div class="flex justify-end gap-2">
+          <button type="button" (click)="xoa.set(null)" class="px-4 py-2 rounded-lg bg-surface-container-low text-[13px] font-semibold">Hủy</button>
+          <button type="button" (click)="xacNhanXoa()" [disabled]="dangLuu()" class="px-4 py-2 rounded-lg bg-error text-on-error text-[13px] font-semibold">Xóa</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

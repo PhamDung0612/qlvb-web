@@ -1,0 +1,129 @@
+<div>
+  <h2 id="page-heading" data-cy="TepVanBanHeading">
+    <span jhiTranslate="qlvbApp.tepVanBan.home.title">Tep Van Bans</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.tepVanBan.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-tep-van-ban"
+        [routerLink]="['/tep-van-ban/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.tepVanBan.home.createLabel">Thêm mới một Tep Van Ban</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (tepVanBans().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.tepVanBan.home.notFound">No Tep Van Bans found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="tenTep">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.tenTep">Ten Tep</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="duongDan">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.duongDan">Duong Dan</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="kichThuoc">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.kichThuoc">Kich Thuoc</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="maBam">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.maBam">Ma Bam</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="trangThaiKy">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.trangThaiKy">Trang Thai Ky</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="vanBan.trichYeu">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.tepVanBan.vanBan">Van Ban</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (tepVanBan of tepVanBans(); track trackId(tepVanBan)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/tep-van-ban', tepVanBan.id, 'view']">{{ tepVanBan.id }}</a></td>
+          <td>{{ tepVanBan.tenTep }}</td>
+          <td>{{ tepVanBan.duongDan }}</td>
+          <td>{{ tepVanBan.kichThuoc }}</td>
+          <td>{{ tepVanBan.maBam }}</td>
+          <td [jhiTranslate]="'qlvbApp.TrangThaiKyTep.' + (tepVanBan.trangThaiKy ?? 'null')">
+            {{ {"null":"","CHUA_KY":"CHUA_KY","DANG_KY":"DANG_KY","DA_KY_DU":"DA_KY_DU"}[tepVanBan.trangThaiKy ?? 'null'] }}
+          </td>
+          <td>
+            @if (tepVanBan.vanBan) {
+            <div>
+              <a [routerLink]="['/van-ban', tepVanBan.vanBan.id, 'view']">{{ tepVanBan.vanBan.trichYeu }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/tep-van-ban', tepVanBan.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/tep-van-ban', tepVanBan.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(tepVanBan)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+</div>

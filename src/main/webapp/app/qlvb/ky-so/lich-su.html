@@ -1,0 +1,65 @@
+<div class="tw">
+  <nav class="flex items-center gap-1.5 text-[12px] text-on-surface-variant mb-1">
+    <a routerLink="/" class="flex items-center gap-1 hover:text-primary"><span class="material-symbols-outlined text-sm">home</span>Trang chủ</a>
+    <span class="text-outline-variant">/</span><span>Ký số điện tử</span><span class="text-outline-variant">/</span>
+    <span class="text-primary font-semibold">Lịch sử ký</span>
+  </nav>
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <h1 class="text-[20px] font-bold">Lịch sử ký số</h1>
+    <div class="flex bg-white rounded-lg border border-outline-variant/50 p-0.5">
+      <button type="button" (click)="tai(true)" class="text-[12px] font-semibold px-3 py-1.5 rounded-md" [class]="cuaToi() ? 'bg-primary-container text-white' : ''">
+        Của tôi
+      </button>
+      <button type="button" (click)="tai(false)" class="text-[12px] font-semibold px-3 py-1.5 rounded-md" [class]="!cuaToi() ? 'bg-primary-container text-white' : ''">
+        Toàn cơ quan
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-outline-variant/40 shadow-sm p-4 overflow-x-auto">
+    <table class="w-full text-[12px]">
+      <thead>
+        <tr class="bg-primary-container text-white text-left">
+          <th class="px-3 py-2.5">Thời gian</th>
+          <th class="px-3 py-2.5">Người ký</th>
+          <th class="px-3 py-2.5">Loại</th>
+          <th class="px-3 py-2.5">Văn bản / tệp</th>
+          <th class="px-3 py-2.5">Kết quả</th>
+          <th class="px-3 py-2.5">Chứng thư</th>
+          <th class="px-3 py-2.5">SHA-256 trước → sau</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (ds(); as danhSach) {
+          @for (l of danhSach; track l.id) {
+            <tr class="border-t border-outline-variant/30 align-top hover:bg-surface-container-low/60">
+              <td class="px-3 py-2.5 whitespace-nowrap">{{ l.thoiGian | date: 'HH:mm:ss dd/MM/yyyy' }}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap">{{ l.nguoiKy }}</td>
+              <td class="px-3 py-2.5 whitespace-nowrap">{{ l.loaiKy ? tenLoaiKy[l.loaiKy] : '' }}</td>
+              <td class="px-3 py-2.5 min-w-[260px]">
+                <a [routerLink]="['/van-ban', l.vanBanId]" class="font-semibold hover:text-primary-container hover:underline">{{ l.trichYeu }}</a>
+                <div class="text-[11px] text-on-surface-variant">{{ l.tenTep }}</div>
+              </td>
+              <td class="px-3 py-2.5">
+                <span class="font-semibold" [class]="l.ketQua === 'THANH_CONG' ? 'text-green-700' : 'text-red-700'">{{
+                  l.ketQua === 'THANH_CONG' ? '✓ Thành công' : '✗ Thất bại'
+                }}</span>
+                <div class="text-[11px] text-on-surface-variant">{{ l.thongBao }}</div>
+              </td>
+              <td class="px-3 py-2.5 font-mono text-[11px]">{{ l.soSerial ?? '—' }}</td>
+              <td class="px-3 py-2.5 font-mono text-[11px] whitespace-nowrap">{{ l.maBamTruoc?.slice(0, 8) }} → {{ l.maBamSau?.slice(0, 8) ?? '—' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center py-12 text-on-surface-variant">Chưa có lượt ký nào</td>
+            </tr>
+          }
+        } @else {
+          <tr>
+            <td colspan="7" class="text-center py-10 text-on-surface-variant">Đang tải...</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

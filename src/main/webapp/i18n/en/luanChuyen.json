@@ -1,0 +1,31 @@
+{
+  "qlvbApp": {
+    "luanChuyen": {
+      "home": {
+        "title": "Luan Chuyens",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Luan Chuyen",
+        "createOrEditLabel": "Create or edit a Luan Chuyen",
+        "notFound": "No Luan Chuyens found"
+      },
+      "created": "A new Luan Chuyen is created with identifier {{ param }}",
+      "updated": "A Luan Chuyen is updated with identifier {{ param }}",
+      "deleted": "A Luan Chuyen is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Luan Chuyen {{ id }}?"
+      },
+      "detail": {
+        "title": "Luan Chuyen"
+      },
+      "id": "ID",
+      "hanhDong": "Hanh Dong",
+      "yKien": "Y Kien",
+      "thoiGian": "Thoi Gian",
+      "thoiGianXem": "Thoi Gian Xem",
+      "thoiGianXuLy": "Thoi Gian Xu Ly",
+      "vanBan": "Van Ban",
+      "nguoiGui": "Nguoi Gui",
+      "nguoiNhan": "Nguoi Nhan"
+    }
+  }
+}

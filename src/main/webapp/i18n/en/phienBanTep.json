@@ -1,0 +1,29 @@
+{
+  "qlvbApp": {
+    "phienBanTep": {
+      "home": {
+        "title": "Phien Ban Teps",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Phien Ban Tep",
+        "createOrEditLabel": "Create or edit a Phien Ban Tep",
+        "notFound": "No Phien Ban Teps found"
+      },
+      "created": "A new Phien Ban Tep is created with identifier {{ param }}",
+      "updated": "A Phien Ban Tep is updated with identifier {{ param }}",
+      "deleted": "A Phien Ban Tep is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Phien Ban Tep {{ id }}?"
+      },
+      "detail": {
+        "title": "Phien Ban Tep"
+      },
+      "id": "ID",
+      "phienBan": "Phien Ban",
+      "duongDan": "Duong Dan",
+      "maBam": "Ma Bam",
+      "taoLuc": "Tao Luc",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiTao": "Nguoi Tao"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "qlvb",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "clientFramework": "angular",
+    "creationTimestamp": 1703369096388,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "postgresql",
+    "enableHibernateCache": false,
+    "enableTranslation": true,
+    "entities": [
+      "DonVi",
+      "ChucVu",
+      "NguoiDung",
+      "ChungThuSo",
+      "SoVanBan",
+      "VanBan",
+      "TepVanBan",
+      "NguoiKy",
+      "PhienBanTep",
+      "LichSuKy",
+      "DonViNhan",
+      "LuanChuyen"
+    ],
+    "incrementalChangelog": true,
+    "jhipsterVersion": "9.2.0",
+    "jwtSecretKey": "YzQ4ZGI5OGJiMmVkZTExOTMwMjZmMDUwZGM5MDIwZGMwNmU1YzQwZjhmOWRlMDRkYWMxNzE5OTQ2MWMyMWI0ZTQ4YWFkZWU4MzJlNzBiNzgwZjMxYjU4MGVjZTk5NjA1OGRkOGUwZjVhYmZjZWExZDdlNmY5M2EyZjk4YzM4ODM=",
+    "languages": ["vi", "en"],
+    "lastLiquibaseTimestamp": 1796203749000,
+    "nativeLanguage": "vi",
+    "packageName": "qlvb",
+    "prodDatabaseType": "postgresql",
+    "serverPort": "8080"
+  }
+}

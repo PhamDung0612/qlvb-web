@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity PhienBanTep.
+    -->
+    <changeSet id="20231223221356-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="tep_van_ban_id"
+                                 baseTableName="phien_ban_tep"
+                                 constraintName="fk_phien_ban_tep__tep_van_ban_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tep_van_ban"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="nguoi_tao_id"
+                                 baseTableName="phien_ban_tep"
+                                 constraintName="fk_phien_ban_tep__nguoi_tao_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="nguoi_dung"
+                                 />
+    </changeSet>
+</databaseChangeLog>

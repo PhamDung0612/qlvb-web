@@ -1,0 +1,185 @@
+<div>
+  <h2 id="page-heading" data-cy="LichSuKyHeading">
+    <span jhiTranslate="qlvbApp.lichSuKy.home.title">Lich Su Kies</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="qlvbApp.lichSuKy.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-lich-su-ky"
+        [routerLink]="['/lich-su-ky/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="qlvbApp.lichSuKy.home.createLabel">Thêm mới một Lich Su Ky</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (lichSuKies().length === 0) {
+  <div class="alert alert-warning" id="no-result">
+    <span jhiTranslate="qlvbApp.lichSuKy.home.notFound">No Lich Su Kies found</span>
+  </div>
+  } @else {
+  <div class="table-responsive table-entities" id="entities">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span jhiTranslate="global.field.id">ID</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="loaiKy">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.loaiKy">Loai Ky</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="thoiGian">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.thoiGian">Thoi Gian</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="maBamTruoc">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.maBamTruoc">Ma Bam Truoc</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="maBamSau">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.maBamSau">Ma Bam Sau</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="ketQua">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.ketQua">Ket Qua</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="thongBao">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.thongBao">Thong Bao</span>
+
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="tepVanBan.tenTep">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.tepVanBan">Tep Van Ban</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="nguoiDung.hoTen">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.nguoiDung">Nguoi Dung</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="chungThuSo.soSerial">
+            <div class="d-flex">
+              <span jhiTranslate="qlvbApp.lichSuKy.chungThuSo">Chung Thu So</span>
+              <fa-icon class="p-1" icon="sort" />
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (lichSuKy of lichSuKies(); track trackId(lichSuKy)) {
+        <tr data-cy="entityTable">
+          <td><a [routerLink]="['/lich-su-ky', lichSuKy.id, 'view']">{{ lichSuKy.id }}</a></td>
+          <td [jhiTranslate]="'qlvbApp.LoaiKy.' + (lichSuKy.loaiKy ?? 'null')">
+            {{ {"null":"","KY_NHAY":"KY_NHAY","KY_CHINH":"KY_CHINH","KY_DONG_DAU":"KY_DONG_DAU"}[lichSuKy.loaiKy ?? 'null'] }}
+          </td>
+          <td>{{ lichSuKy.thoiGian | formatMediumDatetime }}</td>
+          <td>{{ lichSuKy.maBamTruoc }}</td>
+          <td>{{ lichSuKy.maBamSau }}</td>
+          <td [jhiTranslate]="'qlvbApp.KetQuaKy.' + (lichSuKy.ketQua ?? 'null')">
+            {{ {"null":"","THANH_CONG":"THANH_CONG","THAT_BAI":"THAT_BAI"}[lichSuKy.ketQua ?? 'null'] }}
+          </td>
+          <td>{{ lichSuKy.thongBao }}</td>
+          <td>
+            @if (lichSuKy.tepVanBan) {
+            <div>
+              <a [routerLink]="['/tep-van-ban', lichSuKy.tepVanBan.id, 'view']">{{ lichSuKy.tepVanBan.tenTep }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (lichSuKy.nguoiDung) {
+            <div>
+              <a [routerLink]="['/nguoi-dung', lichSuKy.nguoiDung.id, 'view']">{{ lichSuKy.nguoiDung.hoTen }}</a>
+            </div>
+            }
+          </td>
+          <td>
+            @if (lichSuKy.chungThuSo) {
+            <div>
+              <a [routerLink]="['/chung-thu-so', lichSuKy.chungThuSo.id, 'view']">{{ lichSuKy.chungThuSo.soSerial }}</a>
+            </div>
+            }
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <a [routerLink]="['/lich-su-ky', lichSuKy.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                <fa-icon icon="eye" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Xem</span>
+              </a>
+
+              <a [routerLink]="['/lich-su-ky', lichSuKy.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                <fa-icon icon="pencil-alt" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Sửa</span>
+              </a>
+
+              <button type="submit" (click)="delete(lichSuKy)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times" />
+                <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Xóa</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  } @if (lichSuKies().length > 0) {
+  <div>
+    <div class="d-flex justify-content-center">
+      <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <ngb-pagination
+        [collectionSize]="totalItems()"
+        [page]="page()"
+        [pageSize]="itemsPerPage()"
+        [maxSize]="5"
+        [rotate]="true"
+        [boundaryLinks]="true"
+        (pageChange)="navigateToPage($event)"
+      />
+    </div>
+  </div>
+  }
+</div>

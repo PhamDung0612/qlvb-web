@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220556_added_entity_DonVi.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220656_added_entity_ChucVu.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220756_added_entity_NguoiDung.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220856_added_entity_ChungThuSo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220956_added_entity_SoVanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221056_added_entity_VanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221156_added_entity_TepVanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221256_added_entity_NguoiKy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221356_added_entity_PhienBanTep.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221456_added_entity_LichSuKy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261201065403_added_entity_DonViNhan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261201081951_added_entity_LuanChuyen.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20231223220556_added_entity_constraints_DonVi.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220756_added_entity_constraints_NguoiDung.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220856_added_entity_constraints_ChungThuSo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223220956_added_entity_constraints_SoVanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221056_added_entity_constraints_VanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221156_added_entity_constraints_TepVanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221256_added_entity_constraints_NguoiKy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221356_added_entity_constraints_PhienBanTep.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231223221456_added_entity_constraints_LichSuKy.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261201065403_added_entity_constraints_DonViNhan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261201081951_added_entity_constraints_LuanChuyen.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20261202092909_updated_entity_VanBan.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20261202092909_updated_entity_migrate_VanBan.xml" relativeToChangelogFile="false"/>
+    <!-- tự viết, không sinh từ JDL: giữ dòng này nếu chạy lại jhipster jdl -->
+    <include file="config/liquibase/changelog/20261208100000_added_giao_dich_ky_ngoai.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

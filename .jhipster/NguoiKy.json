@@ -1,0 +1,57 @@
+{
+  "annotations": {
+    "changelogDate": "20231223221256"
+  },
+  "applications": ["qlvb"],
+  "documentation": "Thiết lập người ký cho từng tệp, ký theo thuTu",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "loaiKy",
+      "fieldType": "LoaiKy",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "KY_NHAY,KY_CHINH,KY_DONG_DAU"
+    },
+    {
+      "fieldName": "thuTu",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "daKy",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "thoiGianThietLap",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "thoiGianKy",
+      "fieldType": "Instant"
+    }
+  ],
+  "incrementalChangelog": false,
+  "jpaMetamodelFiltering": true,
+  "name": "NguoiKy",
+  "relationships": [
+    {
+      "otherEntityField": "tenTep",
+      "otherEntityName": "tepVanBan",
+      "relationshipName": "tepVanBan",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "hoTen",
+      "otherEntityName": "nguoiDung",
+      "relationshipName": "nguoiDung",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceClass"
+}

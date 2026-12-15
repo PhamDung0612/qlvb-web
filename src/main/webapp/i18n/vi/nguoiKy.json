@@ -1,0 +1,30 @@
+{
+  "qlvbApp": {
+    "nguoiKy": {
+      "home": {
+        "title": "Nguoi Kies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Thêm mới một Nguoi Ky",
+        "createOrEditLabel": "Thêm mới hoặc cập nhật Nguoi Ky",
+        "notFound": "No Nguoi Kies found"
+      },
+      "created": "Một Nguoi Ky mới được tạo với định danh {{ param }}",
+      "updated": "Một Nguoi Ky cập nhật với định danh {{ param }}",
+      "deleted": "Một Nguoi Ky đã xóa với định danh {{ param }}",
+      "delete": {
+        "question": "Bạn có chắc là muốn xóa Nguoi Ky {{ id }}?"
+      },
+      "detail": {
+        "title": "Nguoi Ky"
+      },
+      "id": "ID",
+      "loaiKy": "Loai Ky",
+      "thuTu": "Thu Tu",
+      "daKy": "Da Ky",
+      "thoiGianThietLap": "Thoi Gian Thiet Lap",
+      "thoiGianKy": "Thoi Gian Ky",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiDung": "Nguoi Dung"
+    }
+  }
+}

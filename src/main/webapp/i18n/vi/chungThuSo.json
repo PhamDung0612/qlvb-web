@@ -1,0 +1,32 @@
+{
+  "qlvbApp": {
+    "chungThuSo": {
+      "home": {
+        "title": "Chứng thư số",
+        "refreshListLabel": "Tải lại",
+        "createLabel": "Thêm chứng thư số",
+        "createOrEditLabel": "Thêm mới / sửa chứng thư số",
+        "notFound": "Chưa có chứng thư số nào"
+      },
+      "created": "Đã thêm chứng thư số (ID {{ param }})",
+      "updated": "Đã cập nhật chứng thư số (ID {{ param }})",
+      "deleted": "Đã xóa chứng thư số (ID {{ param }})",
+      "delete": {
+        "question": "Bạn chắc chắn muốn xóa chứng thư số {{ id }}?"
+      },
+      "detail": {
+        "title": "Chứng thư số"
+      },
+      "id": "ID",
+      "soSerial": "Số serial",
+      "chuThe": "Chủ thể",
+      "toChucCap": "Tổ chức cấp",
+      "hieuLucTu": "Hiệu lực từ",
+      "hieuLucDen": "Hiệu lực đến",
+      "duongDanTep": "Tệp khóa (.p12)",
+      "matKhauTep": "Mật khẩu tệp khóa",
+      "trangThai": "Trạng thái",
+      "nguoiDung": "Cán bộ"
+    }
+  }
+}

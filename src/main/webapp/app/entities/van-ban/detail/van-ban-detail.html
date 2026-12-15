@@ -1,0 +1,133 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (vanBan(); as vanBanRef) {
+    <div>
+      <h2 data-cy="vanBanDetailsHeading"><span jhiTranslate="qlvbApp.vanBan.detail.title">Van Ban</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ vanBanRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.huong">Huong</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.HuongVanBan.' + (vanBanRef.huong ?? 'null')"
+            >{{ {"null":"","DI":"DI","DEN":"DEN"}[vanBanRef.huong ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.trichYeu">Trich Yeu</span></dt>
+        <dd>
+          <span>{{ vanBanRef.trichYeu }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.hinhThuc">Hinh Thuc</span></dt>
+        <dd>
+          <span>{{ vanBanRef.hinhThuc }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.doKhan">Do Khan</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.DoKhan.' + (vanBanRef.doKhan ?? 'null')"
+            >{{ {"null":"","THUONG":"THUONG","KHAN":"KHAN","THUONG_KHAN":"THUONG_KHAN","HOA_TOC":"HOA_TOC"}[vanBanRef.doKhan ?? 'null']
+            }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.doMat">Do Mat</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.DoMat.' + (vanBanRef.doMat ?? 'null')"
+            >{{ {"null":"","THUONG":"THUONG","MAT":"MAT","TOI_MAT":"TOI_MAT","TUYET_MAT":"TUYET_MAT"}[vanBanRef.doMat ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.linhVuc">Linh Vuc</span></dt>
+        <dd>
+          <span>{{ vanBanRef.linhVuc }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.hanXuLy">Han Xu Ly</span></dt>
+        <dd>
+          <span>{{ vanBanRef.hanXuLy | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.ngayTao">Ngay Tao</span></dt>
+        <dd>
+          <span>{{ vanBanRef.ngayTao | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.so">So</span></dt>
+        <dd>
+          <span>{{ vanBanRef.so }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.soKyHieu">So Ky Hieu</span></dt>
+        <dd>
+          <span>{{ vanBanRef.soKyHieu }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.ngayVanBan">Ngay Van Ban</span></dt>
+        <dd>
+          <span>{{ vanBanRef.ngayVanBan | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.trangThai">Trang Thai</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.TrangThaiVanBan.' + (vanBanRef.trangThai ?? 'null')"
+            >{{
+            {"null":"","DU_THAO":"DU_THAO","CHO_KY":"CHO_KY","DA_KY":"DA_KY","DA_BAN_HANH":"DA_BAN_HANH","TRA_LAI":"TRA_LAI","CHO_TIEP_NHAN":"CHO_TIEP_NHAN","DA_VAO_SO":"DA_VAO_SO","TU_CHOI":"TU_CHOI"}[vanBanRef.trangThai
+            ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.lyDoTraLai">Ly Do Tra Lai</span></dt>
+        <dd>
+          <span>{{ vanBanRef.lyDoTraLai }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.coQuanBanHanh">Co Quan Ban Hanh</span></dt>
+        <dd>
+          <span>{{ vanBanRef.coQuanBanHanh }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.ngayDen">Ngay Den</span></dt>
+        <dd>
+          <span>{{ vanBanRef.ngayDen | formatMediumDate }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.donVi">Don Vi</span></dt>
+        <dd>
+          @if (vanBan()!.donVi) {
+          <div>
+            <a [routerLink]="['/don-vi', vanBan()!.donVi?.id, 'view']">{{ vanBanRef.donVi?.ten }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.soVanBan">So Van Ban</span></dt>
+        <dd>
+          @if (vanBan()!.soVanBan) {
+          <div>
+            <a [routerLink]="['/so-van-ban', vanBan()!.soVanBan?.id, 'view']">{{ vanBanRef.soVanBan?.ten }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.nguoiTao">Nguoi Tao</span></dt>
+        <dd>
+          @if (vanBan()!.nguoiTao) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', vanBan()!.nguoiTao?.id, 'view']">{{ vanBanRef.nguoiTao?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.vanBan.nguoiXuLy">Nguoi Xu Ly</span></dt>
+        <dd>
+          @if (vanBan()!.nguoiXuLy) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', vanBan()!.nguoiXuLy?.id, 'view']">{{ vanBanRef.nguoiXuLy?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/van-ban', vanBanRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{
+  "qlvbApp": {
+    "tepVanBan": {
+      "home": {
+        "title": "Tep Van Bans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Tep Van Ban",
+        "createOrEditLabel": "Create or edit a Tep Van Ban",
+        "notFound": "No Tep Van Bans found"
+      },
+      "created": "A new Tep Van Ban is created with identifier {{ param }}",
+      "updated": "A Tep Van Ban is updated with identifier {{ param }}",
+      "deleted": "A Tep Van Ban is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Tep Van Ban {{ id }}?"
+      },
+      "detail": {
+        "title": "Tep Van Ban"
+      },
+      "id": "ID",
+      "tenTep": "Ten Tep",
+      "duongDan": "Duong Dan",
+      "kichThuoc": "Kich Thuoc",
+      "maBam": "Ma Bam",
+      "trangThaiKy": "Trang Thai Ky",
+      "vanBan": "Van Ban"
+    }
+  }
+}

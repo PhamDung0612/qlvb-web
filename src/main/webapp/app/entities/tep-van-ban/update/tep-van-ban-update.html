@@ -1,0 +1,132 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-tep-van-ban-heading" data-cy="TepVanBanCreateUpdateHeading" jhiTranslate="qlvbApp.tepVanBan.home.createOrEditLabel">
+        Thêm mới hoặc cập nhật Tep Van Ban
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+
+        <div class="mb-3">
+          <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+        } @let tenTepRef = editForm.get('tenTep')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_tenTep" jhiTranslate="qlvbApp.tepVanBan.tenTep">Ten Tep</label>
+          <input type="text" class="form-control" name="tenTep" id="field_tenTep" data-cy="tenTep" formControlName="tenTep" />
+          @if (tenTepRef.invalid && (tenTepRef.dirty || tenTepRef.touched)) {
+          <div>
+            @if (tenTepRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            } @if (tenTepRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '255' }"
+              >Trường này không được vượt quá 255 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let duongDanRef = editForm.get('duongDan')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_duongDan" jhiTranslate="qlvbApp.tepVanBan.duongDan">Duong Dan</label>
+          <input type="text" class="form-control" name="duongDan" id="field_duongDan" data-cy="duongDan" formControlName="duongDan" />
+          @if (duongDanRef.invalid && (duongDanRef.dirty || duongDanRef.touched)) {
+          <div>
+            @if (duongDanRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            } @if (duongDanRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+              >Trường này không được vượt quá 500 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_kichThuoc" jhiTranslate="qlvbApp.tepVanBan.kichThuoc">Kich Thuoc</label>
+          <input type="number" class="form-control" name="kichThuoc" id="field_kichThuoc" data-cy="kichThuoc" formControlName="kichThuoc" />
+        </div>
+
+        @let maBamRef = editForm.get('maBam')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_maBam" jhiTranslate="qlvbApp.tepVanBan.maBam">Ma Bam</label>
+          <input type="text" class="form-control" name="maBam" id="field_maBam" data-cy="maBam" formControlName="maBam" />
+          @if (maBamRef.invalid && (maBamRef.dirty || maBamRef.touched)) {
+          <div>
+            @if (maBamRef.errors?.maxlength) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '64' }"
+              >Trường này không được vượt quá 64 ký tự.</small
+            >
+            }
+          </div>
+          }
+        </div>
+
+        @let trangThaiKyRef = editForm.get('trangThaiKy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_trangThaiKy" jhiTranslate="qlvbApp.tepVanBan.trangThaiKy">Trang Thai Ky</label>
+          <select class="form-control" name="trangThaiKy" formControlName="trangThaiKy" id="field_trangThaiKy" data-cy="trangThaiKy">
+            <option [ngValue]="null">{{ 'qlvbApp.TrangThaiKyTep.null' | translate }}</option>
+            @for (trangThaiKyTep of trangThaiKyTepValues; track $index) {
+            <option [value]="trangThaiKyTep">{{ 'qlvbApp.TrangThaiKyTep.' + trangThaiKyTep | translate }}</option>
+            }
+          </select>
+          @if (trangThaiKyRef.invalid && (trangThaiKyRef.dirty || trangThaiKyRef.touched)) {
+          <div>
+            @if (trangThaiKyRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_vanBan" jhiTranslate="qlvbApp.tepVanBan.vanBan">Van Ban</label>
+          <select
+            class="form-control"
+            id="field_vanBan"
+            data-cy="vanBan"
+            name="vanBan"
+            formControlName="vanBan"
+            [compareWith]="compareVanBan"
+          >
+            @if (!editForm.get('vanBan')!.value) {
+            <option [ngValue]="null" selected></option>
+            } @for (vanBanOption of vanBansSharedCollection(); track $index) {
+            <option [ngValue]="vanBanOption">{{ vanBanOption.trichYeu }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['vanBan'])!.invalid && (editForm.get(['vanBan'])!.dirty || editForm.get(['vanBan'])!.touched)) {
+        <div>
+          @if (editForm.get(['vanBan'])?.errors?.required) {
+          <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

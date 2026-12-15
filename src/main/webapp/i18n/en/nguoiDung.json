@@ -1,0 +1,28 @@
+{
+  "qlvbApp": {
+    "nguoiDung": {
+      "home": {
+        "title": "Nguoi Dungs",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Nguoi Dung",
+        "createOrEditLabel": "Create or edit a Nguoi Dung",
+        "notFound": "No Nguoi Dungs found"
+      },
+      "created": "A new Nguoi Dung is created with identifier {{ param }}",
+      "updated": "A Nguoi Dung is updated with identifier {{ param }}",
+      "deleted": "A Nguoi Dung is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Nguoi Dung {{ id }}?"
+      },
+      "detail": {
+        "title": "Nguoi Dung"
+      },
+      "id": "ID",
+      "hoTen": "Ho Ten",
+      "soDienThoai": "So Dien Thoai",
+      "user": "User",
+      "donVi": "Don Vi",
+      "chucVu": "Chuc Vu"
+    }
+  }
+}

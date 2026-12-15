@@ -1,0 +1,32 @@
+{
+  "qlvbApp": {
+    "lichSuKy": {
+      "home": {
+        "title": "Lich Su Kies",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Lich Su Ky",
+        "createOrEditLabel": "Create or edit a Lich Su Ky",
+        "notFound": "No Lich Su Kies found"
+      },
+      "created": "A new Lich Su Ky is created with identifier {{ param }}",
+      "updated": "A Lich Su Ky is updated with identifier {{ param }}",
+      "deleted": "A Lich Su Ky is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Lich Su Ky {{ id }}?"
+      },
+      "detail": {
+        "title": "Lich Su Ky"
+      },
+      "id": "ID",
+      "loaiKy": "Loai Ky",
+      "thoiGian": "Thoi Gian",
+      "maBamTruoc": "Ma Bam Truoc",
+      "maBamSau": "Ma Bam Sau",
+      "ketQua": "Ket Qua",
+      "thongBao": "Thong Bao",
+      "tepVanBan": "Tep Van Ban",
+      "nguoiDung": "Nguoi Dung",
+      "chungThuSo": "Chung Thu So"
+    }
+  }
+}

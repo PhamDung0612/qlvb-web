@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity VanBan.
+    -->
+    <changeSet id="20231223221056-1" author="jhipster">
+        <createTable tableName="van_ban" remarks="Văn bản đi và đến dùng chung một bảng, phân biệt bằng huong; so = số đi hoặc số đến">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="huong" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="trich_yeu" type="varchar(1000)">
+                <constraints nullable="false" />
+            </column>
+            <column name="hinh_thuc" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="do_khan" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="han_xu_ly" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="ngay_tao" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="so" type="integer">
+                <constraints nullable="true" />
+            </column>
+            <column name="so_ky_hieu" type="varchar(100)">
+                <constraints nullable="true" />
+            </column>
+            <column name="ngay_van_ban" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="trang_thai" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="ly_do_tra_lai" type="varchar(1000)">
+                <constraints nullable="true" />
+            </column>
+            <column name="co_quan_ban_hanh" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="ngay_den" type="date">
+                <constraints nullable="true" />
+            </column>
+            <column name="don_vi_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="so_van_ban_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="nguoi_tao_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <column name="nguoi_xu_ly_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="van_ban" columnName="ngay_tao" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20231223221056-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/van_ban.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="van_ban"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="huong" type="string"/>
+            <column name="trich_yeu" type="string"/>
+            <column name="hinh_thuc" type="string"/>
+            <column name="do_khan" type="string"/>
+            <column name="han_xu_ly" type="date"/>
+            <column name="ngay_tao" type="date"/>
+            <column name="so" type="numeric"/>
+            <column name="so_ky_hieu" type="string"/>
+            <column name="ngay_van_ban" type="date"/>
+            <column name="trang_thai" type="string"/>
+            <column name="ly_do_tra_lai" type="string"/>
+            <column name="co_quan_ban_hanh" type="string"/>
+            <column name="ngay_den" type="date"/>
+            <column name="don_vi_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

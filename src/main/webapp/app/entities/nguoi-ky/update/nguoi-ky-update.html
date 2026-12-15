@@ -1,0 +1,162 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-nguoi-ky-heading" data-cy="NguoiKyCreateUpdateHeading" jhiTranslate="qlvbApp.nguoiKy.home.createOrEditLabel">
+        Thêm mới hoặc cập nhật Nguoi Ky
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+
+        <div class="mb-3">
+          <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+        } @let loaiKyRef = editForm.get('loaiKy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_loaiKy" jhiTranslate="qlvbApp.nguoiKy.loaiKy">Loai Ky</label>
+          <select class="form-control" name="loaiKy" formControlName="loaiKy" id="field_loaiKy" data-cy="loaiKy">
+            <option [ngValue]="null">{{ 'qlvbApp.LoaiKy.null' | translate }}</option>
+            @for (loaiKy of loaiKyValues; track $index) {
+            <option [value]="loaiKy">{{ 'qlvbApp.LoaiKy.' + loaiKy | translate }}</option>
+            }
+          </select>
+          @if (loaiKyRef.invalid && (loaiKyRef.dirty || loaiKyRef.touched)) {
+          <div>
+            @if (loaiKyRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+          }
+        </div>
+
+        @let thuTuRef = editForm.get('thuTu')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_thuTu" jhiTranslate="qlvbApp.nguoiKy.thuTu">Thu Tu</label>
+          <input type="number" class="form-control" name="thuTu" id="field_thuTu" data-cy="thuTu" formControlName="thuTu" />
+          @if (thuTuRef.invalid && (thuTuRef.dirty || thuTuRef.touched)) {
+          <div>
+            @if (thuTuRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+            <small class="form-text text-danger" [hidden]="!thuTuRef.errors?.number" jhiTranslate="entity.validation.number"
+              >Trường này phải là một số.</small
+            >
+          </div>
+          }
+        </div>
+
+        @let daKyRef = editForm.get('daKy')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_daKy" jhiTranslate="qlvbApp.nguoiKy.daKy">Da Ky</label>
+          <input type="checkbox" class="form-check" name="daKy" id="field_daKy" data-cy="daKy" formControlName="daKy" />
+          @if (daKyRef.invalid && (daKyRef.dirty || daKyRef.touched)) {
+          <div>
+            @if (daKyRef.errors?.required) {
+            <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_thoiGianThietLap" jhiTranslate="qlvbApp.nguoiKy.thoiGianThietLap">Thoi Gian Thiet Lap</label>
+          <div class="d-flex">
+            <input
+              id="field_thoiGianThietLap"
+              data-cy="thoiGianThietLap"
+              type="datetime-local"
+              class="form-control"
+              name="thoiGianThietLap"
+              formControlName="thoiGianThietLap"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_thoiGianKy" jhiTranslate="qlvbApp.nguoiKy.thoiGianKy">Thoi Gian Ky</label>
+          <div class="d-flex">
+            <input
+              id="field_thoiGianKy"
+              data-cy="thoiGianKy"
+              type="datetime-local"
+              class="form-control"
+              name="thoiGianKy"
+              formControlName="thoiGianKy"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_tepVanBan" jhiTranslate="qlvbApp.nguoiKy.tepVanBan">Tep Van Ban</label>
+          <select
+            class="form-control"
+            id="field_tepVanBan"
+            data-cy="tepVanBan"
+            name="tepVanBan"
+            formControlName="tepVanBan"
+            [compareWith]="compareTepVanBan"
+          >
+            @if (!editForm.get('tepVanBan')!.value) {
+            <option [ngValue]="null" selected></option>
+            } @for (tepVanBanOption of tepVanBansSharedCollection(); track $index) {
+            <option [ngValue]="tepVanBanOption">{{ tepVanBanOption.tenTep }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['tepVanBan'])!.invalid && (editForm.get(['tepVanBan'])!.dirty || editForm.get(['tepVanBan'])!.touched)) {
+        <div>
+          @if (editForm.get(['tepVanBan'])?.errors?.required) {
+          <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+          }
+        </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_nguoiDung" jhiTranslate="qlvbApp.nguoiKy.nguoiDung">Nguoi Dung</label>
+          <select
+            class="form-control"
+            id="field_nguoiDung"
+            data-cy="nguoiDung"
+            name="nguoiDung"
+            formControlName="nguoiDung"
+            [compareWith]="compareNguoiDung"
+          >
+            @if (!editForm.get('nguoiDung')!.value) {
+            <option [ngValue]="null" selected></option>
+            } @for (nguoiDungOption of nguoiDungsSharedCollection(); track $index) {
+            <option [ngValue]="nguoiDungOption">{{ nguoiDungOption.hoTen }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['nguoiDung'])!.invalid && (editForm.get(['nguoiDung'])!.dirty || editForm.get(['nguoiDung'])!.touched)) {
+        <div>
+          @if (editForm.get(['nguoiDung'])?.errors?.required) {
+          <small class="form-text text-danger" jhiTranslate="entity.validation.required">Trường này bắt buộc phải nhập.</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Hủy</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Lưu</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

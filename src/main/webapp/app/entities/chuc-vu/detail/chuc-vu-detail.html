@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (chucVu(); as chucVuRef) {
+    <div>
+      <h2 data-cy="chucVuDetailsHeading"><span jhiTranslate="qlvbApp.chucVu.detail.title">Chuc Vu</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ chucVuRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chucVu.ma">Ma</span></dt>
+        <dd>
+          <span>{{ chucVuRef.ma }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chucVu.ten">Ten</span></dt>
+        <dd>
+          <span>{{ chucVuRef.ten }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.chucVu.capBac">Cap Bac</span></dt>
+        <dd>
+          <span>{{ chucVuRef.capBac }}</span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/chuc-vu', chucVuRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (nguoiKy(); as nguoiKyRef) {
+    <div>
+      <h2 data-cy="nguoiKyDetailsHeading"><span jhiTranslate="qlvbApp.nguoiKy.detail.title">Nguoi Ky</span></h2>
+
+      <hr />
+
+      <jhi-alert-error />
+
+      <jhi-alert />
+
+      <dl class="row-md jh-entity-details">
+        <dt><span jhiTranslate="global.field.id">ID</span></dt>
+        <dd>
+          <span>{{ nguoiKyRef.id }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.loaiKy">Loai Ky</span></dt>
+        <dd>
+          <span [jhiTranslate]="'qlvbApp.LoaiKy.' + (nguoiKyRef.loaiKy ?? 'null')"
+            >{{ {"null":"","KY_NHAY":"KY_NHAY","KY_CHINH":"KY_CHINH","KY_DONG_DAU":"KY_DONG_DAU"}[nguoiKyRef.loaiKy ?? 'null'] }}</span
+          >
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.thuTu">Thu Tu</span></dt>
+        <dd>
+          <span>{{ nguoiKyRef.thuTu }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.daKy">Da Ky</span></dt>
+        <dd>
+          <span>{{ nguoiKyRef.daKy }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.thoiGianThietLap">Thoi Gian Thiet Lap</span></dt>
+        <dd>
+          <span>{{ nguoiKyRef.thoiGianThietLap | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.thoiGianKy">Thoi Gian Ky</span></dt>
+        <dd>
+          <span>{{ nguoiKyRef.thoiGianKy | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.tepVanBan">Tep Van Ban</span></dt>
+        <dd>
+          @if (nguoiKy()!.tepVanBan) {
+          <div>
+            <a [routerLink]="['/tep-van-ban', nguoiKy()!.tepVanBan?.id, 'view']">{{ nguoiKyRef.tepVanBan?.tenTep }}</a>
+          </div>
+          }
+        </dd>
+        <dt><span jhiTranslate="qlvbApp.nguoiKy.nguoiDung">Nguoi Dung</span></dt>
+        <dd>
+          @if (nguoiKy()!.nguoiDung) {
+          <div>
+            <a [routerLink]="['/nguoi-dung', nguoiKy()!.nguoiDung?.id, 'view']">{{ nguoiKyRef.nguoiDung?.hoTen }}</a>
+          </div>
+          }
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Quay lại</span>
+      </button>
+
+      <button type="button" [routerLink]="['/nguoi-ky', nguoiKyRef.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Sửa</span>
+      </button>
+    </div>
+    }
+  </div>
+</div>

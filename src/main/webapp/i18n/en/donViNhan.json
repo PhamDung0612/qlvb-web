@@ -1,0 +1,31 @@
+{
+  "qlvbApp": {
+    "donViNhan": {
+      "home": {
+        "title": "Don Vi Nhans",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Don Vi Nhan",
+        "createOrEditLabel": "Create or edit a Don Vi Nhan",
+        "notFound": "No Don Vi Nhans found"
+      },
+      "created": "A new Don Vi Nhan is created with identifier {{ param }}",
+      "updated": "A Don Vi Nhan is updated with identifier {{ param }}",
+      "deleted": "A Don Vi Nhan is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Don Vi Nhan {{ id }}?"
+      },
+      "detail": {
+        "title": "Don Vi Nhan"
+      },
+      "id": "ID",
+      "trangThai": "Trang Thai",
+      "ngayGui": "Ngay Gui",
+      "ngayNhan": "Ngay Nhan",
+      "ketQuaKiemTra": "Ket Qua Kiem Tra",
+      "ghiChu": "Ghi Chu",
+      "vanBanDi": "Van Ban Di",
+      "donVi": "Don Vi",
+      "vanBanDen": "Van Ban Den"
+    }
+  }
+}
